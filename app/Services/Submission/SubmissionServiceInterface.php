@@ -17,4 +17,7 @@ interface SubmissionServiceInterface
      * @param  'approve'|'reject'|'revert'  $action
      */
     public function review(Submission $submission, string $action, User $reviewer, ?string $reason = null): ServiceResponse;
+
+    /** Fix a waiting submission before approval. data: Submission */
+    public function correct(Submission $submission, array $payload, ?string $sourceUrl): ServiceResponse;
 }

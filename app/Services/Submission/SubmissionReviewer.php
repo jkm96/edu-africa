@@ -25,6 +25,8 @@ use Throwable;
  */
 class SubmissionReviewer
 {
+    public function __construct(private SubmissionChecker $checker) {}
+
     public function approve(Submission $submission, ?User $reviewer): Submission
     {
         return $this->transition($submission, SubmissionStatus::PENDING, $reviewer, function (Submission $submission) {
@@ -55,6 +57,32 @@ class SubmissionReviewer
                 : $this->revertUpdate($submission);
 
             $submission->status = SubmissionStatus::REVERTED;
+        });
+    }
+
+    /**
+     * Fix a waiting submission before approval. The first version is kept, and the checks run again.
+     */
+    public function correct(Submission $submission, array $payload, ?string $sourceUrl): Submission
+    {
+        return DB::transaction(function () use ($submission, $payload, $sourceUrl) {
+            $locked = Submission::lockForUpdate()->findOrFail($submission->id);
+
+            if ($locked->status !== SubmissionStatus::PENDING) {
+                throw ApiException::conflict("Submission is {$locked->status->value}, not pending");
+            }
+
+            $locked->original_payload ??= $locked->payload;
+            $locked->payload = $payload;
+            $locked->source_url = $sourceUrl;
+            $locked->dedupe_key = SubmissionChecker::dedupeKey($payload);
+            $locked->last_error = null;
+            $this->validate($locked);
+            $locked->flags = $this->checker->flags($locked) ?: null;
+            $locked->checked_at = now();
+            $locked->save();
+
+            return $locked;
         });
     }
 
@@ -125,7 +153,7 @@ class SubmissionReviewer
     private function createInstitution(array $data): Institution
     {
         $institution = Institution::create(
-            Arr::except($data, ['location', 'programs']) + ['location_id' => $this->location($data['location'])->id]
+            Arr::except($data, ['location', 'programs']) + ['location_id' => Location::match($data['location'])->id]
         );
         $institution->programs()->createMany($data['programs'] ?? []);
 
@@ -137,26 +165,13 @@ class SubmissionReviewer
         $changes = Arr::except($data, ['location']);
 
         if (isset($data['location'])) {
-            $changes['location_id'] = $this->location($data['location'])->id;
+            $changes['location_id'] = Location::match($data['location'])->id;
         }
 
         $institution = $submission->institution ?? throw ApiException::conflict('The institution no longer exists');
         $institution->update($changes);
 
         return $institution;
-    }
-
-    /**
-     * Reuse a location only when everything that identifies the place matches.
-     */
-    private function location(array $data): Location
-    {
-        $identity = ['country', 'region', 'city', 'postal_code', 'latitude', 'longitude'];
-
-        return Location::firstOrCreate(
-            array_merge(array_fill_keys($identity, null), Arr::only($data, $identity)),
-            Arr::except($data, $identity)
-        );
     }
 
     private function revertCreate(Submission $submission): void

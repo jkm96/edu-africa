@@ -2,10 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Models\User;
+use App\Services\User\UserService;
 use App\Utils\Enums\UserRole;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class IssueApiToken extends Command
 {
@@ -17,45 +16,33 @@ class IssueApiToken extends Command
 
     protected $description = 'Issue an API token';
 
-    public function handle(): int
+    public function handle(UserService $users): int
     {
-        $email = Str::lower($this->argument('email'));
-        $role = $this->option('role');
-        $days = (int) $this->option('days');
-
-        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return $this->fail('Invalid email address.');
+        if (! filter_var($this->argument('email'), FILTER_VALIDATE_EMAIL)) {
+            $this->fail('Invalid email address.');
         }
 
-        if ($role !== null && UserRole::tryFrom($role) === null) {
-            return $this->fail('Unknown role. Use one of: '.implode(', ', UserRole::values()));
+        $role = $this->option('role') === null ? null : UserRole::tryFrom($this->option('role'));
+
+        if ($this->option('role') !== null && $role === null) {
+            $this->fail('Unknown role. Use one of: '.implode(', ', UserRole::values()));
         }
 
-        if ($days < 1 || $days > 365) {
-            return $this->fail('Days must be between 1 and 365.');
-        }
-
-        $user = User::firstOrNew(['email' => $email], [
-            'name' => Str::before($email, '@'),
-            'password' => Str::random(40),
-        ]);
+        $user = $users->findOrCreate($this->argument('email'));
 
         if ($role !== null) {
-            $user->role = UserRole::from($role);
+            $changed = $users->changeRole($user, $role);
+            $changed->failed() && $this->fail($changed->message);
+            $user = $changed->data;
         }
 
-        $allowed = $user->role->abilities();
-        $abilities = $this->option('abilities') ? explode(',', $this->option('abilities')) : $allowed;
+        $days = (int) $this->option('days');
+        $abilities = $this->option('abilities');
+        $result = $users->issueToken($user, 'cli', $days, $abilities ? explode(',', $abilities) : null);
+        $result->failed() && $this->fail($result->message);
 
-        if ($unknown = array_diff($abilities, $allowed)) {
-            return $this->fail("The {$user->role->value} role does not allow: ".implode(', ', $unknown));
-        }
-
-        $user->save();
-        $token = $user->createToken('cli', $abilities, now()->addDays($days));
-
-        $this->info("Token for {$email} ({$user->role->value}), valid for {$days} days. It is shown only once:");
-        $this->line($token->plainTextToken);
+        $this->info("Token for {$user->email} ({$user->role->value}), valid for {$days} days. It is shown only once:");
+        $this->line($result->data);
 
         return self::SUCCESS;
     }

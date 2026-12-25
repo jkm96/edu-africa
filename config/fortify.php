@@ -1,0 +1,32 @@
+<?php
+
+use Laravel\Fortify\Features;
+
+/*
+| Fortify signs in staff only, under /admin. Contributors use emailed links (see SignInService).
+*/
+
+return [
+    'guard' => 'web',
+    'passwords' => 'users',
+    'username' => 'email',
+    'email' => 'email',
+    'lowercase_usernames' => true,
+    'home' => '/admin',
+    'prefix' => 'admin',
+    'domain' => null,
+    'middleware' => ['web', 'panel'],
+    'auth_middleware' => 'auth',
+    'limiters' => [
+        'login' => 'login',
+        'two-factor' => 'two-factor',
+    ],
+    'views' => true,
+    'features' => [
+        Features::resetPasswords(),
+        Features::twoFactorAuthentication([
+            'confirm' => true,
+            'confirmPassword' => true,
+        ]),
+    ],
+];

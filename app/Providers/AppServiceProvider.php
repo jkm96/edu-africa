@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsureStaff;
+use App\Http\Middleware\EnsureTwoFactor;
 use App\Models\User;
 use App\Services\Contact\ContactService;
 use App\Services\Contact\ContactServiceInterface;
@@ -16,13 +19,16 @@ use App\Services\Submission\SubmissionServiceInterface;
 use App\Services\Tag\TagService;
 use App\Services\Tag\TagServiceInterface;
 use App\Utils\Enums\UserRole;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
-use Symfony\Component\HttpFoundation\Response;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -48,6 +54,15 @@ class AppServiceProvider extends ServiceProvider
             Gate::define($ability, fn (User $user) => $user->hasAbility($ability));
         }
 
+        // Livewire repeats these checks on every action, not only when the page opens.
+        Livewire::addPersistentMiddleware([EnsureStaff::class, EnsureTwoFactor::class, RequirePassword::class]);
+
+        Event::listen(function (Login $event) {
+            if ($event->guard === 'web' && $event->user instanceof User) {
+                session([EnsureAccountIsActive::SESSION_KEY => $event->user->session_version]);
+            }
+        });
+
         RateLimiter::for('api', function (Request $request) {
             $user = $request->user('sanctum');
 
@@ -56,18 +71,8 @@ class AppServiceProvider extends ServiceProvider
                 : Limit::perMinute(60)->by('ip:'.$request->ip());
         });
 
-        // Only accepted submissions count, so a typo does not use up the quota.
-        RateLimiter::for('submissions', function (Request $request) {
-            if ($request->user('sanctum')) {
-                return Limit::none();
-            }
-
-            $accepted = fn (Response $response) => $response->isSuccessful();
-
-            return [
-                Limit::perHour(5)->by('submit-ip:'.$request->ip())->after($accepted),
-                Limit::perHour(5)->by('submit-email:'.hash('sha256', Str::lower($request->string('email'))))->after($accepted),
-            ];
-        });
+        // Livewire sends every keystroke of a search and every click here.
+        RateLimiter::for('panel', fn (Request $request) => Limit::perMinute(180)->by('panel:'.($request->user()->id ?? $request->ip())));
+        Livewire::setUpdateRoute(fn ($handle) => Route::post('/livewire/update', $handle)->middleware(['web', 'throttle:panel']));
     }
 }

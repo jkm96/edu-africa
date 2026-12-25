@@ -16,4 +16,11 @@ class ImportSubmissionsRequest extends FormRequest
             'accept_licence' => ['accepted'],
         ];
     }
+
+    public function bodyParameters(): array
+    {
+        return [
+            'accept_licence' => ['description' => 'Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so.', 'example' => true],
+        ];
+    }
 }

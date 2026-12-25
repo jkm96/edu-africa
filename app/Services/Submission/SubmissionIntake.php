@@ -2,12 +2,14 @@
 
 namespace App\Services\Submission;
 
+use App\Exceptions\ApiException;
 use App\Jobs\CheckSubmission;
 use App\Mail\ConfirmSubmission;
 use App\Models\Institution;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\BaseService;
+use App\Support\HourlyLimit;
 use App\Support\ServiceResponse;
 use App\Utils\Enums\SubmissionKind;
 use App\Utils\Enums\SubmissionStatus;
@@ -43,6 +45,10 @@ class SubmissionIntake extends BaseService
         ?string $ip,
     ): ServiceResponse {
         return $this->execute(function () use ($payload, $target, $sourceUrl, $user, $email, $ip) {
+            if ($user === null) {
+                HourlyLimit::hit(['submit-ip:'.$ip => 5, 'submit-email:'.hash('sha256', Str::lower((string) $email)) => 5]);
+            }
+
             $submission = Submission::create([
                 'kind' => $target ? SubmissionKind::UPDATE : SubmissionKind::CREATE,
                 'status' => $user ? SubmissionStatus::PENDING : SubmissionStatus::UNVERIFIED,
@@ -85,6 +91,23 @@ class SubmissionIntake extends BaseService
 
             return (bool) $confirmed;
         }, __('Unable to confirm the submission'));
+    }
+
+    /**
+     * Take back a submission that nobody has reviewed yet.
+     */
+    public function withdraw(Submission $submission, User $user): ServiceResponse
+    {
+        return $this->execute(function () use ($submission, $user) {
+            $withdrawn = Submission::whereKey($submission->id)
+                ->where('user_id', $user->id)
+                ->whereIn('status', [SubmissionStatus::UNVERIFIED, SubmissionStatus::PENDING])
+                ->update(['status' => SubmissionStatus::WITHDRAWN]);
+
+            if (! $withdrawn) {
+                throw ApiException::conflict(__('This submission can no longer be withdrawn.'));
+            }
+        }, __('Unable to withdraw the submission'), __('Submission withdrawn'));
     }
 
     /**

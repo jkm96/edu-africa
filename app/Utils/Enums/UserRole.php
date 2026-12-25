@@ -20,8 +20,13 @@ enum UserRole: string
             self::CONTRIBUTOR => ['submit'],
             self::PARTNER => ['submit', 'import'],
             self::MODERATOR => ['submit', 'import', 'write', 'review'],
-            self::ADMIN => ['submit', 'import', 'write', 'review', 'delete'],
+            self::ADMIN => ['submit', 'import', 'write', 'review', 'delete', 'manage-users'],
         };
+    }
+
+    public function isStaff(): bool
+    {
+        return $this === self::MODERATOR || $this === self::ADMIN;
     }
 
     public static function values(): array

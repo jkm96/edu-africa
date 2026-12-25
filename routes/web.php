@@ -1,13 +1,61 @@
 <?php
 
 use App\Http\Controllers\ConfirmSubmissionController;
+use App\Http\Controllers\ContributeController;
+use App\Http\Controllers\SignInController;
+use App\Http\Middleware\EnsureStaff;
+use App\Livewire\Admin;
+use App\Livewire\Contribute;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['signed', 'throttle:30,1'])->group(function () {
+Route::middleware(['panel', 'signed', 'throttle:30,1'])->group(function () {
     Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');
     Route::post('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'store']);
+});
+
+// Submission panel
+Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(function () {
+    Route::middleware('throttle:30,1')->controller(SignInController::class)->group(function () {
+        Route::get('sign-in', 'create')->name('sign-in');
+        Route::post('sign-in', 'store');
+        Route::get('sign-in/{token}', 'confirm')->name('sign-in.confirm');
+        Route::post('sign-in/{token}', 'login');
+        Route::post('sign-out', 'destroy')->name('sign-out');
+    });
+
+    Route::middleware('two-factor')->group(function () {
+        Route::get('/', Contribute\Find::class)->name('home');
+        Route::get('new', Contribute\Submit::class)->name('create');
+        Route::get('correct/{institution:slug}', Contribute\Submit::class)->name('correct');
+        Route::get('track', [ContributeController::class, 'track'])->middleware('throttle:30,1')->name('track');
+        Route::get('mine', Contribute\Mine::class)->middleware('auth')->name('mine');
+
+        Route::middleware(['auth', 'can:import'])->controller(ContributeController::class)->group(function () {
+            Route::get('import', 'import')->name('import');
+            Route::post('import', 'storeImport')->middleware('throttle:10,1');
+            Route::get('import/template', 'template')->name('import.template');
+        });
+    });
+});
+
+// Admin panel. Fortify adds the sign-in pages.
+Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('invitation/{user}', [SignInController::class, 'invitation'])->middleware(['signed', 'throttle:10,1'])->name('invitation');
+    Route::view('two-factor', 'auth.two-factor')->middleware(['auth', EnsureStaff::class, 'password.confirm'])->name('two-factor');
+
+    Route::middleware(['auth', 'staff'])->group(function () {
+        Route::get('/', Admin\Dashboard::class)->name('dashboard');
+        Route::get('submissions', Admin\Queue::class)->name('queue');
+        Route::get('submissions/{submission}', Admin\SubmissionPage::class)->name('submission');
+        Route::get('batches', Admin\Batches::class)->name('batches');
+        Route::get('batches/{batch}', Admin\BatchPage::class)->whereUlid('batch')->name('batch');
+        Route::get('institutions', Admin\Institutions::class)->name('institutions');
+        Route::get('institutions/{institution}', Admin\InstitutionPage::class)->name('institution');
+        Route::get('tags', Admin\Tags::class)->name('tags');
+        Route::get('users', Admin\Users::class)->middleware('password.confirm:password.confirm,1800')->name('users');
+    });
 });

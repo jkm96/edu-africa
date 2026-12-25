@@ -22,4 +22,24 @@ abstract class TestCase extends BaseTestCase
     {
         return Sanctum::actingAs($this->userWithRole($role), ['*']);
     }
+
+    /**
+     * Sign in to the panels. Staff get two-factor authentication unless told otherwise.
+     */
+    protected function signIn(UserRole $role, bool $twoFactor = true): User
+    {
+        $user = $this->userWithRole($role);
+
+        if ($twoFactor && $user->isStaff()) {
+            $user->forceFill([
+                'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'),
+                'two_factor_recovery_codes' => encrypt('["one"]'),
+                'two_factor_confirmed_at' => now(),
+            ])->save();
+        }
+
+        $this->actingAs($user);
+
+        return $user;
+    }
 }

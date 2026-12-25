@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\SignInLink;
 use App\Models\Submission;
 use App\Utils\Enums\SubmissionStatus;
 use Illuminate\Console\Command;
@@ -21,6 +22,8 @@ class PruneSubmissions extends Command
         $cleared = Submission::whereNotNull('ip_hash')
             ->where('created_at', '<', now()->subDays(30))
             ->update(['ip_hash' => null]);
+
+        SignInLink::where('expires_at', '<', now())->delete();
 
         $this->info("{$deleted} deleted, {$cleared} IP hashes cleared.");
 

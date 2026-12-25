@@ -1,29 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="referrer" content="no-referrer">
-        <title>Confirm your submission</title>
-    </head>
-    <body>
-        <main>
-            @if ($confirmed)
-                <h1>Submission confirmed</h1>
-                <p>A moderator will review it. Your reference is {{ $submission->reference }}.</p>
-            @else
-                <h1>Confirm your submission</h1>
-                <p>Press the button to send your submission for review.</p>
-                <p>
-                    By confirming, you agree to publish it under
-                    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-                    and confirm that you have the right to do so.
+<x-layouts.contribute :title="$confirmed ? __('Submission confirmed') : __('Confirm your submission')">
+    @if ($confirmed)
+        <p>{{ __('A moderator will review it.') }}</p>
+        <x-ui.button :href="route('contribute.track', ['reference' => $submission->reference])">{{ __('Track it') }}</x-ui.button>
+    @else
+        <x-ui.card>
+            <form method="post" action="{{ request()->fullUrl() }}" class="space-y-4">
+                @csrf
+                <p>{{ __('Press the button to send your submission for review.') }}</p>
+                <p class="text-sm text-text-muted">
+                    {{ __('By confirming, you agree to publish it under') }}
+                    <a class="text-primary underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    {{ __('and confirm that you have the right to do so.') }}
                 </p>
-                <form method="post" action="{{ request()->fullUrl() }}">
-                    @csrf
-                    <button type="submit">Confirm</button>
-                </form>
-            @endif
-        </main>
-    </body>
-</html>
+                <x-ui.button type="submit">{{ __('Confirm') }}</x-ui.button>
+            </form>
+        </x-ui.card>
+    @endif
+</x-layouts.contribute>

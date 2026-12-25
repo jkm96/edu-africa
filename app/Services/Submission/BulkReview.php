@@ -3,6 +3,7 @@
 namespace App\Services\Submission;
 
 use App\Jobs\ProcessSubmissionBatch;
+use App\Mail\SubmissionReviewed;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\BaseService;
@@ -112,6 +113,27 @@ class BulkReview extends BaseService
         }, __('Unable to retrieve the batch'), __('Batch retrieved successfully'));
     }
 
+    /**
+     * Imports, newest first. data: LengthAwarePaginator with batch_id, user_id, sent_at and counts by status
+     */
+    public function batches(?User $owner = null): ServiceResponse
+    {
+        return $this->execute(function () use ($owner) {
+            $count = fn (SubmissionStatus $status) => "sum(case when status = '{$status->value}' then 1 else 0 end) as {$status->value}";
+
+            return Submission::query()
+                ->whereNotNull('batch_id')
+                ->when($owner, fn ($query) => $query->where('user_id', $owner->id))
+                ->selectRaw('batch_id, max(user_id) as user_id, min(created_at) as sent_at, count(*) as total, '.implode(', ', array_map($count, [
+                    SubmissionStatus::PENDING, SubmissionStatus::APPROVED, SubmissionStatus::REJECTED,
+                ])).', sum(case when last_error is null then 0 else 1 end) as failed')
+                ->with('user')
+                ->groupBy('batch_id')
+                ->orderByDesc('batch_id')
+                ->paginate(20);
+        }, __('Unable to retrieve the imports'));
+    }
+
     private function approveOne(Submission $submission, User $reviewer, bool $includeFlagged, bool $dryRun): array
     {
         if ($skipped = $this->skipFinished($submission)) {
@@ -130,7 +152,7 @@ class BulkReview extends BaseService
 
         return $this->reviewer->attempt($submission, $dryRun ? 'would_approve' : 'approved', fn () => $dryRun
             ? $this->reviewer->validate($submission)
-            : $this->reviewer->approve($submission, $reviewer));
+            : SubmissionReviewed::deliver($this->reviewer->approve($submission, $reviewer), $reviewer));
     }
 
     private function rejectOne(Submission $submission, User $reviewer, string $reason, bool $dryRun): array
@@ -140,7 +162,7 @@ class BulkReview extends BaseService
         }
 
         return $this->reviewer->attempt($submission, $dryRun ? 'would_reject' : 'rejected', fn () => $dryRun
-            ?: $this->reviewer->reject($submission, $reviewer, $reason));
+            ?: SubmissionReviewed::deliver($this->reviewer->reject($submission, $reviewer, $reason), $reviewer));
     }
 
     private function skipFinished(Submission $submission): ?array

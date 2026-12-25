@@ -34,7 +34,7 @@ class CheckSubmission implements ShouldQueue
         $isTrusted = $submission->user !== null
             && in_array('import', $submission->user->role->abilities(), true);
 
-        if (! $isTrusted || $submission->kind !== SubmissionKind::CREATE || $submission->needsAttention()) {
+        if (! $isTrusted || $submission->kind !== SubmissionKind::CREATE || $submission->original_payload !== null || $submission->needsAttention()) {
             return;
         }
 

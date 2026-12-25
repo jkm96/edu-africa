@@ -9,4 +9,5 @@ enum SubmissionStatus: string
     case APPROVED = 'approved';
     case REJECTED = 'rejected';
     case REVERTED = 'reverted';
+    case WITHDRAWN = 'withdrawn';
 }

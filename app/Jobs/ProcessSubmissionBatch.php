@@ -2,12 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Mail\BatchReviewed;
 use App\Models\Submission;
 use App\Models\User;
 use App\Services\Submission\SubmissionReviewer;
 use App\Utils\Enums\SubmissionStatus;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Works through a batch 100 at a time, newest first, so that reverting undoes
@@ -52,7 +54,28 @@ class ProcessSubmissionBatch implements ShouldQueue
 
         if ($submissions->count() === 100) {
             self::dispatch($this->batchId, $this->action, $this->reviewer, $this->reason, $submissions->last()->id);
+
+            return;
         }
+
+        $this->notifySubmitter();
+    }
+
+    /**
+     * One summary for the whole import.
+     */
+    private function notifySubmitter(): void
+    {
+        $submitter = Submission::where('batch_id', $this->batchId)->first()?->user;
+
+        if ($submitter === null || $submitter->id === $this->reviewer->id || $this->action === 'revert') {
+            return;
+        }
+
+        $counts = Submission::where('batch_id', $this->batchId)->selectRaw('status, count(*) as total')
+            ->groupBy('status')->toBase()->pluck('total', 'status')->map(fn ($total) => (int) $total)->all();
+
+        Mail::to($submitter->email)->queue(new BatchReviewed($this->batchId, $counts));
     }
 
     /**

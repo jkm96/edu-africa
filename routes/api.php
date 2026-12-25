@@ -27,7 +27,7 @@ Route::middleware('cache.headers:public;max_age=60;etag')->group(function () {
     Route::get('exports/{file}', [ReferenceController::class, 'export'])->where('file', '(institutions|programs)\.(csv|json)');
 });
 
-Route::post('submissions', [SubmissionController::class, 'store'])->middleware('throttle:submissions');
+Route::post('submissions', [SubmissionController::class, 'store']);
 Route::get('submissions/{submission}', [SubmissionController::class, 'status']);
 
 Route::middleware('auth:sanctum')->group(function () {

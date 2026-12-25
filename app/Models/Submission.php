@@ -54,6 +54,14 @@ class Submission extends Model
     }
 
     /**
+     * @return BelongsTo<User, $this>
+     */
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /**
      * Flagged, or not checked yet: not safe to approve without a closer look.
      */
     public function needsAttention(): bool

@@ -1,0 +1,20 @@
+@props(['title' => null])
+
+<x-layouts.base :title="$title" :home="route('admin.dashboard')">
+    <x-slot:nav>
+        <nav aria-label="{{ __('Main') }}" class="flex flex-1 flex-wrap gap-x-5">
+            <x-layouts.nav-link :href="route('admin.queue')" :active="request()->routeIs('admin.queue', 'admin.submission')">{{ __('Review') }}</x-layouts.nav-link>
+            <x-layouts.nav-link :href="route('admin.batches')" :active="request()->routeIs('admin.batches', 'admin.batch')">{{ __('Batches') }}</x-layouts.nav-link>
+            <x-layouts.nav-link :href="route('admin.institutions')" :active="request()->routeIs('admin.institutions', 'admin.institution')">{{ __('Institutions') }}</x-layouts.nav-link>
+            <x-layouts.nav-link :href="route('admin.tags')" :active="request()->routeIs('admin.tags')">{{ __('Tags') }}</x-layouts.nav-link>
+            @can('manage-users')
+                <x-layouts.nav-link :href="route('admin.users')" :active="request()->routeIs('admin.users')">{{ __('Users') }}</x-layouts.nav-link>
+            @endcan
+        </nav>
+        <form method="post" action="{{ route('logout') }}">
+            @csrf
+            <button class="cursor-pointer py-2 text-sm text-text-muted hover:text-text-primary">{{ __('Sign out') }}</button>
+        </form>
+    </x-slot:nav>
+    {{ $slot }}
+</x-layouts.base>
