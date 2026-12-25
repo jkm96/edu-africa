@@ -22,7 +22,21 @@ jobs:
           php-version: '8.4'
           extensions: pdo_sqlite, pdo_mysql, intl
           coverage: none
-      - run: composer install --no-interaction --prefer-dist --no-progress
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      # GitHub sometimes limits downloads (429). Finished downloads are kept between attempts.
+      - name: Install PHP packages
+        env:
+          COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+        run: |
+          for wait in 20 60 0; do
+            composer install --no-interaction --prefer-dist --no-progress && exit 0
+            sleep "$wait"
+          done
+          exit 1
       - run: npm ci && npm run build
       - run: cp .env.example .env && php artisan key:generate
       - name: Start MySQL
@@ -48,7 +62,21 @@ jobs:
         with:
           php-version: '8.4'
           coverage: none
-      - run: composer install --no-interaction --prefer-dist --no-progress
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      # GitHub sometimes limits downloads (429). Finished downloads are kept between attempts.
+      - name: Install PHP packages
+        env:
+          COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+        run: |
+          for wait in 20 60 0; do
+            composer install --no-interaction --prefer-dist --no-progress && exit 0
+            sleep "$wait"
+          done
+          exit 1
       - run: composer audit --locked
       - run: npm audit
       - run: vendor/bin/pint --test
