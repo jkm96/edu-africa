@@ -8,6 +8,7 @@ use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Submission;
 use App\Utils\Enums\AdminRole;
+use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Enums\UserRole;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -147,6 +148,22 @@ class ContributeTest extends TestCase
         $submission = Submission::create(['kind' => 'create', 'status' => 'rejected', 'payload' => ['name' => 'Secret'], 'rejection_reason' => 'Closed', 'submitter_email' => 'me@example.org']);
         $this->get("/contribute/track?reference=$submission->reference")->assertSee('Closed')->assertDontSee('Secret')->assertDontSee('me@example.org');
         $this->get('/contribute/track?reference=nope')->assertSee('No submission has this reference');
+    }
+
+    public function test_tracking_describes_corrections_and_new_institutions_differently(): void
+    {
+        foreach (['create' => 'It is now public.', 'update' => "The institution's page now shows your changes."] as $kind => $text) {
+            $submission = Submission::create(['kind' => $kind, 'status' => 'approved', 'payload' => ['name' => 'Lake'], 'submitter_email' => 'me@example.org']);
+            $page = $this->get("/contribute/track?reference=$submission->reference")->assertSee($text);
+
+            if ($kind === 'update') {
+                $page->assertDontSee('It is now public.');
+            }
+
+            foreach (SubmissionStatus::cases() as $status) {
+                $this->assertTrue(trans()->has("panel.status_help.$kind.$status->value"), "$kind $status->value");
+            }
+        }
     }
 
     public function test_only_the_owner_can_withdraw_and_copy(): void
