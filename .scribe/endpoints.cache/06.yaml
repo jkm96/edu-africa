@@ -129,7 +129,7 @@ endpoints:
         name: data.accreditation_status
         description: ''
         required: false
-        example: unaccredited
+        example: accredited
         type: string
         enumValues:
           - accredited
@@ -143,7 +143,7 @@ endpoints:
         name: data.ownership_type
         description: ''
         required: true
-        example: public
+        example: ngo
         type: string
         enumValues:
           - public
@@ -246,7 +246,7 @@ endpoints:
         name: data.location.country
         description: ''
         required: true
-        example: DJ
+        example: EH
         type: string
         enumValues:
           - DZ
@@ -416,7 +416,7 @@ endpoints:
         name: 'data.programs[].mode'
         description: ''
         required: false
-        example: part_time
+        example: online
         type: string
         enumValues:
           - full_time
@@ -500,8 +500,8 @@ endpoints:
       data:
         name: b
         type: vocational
-        accreditation_status: unaccredited
-        ownership_type: public
+        accreditation_status: accredited
+        ownership_type: ngo
         accreditation_body: 'n'
         accreditation_expires_on: '2026-12-25'
         founded_year: 7
@@ -510,7 +510,7 @@ endpoints:
         phone: kcmyuwpwlvqwrsit
         logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
         location:
-          country: DJ
+          country: EH
           region: b
           city: 'n'
           postal_code: g
@@ -521,7 +521,7 @@ endpoints:
           -
             name: 'y'
             level: diploma
-            mode: part_time
+            mode: online
             duration: v
             faculty_or_school: d
             entry_requirements: l
@@ -561,14 +561,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: 01manrkjne16xxds8m4htyn1rp
+      submission_reference: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -577,8 +577,8 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Submission retrieved successfully","data":{"reference":"01manrkjne16xxds8m4htyn1rp","kind":"create","status":"approved","rejection_reason":null},"errors":null,"meta":[]}'
+        status: 404
+        content: '{"success":false,"message":"Submission not found","data":null,"errors":[],"meta":[]}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json

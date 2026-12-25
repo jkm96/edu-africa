@@ -153,7 +153,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":7,"name":"Medicine","slug":"medicine-6b2df69b42443","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":5,"updated_at":"2026-12-25T04:52:43.000000Z"},{"id":6,"name":"Law","slug":"law-6b2df69a893be","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":5,"updated_at":"2026-12-25T04:52:42.000000Z"},{"id":5,"name":"Medicine","slug":"medicine-6b2df63cedc46","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":4,"updated_at":"2026-12-25T04:51:08.000000Z"},{"id":4,"name":"Law","slug":"law-6b2df63c57ed8","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":4,"updated_at":"2026-12-25T04:51:08.000000Z"},{"id":3,"name":"Certificate in Carpentry","slug":"certificate-in-carpentry-6b2df6006594f","level":"certificate","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":3,"updated_at":"2026-12-25T04:50:08.000000Z"},{"id":2,"name":"Diploma in Accounting","slug":"diploma-in-accounting-6b2df6006334f","level":"diploma","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":2,"updated_at":"2026-12-25T04:50:08.000000Z"},{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df6006020d","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T04:50:08.000000Z"}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":7,"from":1,"to":7}}}'
+        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":3,"name":"Certificate in Carpentry","slug":"certificate-in-carpentry-6b2df8d025d91","level":"certificate","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":3,"updated_at":"2026-12-25T05:02:08.000000Z"},{"id":2,"name":"Diploma in Accounting","slug":"diploma-in-accounting-6b2df8d022ab9","level":"diploma","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":2,"updated_at":"2026-12-25T05:02:08.000000Z"},{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z"}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":3,"from":1,"to":3}}}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
@@ -209,7 +209,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Program retrieved successfully","data":{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df6006020d","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T04:50:08.000000Z","institution":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df6005cd4d","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T04:50:08.000000Z"}},"errors":null,"meta":[]}'
+        content: '{"success":true,"message":"Program retrieved successfully","data":{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z","institution":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df8d01d0b8","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T05:02:08.000000Z"}},"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
@@ -275,7 +275,7 @@ endpoints:
         name: level
         description: ''
         required: true
-        example: masters
+        example: diploma
         type: string
         enumValues:
           - certificate
@@ -291,7 +291,7 @@ endpoints:
         name: mode
         description: ''
         required: false
-        example: part_time
+        example: online
         type: string
         enumValues:
           - full_time
@@ -369,8 +369,8 @@ endpoints:
     cleanBodyParameters:
       institution_id: architecto
       name: 'n'
-      level: masters
-      mode: part_time
+      level: diploma
+      mode: online
       duration: g
       faculty_or_school: z
       entry_requirements: m
@@ -453,7 +453,7 @@ endpoints:
         name: level
         description: ''
         required: true
-        example: degree
+        example: certificate
         type: string
         enumValues:
           - certificate
@@ -547,7 +547,7 @@ endpoints:
     cleanBodyParameters:
       institution_id: architecto
       name: 'n'
-      level: degree
+      level: certificate
       mode: full_time
       duration: g
       faculty_or_school: z

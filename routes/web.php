@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->middleware('panel')->name('home');
 
 Route::middleware(['panel', 'signed', 'throttle:30,1'])->group(function () {
     Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');

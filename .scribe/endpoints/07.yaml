@@ -102,7 +102,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: unverified
+        example: rejected
         type: string
         enumValues:
           - unverified
@@ -141,7 +141,7 @@ endpoints:
       page_number: 1
       sort: '-updated_at'
       updated_since: '2025-01-01T00:00:00Z'
-      status: unverified
+      status: rejected
       flagged: true
     bodyParameters: []
     cleanBodyParameters: []
@@ -243,7 +243,7 @@ endpoints:
         name: include_flagged
         description: 'Also approve flagged submissions. Only with references.'
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -254,7 +254,7 @@ endpoints:
         name: dry_run
         description: 'Show what would happen without changing anything.'
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -265,8 +265,8 @@ endpoints:
       references:
         - architecto
       reason: 'n'
-      include_flagged: false
-      dry_run: false
+      include_flagged: true
+      dry_run: true
     fileParameters: []
     responses: []
     responseFields: []
@@ -412,14 +412,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: 01manrkjne16xxds8m4htyn1rp
+      submission_reference: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -471,14 +471,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: 01manrkjne16xxds8m4htyn1rp
+      submission_reference: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -520,14 +520,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: 01manrkjne16xxds8m4htyn1rp
+      submission_reference: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -581,14 +581,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: 01manrkjne16xxds8m4htyn1rp
+      submission_reference: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []

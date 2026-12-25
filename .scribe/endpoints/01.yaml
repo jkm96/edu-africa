@@ -170,7 +170,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: phone
+        example: whatsapp
         type: string
         enumValues:
           - email
@@ -203,7 +203,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      type: phone
+      type: whatsapp
       label: b
       value: 'n'
     fileParameters: []
@@ -272,7 +272,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: phone
+        example: telegram
         type: string
         enumValues:
           - email
@@ -305,7 +305,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      type: phone
+      type: telegram
       label: b
       value: 'n'
     fileParameters: []

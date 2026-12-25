@@ -108,7 +108,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Locations retrieved successfully","data":[{"id":4,"country":"KE","country_name":"Kenya","region":null,"city":"Kisumu","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":3,"country":"RW","country_name":"Rwanda","region":null,"city":"Kigali","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":2,"country":"GH","country_name":"Ghana","region":null,"city":"Accra","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":4,"from":1,"to":4}}}'
+        content: '{"success":true,"message":"Locations retrieved successfully","data":[{"id":3,"country":"RW","country_name":"Rwanda","region":null,"city":"Kigali","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":2,"country":"GH","country_name":"Ghana","region":null,"city":"Accra","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":3,"from":1,"to":3}}}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
@@ -208,7 +208,7 @@ endpoints:
         name: country
         description: ''
         required: true
-        example: EH
+        example: TZ
         type: string
         enumValues:
           - DZ
@@ -336,7 +336,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      country: EH
+      country: TZ
       region: b
       city: 'n'
       postal_code: g
@@ -397,7 +397,7 @@ endpoints:
         name: country
         description: ''
         required: false
-        example: MR
+        example: TN
         type: string
         enumValues:
           - DZ
@@ -525,7 +525,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      country: MR
+      country: TN
       region: b
       city: 'n'
       postal_code: g

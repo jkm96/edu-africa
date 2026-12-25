@@ -98,7 +98,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: phone
+                  example: whatsapp
                   enum:
                     - email
                     - phone
@@ -182,7 +182,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: phone
+                  example: telegram
                   enum:
                     - email
                     - phone
@@ -474,65 +474,9 @@ paths:
                   message: 'Institutions retrieved successfully'
                   data:
                     -
-                      id: 5
-                      name: 'Hillside University'
-                      slug: hillside-university-6b2df69a88599
-                      type: university
-                      accreditation_status: null
-                      accreditation_body: null
-                      accreditation_expires_on: null
-                      ownership_type: public
-                      founded_year: null
-                      website_url: null
-                      email: null
-                      phone: null
-                      logo_url: null
-                      location_id: 4
-                      source_url: 'https://example.org/hillside'
-                      last_verified_on: null
-                      updated_at: '2026-12-25T04:52:42.000000Z'
-                      location:
-                        id: 4
-                        country: KE
-                        country_name: Kenya
-                        region: null
-                        city: Kisumu
-                        postal_code: null
-                        latitude: null
-                        longitude: null
-                        timezone: null
-                    -
-                      id: 4
-                      name: 'Lakeside University'
-                      slug: lakeside-university-6b2df63c5750f
-                      type: university
-                      accreditation_status: null
-                      accreditation_body: null
-                      accreditation_expires_on: null
-                      ownership_type: public
-                      founded_year: null
-                      website_url: null
-                      email: null
-                      phone: null
-                      logo_url: null
-                      location_id: 4
-                      source_url: 'https://example.org/lakeside'
-                      last_verified_on: null
-                      updated_at: '2026-12-25T04:51:08.000000Z'
-                      location:
-                        id: 4
-                        country: KE
-                        country_name: Kenya
-                        region: null
-                        city: Kisumu
-                        postal_code: null
-                        latitude: null
-                        longitude: null
-                        timezone: null
-                    -
                       id: 1
                       name: 'Sample University of Nairobi (fictional)'
-                      slug: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                      slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                       type: university
                       accreditation_status: unknown
                       accreditation_body: null
@@ -546,7 +490,7 @@ paths:
                       location_id: 1
                       source_url: null
                       last_verified_on: null
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                       location:
                         id: 1
                         country: KE
@@ -563,9 +507,9 @@ paths:
                       current_page: 1
                       last_page: 1
                       page_size: 10
-                      total_count: 3
+                      total_count: 1
                       from: 1
-                      to: 3
+                      to: 1
                 properties:
                   success:
                     type: boolean
@@ -577,65 +521,9 @@ paths:
                     type: array
                     example:
                       -
-                        id: 5
-                        name: 'Hillside University'
-                        slug: hillside-university-6b2df69a88599
-                        type: university
-                        accreditation_status: null
-                        accreditation_body: null
-                        accreditation_expires_on: null
-                        ownership_type: public
-                        founded_year: null
-                        website_url: null
-                        email: null
-                        phone: null
-                        logo_url: null
-                        location_id: 4
-                        source_url: 'https://example.org/hillside'
-                        last_verified_on: null
-                        updated_at: '2026-12-25T04:52:42.000000Z'
-                        location:
-                          id: 4
-                          country: KE
-                          country_name: Kenya
-                          region: null
-                          city: Kisumu
-                          postal_code: null
-                          latitude: null
-                          longitude: null
-                          timezone: null
-                      -
-                        id: 4
-                        name: 'Lakeside University'
-                        slug: lakeside-university-6b2df63c5750f
-                        type: university
-                        accreditation_status: null
-                        accreditation_body: null
-                        accreditation_expires_on: null
-                        ownership_type: public
-                        founded_year: null
-                        website_url: null
-                        email: null
-                        phone: null
-                        logo_url: null
-                        location_id: 4
-                        source_url: 'https://example.org/lakeside'
-                        last_verified_on: null
-                        updated_at: '2026-12-25T04:51:08.000000Z'
-                        location:
-                          id: 4
-                          country: KE
-                          country_name: Kenya
-                          region: null
-                          city: Kisumu
-                          postal_code: null
-                          latitude: null
-                          longitude: null
-                          timezone: null
-                      -
                         id: 1
                         name: 'Sample University of Nairobi (fictional)'
-                        slug: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                        slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                         type: university
                         accreditation_status: unknown
                         accreditation_body: null
@@ -649,7 +537,7 @@ paths:
                         location_id: 1
                         source_url: null
                         last_verified_on: null
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                         location:
                           id: 1
                           country: KE
@@ -665,20 +553,19 @@ paths:
                       properties:
                         id:
                           type: integer
-                          example: 5
+                          example: 1
                         name:
                           type: string
-                          example: 'Hillside University'
+                          example: 'Sample University of Nairobi (fictional)'
                         slug:
                           type: string
-                          example: hillside-university-6b2df69a88599
+                          example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                         type:
                           type: string
                           example: university
                         accreditation_status:
                           type: string
-                          example: null
-                          nullable: true
+                          example: unknown
                         accreditation_body:
                           type: string
                           example: null
@@ -712,23 +599,24 @@ paths:
                           nullable: true
                         location_id:
                           type: integer
-                          example: 4
+                          example: 1
                         source_url:
                           type: string
-                          example: 'https://example.org/hillside'
+                          example: null
+                          nullable: true
                         last_verified_on:
                           type: string
                           example: null
                           nullable: true
                         updated_at:
                           type: string
-                          example: '2026-12-25T04:52:42.000000Z'
+                          example: '2026-12-25T05:02:08.000000Z'
                         location:
                           type: object
                           properties:
                             id:
                               type: integer
-                              example: 4
+                              example: 1
                             country:
                               type: string
                               example: KE
@@ -741,7 +629,7 @@ paths:
                               nullable: true
                             city:
                               type: string
-                              example: Kisumu
+                              example: Nairobi
                             postal_code:
                               type: string
                               example: null
@@ -779,13 +667,13 @@ paths:
                             example: 10
                           total_count:
                             type: integer
-                            example: 3
+                            example: 1
                           from:
                             type: integer
                             example: 1
                           to:
                             type: integer
-                            example: 3
+                            example: 1
       tags:
         - Institutions
       security: []
@@ -811,7 +699,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: vocational
+                  example: college
                   enum:
                     - university
                     - college
@@ -820,7 +708,7 @@ paths:
                 accreditation_status:
                   type: string
                   description: ''
-                  example: unknown
+                  example: accredited
                   enum:
                     - accredited
                     - unaccredited
@@ -829,7 +717,7 @@ paths:
                 ownership_type:
                   type: string
                   description: ''
-                  example: private
+                  example: public
                   enum:
                     - public
                     - private
@@ -908,7 +796,7 @@ paths:
                   data:
                     id: 1
                     name: 'Sample University of Nairobi (fictional)'
-                    slug: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                    slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                     type: university
                     accreditation_status: unknown
                     accreditation_body: null
@@ -922,7 +810,7 @@ paths:
                     location_id: 1
                     source_url: null
                     last_verified_on: null
-                    updated_at: '2026-12-25T04:50:08.000000Z'
+                    updated_at: '2026-12-25T05:02:08.000000Z'
                     location:
                       id: 1
                       country: KE
@@ -937,7 +825,7 @@ paths:
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df6006020d
+                        slug: bsc-computer-science-6b2df8d0208c7
                         level: degree
                         mode: null
                         duration: null
@@ -947,7 +835,7 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                     contacts: []
                     tags:
                       -
@@ -974,7 +862,7 @@ paths:
                         example: 'Sample University of Nairobi (fictional)'
                       slug:
                         type: string
-                        example: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                        example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                       type:
                         type: string
                         example: university
@@ -1025,7 +913,7 @@ paths:
                         nullable: true
                       updated_at:
                         type: string
-                        example: '2026-12-25T04:50:08.000000Z'
+                        example: '2026-12-25T05:02:08.000000Z'
                       location:
                         type: object
                         properties:
@@ -1067,7 +955,7 @@ paths:
                           -
                             id: 1
                             name: 'BSc Computer Science'
-                            slug: bsc-computer-science-6b2df6006020d
+                            slug: bsc-computer-science-6b2df8d0208c7
                             level: degree
                             mode: null
                             duration: null
@@ -1077,7 +965,7 @@ paths:
                             currency: null
                             language_of_instruction: null
                             institution_id: 1
-                            updated_at: '2026-12-25T04:50:08.000000Z'
+                            updated_at: '2026-12-25T05:02:08.000000Z'
                         items:
                           type: object
                           properties:
@@ -1089,7 +977,7 @@ paths:
                               example: 'BSc Computer Science'
                             slug:
                               type: string
-                              example: bsc-computer-science-6b2df6006020d
+                              example: bsc-computer-science-6b2df8d0208c7
                             level:
                               type: string
                               example: degree
@@ -1126,7 +1014,7 @@ paths:
                               example: 1
                             updated_at:
                               type: string
-                              example: '2026-12-25T04:50:08.000000Z'
+                              example: '2026-12-25T05:02:08.000000Z'
                       contacts:
                         type: array
                         example: []
@@ -1181,7 +1069,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: high_school
+                  example: university
                   enum:
                     - university
                     - college
@@ -1190,7 +1078,7 @@ paths:
                 accreditation_status:
                   type: string
                   description: ''
-                  example: unknown
+                  example: unaccredited
                   enum:
                     - accredited
                     - unaccredited
@@ -1199,7 +1087,7 @@ paths:
                 ownership_type:
                   type: string
                   description: ''
-                  example: religious
+                  example: ngo
                   enum:
                     - public
                     - private
@@ -1291,7 +1179,7 @@ paths:
                     -
                       id: 1
                       name: 'BSc Computer Science'
-                      slug: bsc-computer-science-6b2df6006020d
+                      slug: bsc-computer-science-6b2df8d0208c7
                       level: degree
                       mode: null
                       duration: null
@@ -1301,7 +1189,7 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 1
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                   errors: null
                   meta: []
                 properties:
@@ -1317,7 +1205,7 @@ paths:
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df6006020d
+                        slug: bsc-computer-science-6b2df8d0208c7
                         level: degree
                         mode: null
                         duration: null
@@ -1327,7 +1215,7 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                     items:
                       type: object
                       properties:
@@ -1339,7 +1227,7 @@ paths:
                           example: 'BSc Computer Science'
                         slug:
                           type: string
-                          example: bsc-computer-science-6b2df6006020d
+                          example: bsc-computer-science-6b2df8d0208c7
                         level:
                           type: string
                           example: degree
@@ -1376,7 +1264,7 @@ paths:
                           example: 1
                         updated_at:
                           type: string
-                          example: '2026-12-25T04:50:08.000000Z'
+                          example: '2026-12-25T05:02:08.000000Z'
                   errors:
                     type: string
                     example: null
@@ -1500,16 +1388,6 @@ paths:
                   message: 'Locations retrieved successfully'
                   data:
                     -
-                      id: 4
-                      country: KE
-                      country_name: Kenya
-                      region: null
-                      city: Kisumu
-                      postal_code: null
-                      latitude: null
-                      longitude: null
-                      timezone: null
-                    -
                       id: 3
                       country: RW
                       country_name: Rwanda
@@ -1545,9 +1423,9 @@ paths:
                       current_page: 1
                       last_page: 1
                       page_size: 10
-                      total_count: 4
+                      total_count: 3
                       from: 1
-                      to: 4
+                      to: 3
                 properties:
                   success:
                     type: boolean
@@ -1558,16 +1436,6 @@ paths:
                   data:
                     type: array
                     example:
-                      -
-                        id: 4
-                        country: KE
-                        country_name: Kenya
-                        region: null
-                        city: Kisumu
-                        postal_code: null
-                        latitude: null
-                        longitude: null
-                        timezone: null
                       -
                         id: 3
                         country: RW
@@ -1603,20 +1471,20 @@ paths:
                       properties:
                         id:
                           type: integer
-                          example: 4
+                          example: 3
                         country:
                           type: string
-                          example: KE
+                          example: RW
                         country_name:
                           type: string
-                          example: Kenya
+                          example: Rwanda
                         region:
                           type: string
                           example: null
                           nullable: true
                         city:
                           type: string
-                          example: Kisumu
+                          example: Kigali
                         postal_code:
                           type: string
                           example: null
@@ -1654,13 +1522,13 @@ paths:
                             example: 10
                           total_count:
                             type: integer
-                            example: 4
+                            example: 3
                           from:
                             type: integer
                             example: 1
                           to:
                             type: integer
-                            example: 4
+                            example: 3
       tags:
         - Locations
       security: []
@@ -1682,7 +1550,7 @@ paths:
                 country:
                   type: string
                   description: ''
-                  example: EH
+                  example: TZ
                   enum:
                     - DZ
                     - AO
@@ -1869,7 +1737,7 @@ paths:
                 country:
                   type: string
                   description: ''
-                  example: MR
+                  example: TN
                   enum:
                     - DZ
                     - AO
@@ -2107,65 +1975,9 @@ paths:
                   message: 'Programs retrieved successfully'
                   data:
                     -
-                      id: 7
-                      name: Medicine
-                      slug: medicine-6b2df69b42443
-                      level: degree
-                      mode: null
-                      duration: null
-                      faculty_or_school: null
-                      entry_requirements: null
-                      tuition_fee: null
-                      currency: null
-                      language_of_instruction: null
-                      institution_id: 5
-                      updated_at: '2026-12-25T04:52:43.000000Z'
-                    -
-                      id: 6
-                      name: Law
-                      slug: law-6b2df69a893be
-                      level: degree
-                      mode: null
-                      duration: null
-                      faculty_or_school: null
-                      entry_requirements: null
-                      tuition_fee: null
-                      currency: null
-                      language_of_instruction: null
-                      institution_id: 5
-                      updated_at: '2026-12-25T04:52:42.000000Z'
-                    -
-                      id: 5
-                      name: Medicine
-                      slug: medicine-6b2df63cedc46
-                      level: degree
-                      mode: null
-                      duration: null
-                      faculty_or_school: null
-                      entry_requirements: null
-                      tuition_fee: null
-                      currency: null
-                      language_of_instruction: null
-                      institution_id: 4
-                      updated_at: '2026-12-25T04:51:08.000000Z'
-                    -
-                      id: 4
-                      name: Law
-                      slug: law-6b2df63c57ed8
-                      level: degree
-                      mode: null
-                      duration: null
-                      faculty_or_school: null
-                      entry_requirements: null
-                      tuition_fee: null
-                      currency: null
-                      language_of_instruction: null
-                      institution_id: 4
-                      updated_at: '2026-12-25T04:51:08.000000Z'
-                    -
                       id: 3
                       name: 'Certificate in Carpentry'
-                      slug: certificate-in-carpentry-6b2df6006594f
+                      slug: certificate-in-carpentry-6b2df8d025d91
                       level: certificate
                       mode: null
                       duration: null
@@ -2175,11 +1987,11 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 3
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                     -
                       id: 2
                       name: 'Diploma in Accounting'
-                      slug: diploma-in-accounting-6b2df6006334f
+                      slug: diploma-in-accounting-6b2df8d022ab9
                       level: diploma
                       mode: null
                       duration: null
@@ -2189,11 +2001,11 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 2
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                     -
                       id: 1
                       name: 'BSc Computer Science'
-                      slug: bsc-computer-science-6b2df6006020d
+                      slug: bsc-computer-science-6b2df8d0208c7
                       level: degree
                       mode: null
                       duration: null
@@ -2203,16 +2015,16 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 1
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                   errors: null
                   meta:
                     pagination:
                       current_page: 1
                       last_page: 1
                       page_size: 10
-                      total_count: 7
+                      total_count: 3
                       from: 1
-                      to: 7
+                      to: 3
                 properties:
                   success:
                     type: boolean
@@ -2224,65 +2036,9 @@ paths:
                     type: array
                     example:
                       -
-                        id: 7
-                        name: Medicine
-                        slug: medicine-6b2df69b42443
-                        level: degree
-                        mode: null
-                        duration: null
-                        faculty_or_school: null
-                        entry_requirements: null
-                        tuition_fee: null
-                        currency: null
-                        language_of_instruction: null
-                        institution_id: 5
-                        updated_at: '2026-12-25T04:52:43.000000Z'
-                      -
-                        id: 6
-                        name: Law
-                        slug: law-6b2df69a893be
-                        level: degree
-                        mode: null
-                        duration: null
-                        faculty_or_school: null
-                        entry_requirements: null
-                        tuition_fee: null
-                        currency: null
-                        language_of_instruction: null
-                        institution_id: 5
-                        updated_at: '2026-12-25T04:52:42.000000Z'
-                      -
-                        id: 5
-                        name: Medicine
-                        slug: medicine-6b2df63cedc46
-                        level: degree
-                        mode: null
-                        duration: null
-                        faculty_or_school: null
-                        entry_requirements: null
-                        tuition_fee: null
-                        currency: null
-                        language_of_instruction: null
-                        institution_id: 4
-                        updated_at: '2026-12-25T04:51:08.000000Z'
-                      -
-                        id: 4
-                        name: Law
-                        slug: law-6b2df63c57ed8
-                        level: degree
-                        mode: null
-                        duration: null
-                        faculty_or_school: null
-                        entry_requirements: null
-                        tuition_fee: null
-                        currency: null
-                        language_of_instruction: null
-                        institution_id: 4
-                        updated_at: '2026-12-25T04:51:08.000000Z'
-                      -
                         id: 3
                         name: 'Certificate in Carpentry'
-                        slug: certificate-in-carpentry-6b2df6006594f
+                        slug: certificate-in-carpentry-6b2df8d025d91
                         level: certificate
                         mode: null
                         duration: null
@@ -2292,11 +2048,11 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 3
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                       -
                         id: 2
                         name: 'Diploma in Accounting'
-                        slug: diploma-in-accounting-6b2df6006334f
+                        slug: diploma-in-accounting-6b2df8d022ab9
                         level: diploma
                         mode: null
                         duration: null
@@ -2306,11 +2062,11 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 2
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df6006020d
+                        slug: bsc-computer-science-6b2df8d0208c7
                         level: degree
                         mode: null
                         duration: null
@@ -2320,22 +2076,22 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T04:50:08.000000Z'
+                        updated_at: '2026-12-25T05:02:08.000000Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: integer
-                          example: 7
+                          example: 3
                         name:
                           type: string
-                          example: Medicine
+                          example: 'Certificate in Carpentry'
                         slug:
                           type: string
-                          example: medicine-6b2df69b42443
+                          example: certificate-in-carpentry-6b2df8d025d91
                         level:
                           type: string
-                          example: degree
+                          example: certificate
                         mode:
                           type: string
                           example: null
@@ -2366,10 +2122,10 @@ paths:
                           nullable: true
                         institution_id:
                           type: integer
-                          example: 5
+                          example: 3
                         updated_at:
                           type: string
-                          example: '2026-12-25T04:52:43.000000Z'
+                          example: '2026-12-25T05:02:08.000000Z'
                   errors:
                     type: string
                     example: null
@@ -2391,13 +2147,13 @@ paths:
                             example: 10
                           total_count:
                             type: integer
-                            example: 7
+                            example: 3
                           from:
                             type: integer
                             example: 1
                           to:
                             type: integer
-                            example: 7
+                            example: 3
       tags:
         - Programs
       security: []
@@ -2427,7 +2183,7 @@ paths:
                 level:
                   type: string
                   description: ''
-                  example: masters
+                  example: diploma
                   enum:
                     - certificate
                     - diploma
@@ -2437,7 +2193,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: part_time
+                  example: online
                   enum:
                     - full_time
                     - part_time
@@ -2496,7 +2252,7 @@ paths:
                   data:
                     id: 1
                     name: 'BSc Computer Science'
-                    slug: bsc-computer-science-6b2df6006020d
+                    slug: bsc-computer-science-6b2df8d0208c7
                     level: degree
                     mode: null
                     duration: null
@@ -2506,11 +2262,11 @@ paths:
                     currency: null
                     language_of_instruction: null
                     institution_id: 1
-                    updated_at: '2026-12-25T04:50:08.000000Z'
+                    updated_at: '2026-12-25T05:02:08.000000Z'
                     institution:
                       id: 1
                       name: 'Sample University of Nairobi (fictional)'
-                      slug: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                      slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                       type: university
                       accreditation_status: unknown
                       accreditation_body: null
@@ -2524,7 +2280,7 @@ paths:
                       location_id: 1
                       source_url: null
                       last_verified_on: null
-                      updated_at: '2026-12-25T04:50:08.000000Z'
+                      updated_at: '2026-12-25T05:02:08.000000Z'
                   errors: null
                   meta: []
                 properties:
@@ -2545,7 +2301,7 @@ paths:
                         example: 'BSc Computer Science'
                       slug:
                         type: string
-                        example: bsc-computer-science-6b2df6006020d
+                        example: bsc-computer-science-6b2df8d0208c7
                       level:
                         type: string
                         example: degree
@@ -2582,7 +2338,7 @@ paths:
                         example: 1
                       updated_at:
                         type: string
-                        example: '2026-12-25T04:50:08.000000Z'
+                        example: '2026-12-25T05:02:08.000000Z'
                       institution:
                         type: object
                         properties:
@@ -2594,7 +2350,7 @@ paths:
                             example: 'Sample University of Nairobi (fictional)'
                           slug:
                             type: string
-                            example: sample-university-of-nairobi-fictional-6b2df6005cd4d
+                            example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
                           type:
                             type: string
                             example: university
@@ -2645,7 +2401,7 @@ paths:
                             nullable: true
                           updated_at:
                             type: string
-                            example: '2026-12-25T04:50:08.000000Z'
+                            example: '2026-12-25T05:02:08.000000Z'
                   errors:
                     type: string
                     example: null
@@ -2682,7 +2438,7 @@ paths:
                 level:
                   type: string
                   description: ''
-                  example: degree
+                  example: certificate
                   enum:
                     - certificate
                     - diploma
@@ -3353,12 +3109,12 @@ paths:
           in: query
           name: status
           description: ''
-          example: unverified
+          example: rejected
           required: false
           schema:
             type: string
             description: ''
-            example: unverified
+            example: rejected
             enum:
               - unverified
               - pending
@@ -3463,11 +3219,11 @@ paths:
                 include_flagged:
                   type: boolean
                   description: 'Also approve flagged submissions. Only with references.'
-                  example: false
+                  example: true
                 dry_run:
                   type: boolean
                   description: 'Show what would happen without changing anything.'
-                  example: false
+                  example: true
               required:
                 - action
                 - references
@@ -3579,7 +3335,7 @@ paths:
         in: path
         name: submission_reference
         description: ''
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         required: true
         schema:
           type: string
@@ -3597,7 +3353,7 @@ paths:
         in: path
         name: submission_reference
         description: ''
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         required: true
         schema:
           type: string
@@ -3628,7 +3384,7 @@ paths:
         in: path
         name: submission_reference
         description: ''
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         required: true
         schema:
           type: string
@@ -3646,7 +3402,7 @@ paths:
         in: path
         name: submission_reference
         description: ''
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         required: true
         schema:
           type: string
@@ -3711,7 +3467,7 @@ paths:
                     accreditation_status:
                       type: string
                       description: ''
-                      example: unaccredited
+                      example: accredited
                       enum:
                         - accredited
                         - unaccredited
@@ -3720,7 +3476,7 @@ paths:
                     ownership_type:
                       type: string
                       description: ''
-                      example: public
+                      example: ngo
                       enum:
                         - public
                         - private
@@ -3769,7 +3525,7 @@ paths:
                         country:
                           type: string
                           description: ''
-                          example: DJ
+                          example: EH
                           enum:
                             - DZ
                             - AO
@@ -3883,7 +3639,7 @@ paths:
                           mode:
                             type: string
                             description: ''
-                            example: part_time
+                            example: online
                             enum:
                               - full_time
                               - part_time
@@ -3941,49 +3697,32 @@ paths:
       description: ''
       parameters: []
       responses:
-        200:
+        404:
           description: ''
           content:
             application/json:
               schema:
                 type: object
                 example:
-                  success: true
-                  message: 'Submission retrieved successfully'
-                  data:
-                    reference: 01manrkjne16xxds8m4htyn1rp
-                    kind: create
-                    status: approved
-                    rejection_reason: null
-                  errors: null
+                  success: false
+                  message: 'Submission not found'
+                  data: null
+                  errors: []
                   meta: []
                 properties:
                   success:
                     type: boolean
-                    example: true
+                    example: false
                   message:
                     type: string
-                    example: 'Submission retrieved successfully'
+                    example: 'Submission not found'
                   data:
-                    type: object
-                    properties:
-                      reference:
-                        type: string
-                        example: 01manrkjne16xxds8m4htyn1rp
-                      kind:
-                        type: string
-                        example: create
-                      status:
-                        type: string
-                        example: approved
-                      rejection_reason:
-                        type: string
-                        example: null
-                        nullable: true
-                  errors:
                     type: string
                     example: null
                     nullable: true
+                  errors:
+                    type: array
+                    example: []
                   meta:
                     type: array
                     example: []
@@ -3995,7 +3734,7 @@ paths:
         in: path
         name: submission_reference
         description: ''
-        example: 01manrkjne16xxds8m4htyn1rp
+        example: architecto
         required: true
         schema:
           type: string
