@@ -4,7 +4,6 @@ namespace App\Services\Institution;
 
 use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
 
 interface InstitutionServiceInterface
@@ -13,7 +12,7 @@ interface InstitutionServiceInterface
 
     public function store(CreateInstitutionRequest $request);
 
-    public function submit(SubmitInstitutionRequest $request);
+    public function restore(string $id);
 
     public function show(string $idOrSlug);
 

@@ -5,14 +5,16 @@ namespace App\Models;
 use App\Utils\Enums\AccreditationStatus;
 use App\Utils\Enums\InstitutionType;
 use App\Utils\Enums\OwnershipType;
+use App\Utils\Traits\RecordsRevisions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Institution extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsRevisions, SoftDeletes;
 
     protected $fillable = [
         'name',

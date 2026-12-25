@@ -4,14 +4,17 @@ namespace App\Models;
 
 use App\Utils\Enums\ProgramLevel;
 use App\Utils\Enums\ProgramMode;
+use App\Utils\Traits\RecordsRevisions;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Program extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsRevisions, SoftDeletes;
 
     protected $fillable = [
         'institution_id',
@@ -36,6 +39,14 @@ class Program extends Model
         });
     }
 
+    /**
+     * Programs of a deleted institution are hidden, and return if it is restored.
+     */
+    public function scopeVisible(Builder $query): void
+    {
+        $query->whereHas('institution');
+    }
+
     protected $casts = [
         'level' => ProgramLevel::class,
         'mode' => ProgramMode::class,
@@ -49,8 +60,8 @@ class Program extends Model
     public static function findByIdOrSlug(int|string $key): ?self
     {
         return ctype_digit((string) $key)
-            ? static::find((int) $key)
-            : static::where('slug', $key)->first();
+            ? static::visible()->find((int) $key)
+            : static::visible()->where('slug', $key)->first();
     }
 
     public static function findByIdOrSlugOrFail(int|string $key): self

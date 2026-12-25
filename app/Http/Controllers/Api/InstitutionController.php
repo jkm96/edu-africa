@@ -5,11 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
 use App\Models\Institution;
 use App\Services\Institution\InstitutionServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Institutions
@@ -36,15 +34,6 @@ class InstitutionController extends Controller
     public function store(CreateInstitutionRequest $request)
     {
         return $this->institutionService->store($request);
-    }
-
-    /**
-     * Allows one to submit institution creation request alongside
-     * location and a list of programs
-     */
-    public function submit(SubmitInstitutionRequest $request)
-    {
-        return $this->institutionService->submit($request);
     }
 
     /**
@@ -77,5 +66,13 @@ class InstitutionController extends Controller
     public function programs(string $id)
     {
         return $this->institutionService->programs($id);
+    }
+
+    /**
+     * Restore a deleted institution and its programs.
+     */
+    public function restore(string $id)
+    {
+        return $this->institutionService->restore($id);
     }
 }

@@ -18,7 +18,7 @@ class ProgramService implements ProgramServiceInterface
     public function index(ProgramQueryRequest $queryRequest)
     {
         $filters = $queryRequest->validated();
-        $query = Program::query()->orderBy('created_at', 'desc')->orderBy('id', 'desc');
+        $query = Program::visible()->orderBy('created_at', 'desc')->orderBy('id', 'desc');
 
         $this->applyProgramFilters($query, $filters);
 

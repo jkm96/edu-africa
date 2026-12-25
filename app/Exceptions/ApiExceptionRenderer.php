@@ -39,6 +39,7 @@ class ApiExceptionRenderer
             $e->getPrevious() instanceof ModelNotFoundException => [
                 404, class_basename($e->getPrevious()->getModel()).' not found', [],
             ],
+            $e instanceof ApiException => [$e->getStatusCode(), $e->getMessage(), []],
             $e instanceof HttpExceptionInterface => [
                 $e->getStatusCode(),
                 Response::$statusTexts[$e->getStatusCode()] ?? 'Request failed',

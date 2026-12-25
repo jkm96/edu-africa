@@ -4,16 +4,12 @@ namespace App\Services\Institution;
 
 use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
 use App\Http\Resources\InstitutionResource;
 use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
-use App\Models\Location;
 use App\Utils\Helpers\ResponseHelpers;
 use App\Utils\Traits\RecordFilterTrait;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
 
 class InstitutionService implements InstitutionServiceInterface
 {
@@ -42,28 +38,6 @@ class InstitutionService implements InstitutionServiceInterface
 
         return ResponseHelpers::ConvertToJsonResponseWrapper(
             new InstitutionResource($institution),
-            'Institution created successfully',
-            201
-        );
-    }
-
-    public function submit(SubmitInstitutionRequest $request)
-    {
-        $data = $request->validated();
-
-        $institution = DB::transaction(function () use ($data) {
-            $location = Location::create($data['location']);
-
-            $institution = Institution::create(
-                Arr::except($data, ['location', 'programs']) + ['location_id' => $location->id]
-            );
-            $institution->programs()->createMany($data['programs'] ?? []);
-
-            return $institution;
-        });
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new InstitutionResource($institution->load('location')),
             'Institution created successfully',
             201
         );
@@ -100,6 +74,18 @@ class InstitutionService implements InstitutionServiceInterface
         return ResponseHelpers::ConvertToJsonResponseWrapper(
             ['name' => $institution->name],
             'Institution deleted successfully',
+            200
+        );
+    }
+
+    public function restore(string $id)
+    {
+        $institution = Institution::onlyTrashed()->findOrFail($id);
+        $institution->restore();
+
+        return ResponseHelpers::ConvertToJsonResponseWrapper(
+            new InstitutionResource($institution),
+            'Institution restored successfully',
             200
         );
     }

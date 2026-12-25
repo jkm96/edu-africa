@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Institution;
 use App\Models\Program;
+use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -11,11 +12,18 @@ class ProgramTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsRole(UserRole::ADMIN);
+    }
+
     public function test_it_creates_a_program_using_an_institution_slug(): void
     {
         $institution = Institution::factory()->create();
 
-        $this->postJson('/api/programs', [
+        $this->postJson('/api/v1/programs', [
             'institution_id' => $institution->slug,
             'name' => 'BSc Physics',
             'level' => 'degree',
@@ -24,7 +32,7 @@ class ProgramTest extends TestCase
 
     public function test_it_rejects_unknown_level_and_mode(): void
     {
-        $this->postJson('/api/programs', [
+        $this->postJson('/api/v1/programs', [
             'institution_id' => Institution::factory()->create()->id,
             'name' => 'BSc Physics',
             'level' => 'nonsense',
@@ -36,7 +44,7 @@ class ProgramTest extends TestCase
     {
         $program = Program::factory()->create(['name' => 'BSc Physics']);
 
-        $this->postJson('/api/programs', [
+        $this->postJson('/api/v1/programs', [
             'institution_id' => $program->institution_id,
             'name' => 'bsc physics',
             'level' => 'degree',
@@ -47,7 +55,7 @@ class ProgramTest extends TestCase
     {
         $program = Program::factory()->create();
 
-        $this->patchJson("/api/programs/{$program->id}", ['duration' => '5 years'])
+        $this->patchJson("/api/v1/programs/{$program->id}", ['duration' => '5 years'])
             ->assertOk()
             ->assertJsonPath('data.duration', '5 years')
             ->assertJsonPath('data.name', $program->name);
@@ -57,14 +65,14 @@ class ProgramTest extends TestCase
     {
         $program = Program::factory()->create();
 
-        $this->deleteJson("/api/programs/{$program->id}")
+        $this->deleteJson("/api/v1/programs/{$program->id}")
             ->assertOk()
             ->assertJsonPath('succeeded', true);
     }
 
     public function test_a_missing_program_is_a_404(): void
     {
-        $this->getJson('/api/programs/999')->assertNotFound()->assertJsonPath('message', 'Program not found');
+        $this->getJson('/api/v1/programs/999')->assertNotFound()->assertJsonPath('message', 'Program not found');
     }
 
     public function test_it_filters_programs(): void
@@ -72,7 +80,7 @@ class ProgramTest extends TestCase
         $program = Program::factory()->create(['level' => 'masters']);
         Program::factory()->create(['level' => 'degree']);
 
-        $this->getJson('/api/programs?level=masters&institution='.$program->institution->slug)
+        $this->getJson('/api/v1/programs?level=masters&institution='.$program->institution->slug)
             ->assertOk()
             ->assertJsonCount(1, 'data.data')
             ->assertJsonPath('data.data.0.id', $program->id);
