@@ -1,24 +1,24 @@
+{{-- Toasts live in one store. They show on the page, or inside the top modal: everything outside an open modal is dimmed and cannot be clicked. --}}
 @php
     $flashes = collect(['success', 'error'])->filter(fn ($type) => session()->has($type))
         ->map(fn ($type) => ['type' => $type, 'message' => session($type)])->values();
 @endphp
 
-<div
-    x-data="{
-        toasts: [], next: 0,
-        add(toast) { const id = this.next++; this.toasts.push({ ...toast, id }); if (toast.type !== 'error') setTimeout(() => this.remove(id), 6000) },
-        remove(id) { this.toasts = this.toasts.filter(toast => toast.id !== id) },
-    }"
-    x-init="{{ \Illuminate\Support\Js::from($flashes) }}.forEach(toast => add(toast))"
-    x-on:global-toast.window="add($event.detail.details)"
-    class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col items-end gap-2"
-    aria-live="polite"
->
-    <template x-for="toast in toasts" :key="toast.id">
-        <div class="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg"
-             :class="toast.type === 'error' ? 'border-text-danger bg-background-danger text-text-danger' : 'border-text-success bg-background-success text-text-success'">
-            <p class="flex-1" x-text="toast.message"></p>
-            <button type="button" x-on:click="remove(toast.id)" class="min-w-6 cursor-pointer text-lg leading-none" aria-label="{{ __('Dismiss') }}">&times;</button>
-        </div>
-    </template>
-</div>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('toasts', {
+            items: [], modals: [], next: 0,
+            add(toast) {
+                const id = this.next++;
+                this.items.push({ ...toast, id });
+                if (toast.type !== 'error') setTimeout(() => this.remove(id), 6000);
+            },
+            remove(id) { this.items = this.items.filter(toast => toast.id !== id) },
+            modal(name, open) { this.modals = [...this.modals.filter(other => other !== name), ...(open ? [name] : [])] },
+            shownIn(place) { return (this.modals.at(-1) ?? 'page') === place ? this.items : [] },
+        });
+        {{ \Illuminate\Support\Js::from($flashes) }}.forEach(toast => Alpine.store('toasts').add(toast));
+        window.addEventListener('global-toast', event => Alpine.store('toasts').add(event.detail.details));
+    });
+</script>
+<x-ui.toast-list place="page" />
