@@ -6,8 +6,13 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class BaseQueryRequest extends FormRequest
+abstract class BaseQueryRequest extends FormRequest
 {
+    /**
+     * @return array<string, mixed>
+     */
+    abstract public function rules(): array;
+
     /**
      * Get the validated data from the request and trim all string fields.
      *
