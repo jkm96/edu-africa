@@ -15,9 +15,7 @@ use Illuminate\Http\Request;
  */
 class LocationController extends Controller
 {
-    public function __construct(protected LocationServiceInterface $locationService)
-    {
-    }
+    public function __construct(protected LocationServiceInterface $locationService) {}
 
     /**
      * Display a listing of the resource.

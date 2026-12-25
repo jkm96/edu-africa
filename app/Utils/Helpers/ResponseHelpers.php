@@ -7,21 +7,15 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ResponseHelpers
 {
-    /**
-     * @param $data
-     * @param $message
-     * @param $statusCode
-     * @return JsonResponse
-     */
     public static function ConvertToJsonResponseWrapper($data, $message, $statusCode): JsonResponse
     {
         $succeeded = $statusCode === 200;
 
         $response = [
-            "data" => $data,
-            "status_code" => $statusCode,
-            "message" => $message,
-            "succeeded" => $succeeded,
+            'data' => $data,
+            'status_code' => $statusCode,
+            'message' => $message,
+            'succeeded' => $succeeded,
         ];
 
         return response()->json($response, $statusCode);
@@ -46,13 +40,13 @@ class ResponseHelpers
         }
 
         $response = [
-            "data" => [
+            'data' => [
                 'paging_meta_data' => $paginationData,
-                'data' => $data
+                'data' => $data,
             ],
-            "status_code" => $statusCode,
-            "message" => $message,
-            "succeeded" => $succeeded,
+            'status_code' => $statusCode,
+            'message' => $message,
+            'succeeded' => $succeeded,
         ];
 
         return response()->json($response, $statusCode);

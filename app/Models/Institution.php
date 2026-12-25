@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 class Institution extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'name',
         'slug',
@@ -32,13 +33,13 @@ class Institution extends Model
     {
         static::creating(function ($institution) {
             if (empty($institution->slug)) {
-                $institution->slug = Str::slug($institution->name . '-' . uniqid());
+                $institution->slug = Str::slug($institution->name.'-'.uniqid());
             }
         });
 
         static::updating(function ($institution) {
             if ($institution->isDirty('name')) {
-                $institution->slug = Str::slug($institution->name . '-' . uniqid());
+                $institution->slug = Str::slug($institution->name.'-'.uniqid());
             }
         });
     }

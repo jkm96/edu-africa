@@ -27,12 +27,12 @@ class CreateInstitutionRequest extends FormRequest
             'type' => ['nullable', 'string', 'max:100'],
             'accreditation_status' => ['nullable', 'string', 'max:100'],
             'ownership_type' => ['nullable', 'string', 'max:100'],
-            'founded_year' => ['nullable', 'integer', 'min:1000', 'max:' . date('Y')],
+            'founded_year' => ['nullable', 'integer', 'min:1000', 'max:'.date('Y')],
             'website_url' => ['nullable', 'url'],
             'email' => ['nullable', 'email'],
             'phone' => ['nullable', 'string', 'max:20'],
             'logo_url' => ['nullable', 'url'],
-            'location_id' => ['required', 'exists:locations,id']
+            'location_id' => ['required', 'exists:locations,id'],
         ];
     }
 }

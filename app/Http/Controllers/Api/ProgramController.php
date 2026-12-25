@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Program\UpsertProgramRequest;
 use App\Http\Requests\Program\ProgramQueryRequest;
+use App\Http\Requests\Program\UpsertProgramRequest;
 use App\Services\Program\ProgramServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Programs
@@ -15,9 +14,7 @@ use Illuminate\Http\Request;
  */
 class ProgramController extends Controller
 {
-    public function __construct(private ProgramServiceInterface $programService)
-    {
-    }
+    public function __construct(private ProgramServiceInterface $programService) {}
 
     /**
      * Display a listing of the resource.

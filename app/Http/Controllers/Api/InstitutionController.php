@@ -7,8 +7,6 @@ use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
 use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
-use App\Http\Requests\Location\CreateLocationRequest;
-use App\Http\Resources\InstitutionResource;
 use App\Models\Institution;
 use App\Services\Institution\InstitutionServiceInterface;
 use Illuminate\Http\Request;
@@ -62,7 +60,7 @@ class InstitutionController extends Controller
      */
     public function update(UpdateInstitutionRequest $request, string $id)
     {
-        return $this->institutionService->update($request,$id);
+        return $this->institutionService->update($request, $id);
     }
 
     /**

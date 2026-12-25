@@ -53,8 +53,9 @@ class InstitutionService implements InstitutionServiceInterface
         try {
             $validatedData = $request->validated();
             $location = Location::findOrFail($validatedData['location_id']);
-            if (empty($location))
-                throw new ModelNotFoundException("Location provided not found");
+            if (empty($location)) {
+                throw new ModelNotFoundException('Location provided not found');
+            }
 
             $institution = Institution::create($validatedData);
 
@@ -93,6 +94,7 @@ class InstitutionService implements InstitutionServiceInterface
             // Attach programs
             $programs = collect($data['programs'] ?? [])->map(function ($program) use ($institution) {
                 $program['institution_id'] = $institution->id;
+
                 return $program;
             });
 
@@ -112,7 +114,7 @@ class InstitutionService implements InstitutionServiceInterface
 
             return ResponseHelpers::ConvertToJsonResponseWrapper(
                 null,
-                'Failed to create institution: ' . $e->getMessage(),
+                'Failed to create institution: '.$e->getMessage(),
                 500
             );
         }
@@ -146,8 +148,9 @@ class InstitutionService implements InstitutionServiceInterface
             $data = $request->validated();
 
             $location = Location::find($data['location_id']);
-            if (empty($location))
-                throw new ModelNotFoundException("Location provided not found");
+            if (empty($location)) {
+                throw new ModelNotFoundException('Location provided not found');
+            }
 
             $institution->update($data);
 
@@ -173,7 +176,7 @@ class InstitutionService implements InstitutionServiceInterface
             $institution->delete();
 
             return ResponseHelpers::ConvertToJsonResponseWrapper(
-                ['name'=> $name],
+                ['name' => $name],
                 'Institution deleted successfully',
                 200
             );
@@ -187,17 +190,17 @@ class InstitutionService implements InstitutionServiceInterface
     }
 
     /**
-     * @param string $id
      * @return mixed
      */
     public function getInstitution(string $id)
     {
         $institution = is_numeric($id)
-            ? Institution::find((int)$id)
+            ? Institution::find((int) $id)
             : Institution::where('slug', $id)->first();
 
-        if (empty($institution))
-            throw new ModelNotFoundException("Institution not found");
+        if (empty($institution)) {
+            throw new ModelNotFoundException('Institution not found');
+        }
 
         return $institution;
     }

@@ -30,13 +30,13 @@ class Program extends Model
     {
         static::creating(function ($program) {
             if (empty($program->slug)) {
-                $program->slug = Str::slug($program->name . '-' . uniqid());
+                $program->slug = Str::slug($program->name.'-'.uniqid());
             }
         });
 
         static::updating(function ($program) {
             if ($program->isDirty('name')) {
-                $program->slug = Str::slug($program->name . '-' . uniqid());
+                $program->slug = Str::slug($program->name.'-'.uniqid());
             }
         });
     }

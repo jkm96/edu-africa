@@ -2,8 +2,8 @@
 
 namespace App\Services\Program;
 
-use App\Http\Requests\Program\UpsertProgramRequest;
 use App\Http\Requests\Program\ProgramQueryRequest;
+use App\Http\Requests\Program\UpsertProgramRequest;
 use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
 use App\Models\Program;
@@ -52,7 +52,7 @@ class ProgramService implements ProgramServiceInterface
             return ResponseHelpers::ConvertToJsonResponseWrapper(
                 [
                     'error' => 'The program name already exists in this institution.',
-                    'institution_name' => $institution->name
+                    'institution_name' => $institution->name,
                 ],
                 'Validation failed',
                 422
@@ -97,7 +97,7 @@ class ProgramService implements ProgramServiceInterface
             return ResponseHelpers::ConvertToJsonResponseWrapper(
                 [
                     'error' => 'The program name already exists in this institution.',
-                    'institution_name' => $institution->name
+                    'institution_name' => $institution->name,
                 ],
                 'Validation failed',
                 422
@@ -126,35 +126,35 @@ class ProgramService implements ProgramServiceInterface
     }
 
     /**
-     * @param mixed $institutionIdOrSlug
+     * @param  mixed  $institutionIdOrSlug
      * @return mixed
      */
     public function checkIfInstitutionExists($institutionIdOrSlug)
     {
         $institution = is_numeric($institutionIdOrSlug)
-            ? Institution::find((int)$institutionIdOrSlug)
+            ? Institution::find((int) $institutionIdOrSlug)
             : Institution::where('slug', $institutionIdOrSlug)->first();
 
-        if (empty($institution))
-            throw new ModelNotFoundException("Institution not found");
+        if (empty($institution)) {
+            throw new ModelNotFoundException('Institution not found');
+        }
 
         return $institution;
     }
 
     /**
-     * @param $id
      * @return mixed
      */
     public function getProgram($id)
     {
         $program = is_numeric($id)
-            ? Program::find((int)$id)
+            ? Program::find((int) $id)
             : Program::where('slug', $id)->first();
 
-        if (empty($program))
-            throw new ModelNotFoundException("Program not found");
+        if (empty($program)) {
+            throw new ModelNotFoundException('Program not found');
+        }
 
         return $program;
     }
 }
-

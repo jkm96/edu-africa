@@ -6,7 +6,6 @@ use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
 use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
-use App\Http\Requests\Location\CreateLocationRequest;
 
 interface InstitutionServiceInterface
 {

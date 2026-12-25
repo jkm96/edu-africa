@@ -23,9 +23,9 @@ class ProgramQueryRequest extends BaseQueryRequest
     public function rules(): array
     {
         return $this->commonRules() + [
-                'institution' => ['nullable', 'string'],
-                'level' => ['nullable', 'string'],
-                'mode' => ['nullable', 'string'],
-            ];
+            'institution' => ['nullable', 'string'],
+            'level' => ['nullable', 'string'],
+            'mode' => ['nullable', 'string'],
+        ];
     }
 }

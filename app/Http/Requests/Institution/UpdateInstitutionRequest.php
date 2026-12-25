@@ -27,12 +27,12 @@ class UpdateInstitutionRequest extends FormRequest
             'type' => ['sometimes', 'string'],
             'accreditation_status' => ['sometimes', 'string'],
             'ownership_type' => ['sometimes', 'string'],
-            'founded_year' => ['sometimes', 'integer', 'min:1000', 'max:' . date('Y')],
+            'founded_year' => ['sometimes', 'integer', 'min:1000', 'max:'.date('Y')],
             'website_url' => ['sometimes', 'nullable', 'url'],
             'email' => ['sometimes', 'nullable', 'email'],
             'phone' => ['sometimes', 'nullable', 'string'],
             'logo_url' => ['sometimes', 'nullable', 'url'],
-            'location_id' => ['sometimes', 'exists:locations,id']
+            'location_id' => ['sometimes', 'exists:locations,id'],
         ];
     }
 }

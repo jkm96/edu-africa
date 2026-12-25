@@ -20,6 +20,7 @@ class LocationService implements LocationServiceInterface
     {
         try {
             $location = Location::create($createLocationRequest->validated());
+
             return ResponseHelpers::ConvertToJsonResponseWrapper(
                 new LocationResource($location),
                 'Location added successfully',

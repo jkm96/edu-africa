@@ -8,6 +8,7 @@ enum ContactType: string
     case PHONE = 'phone';
     case WHATSAPP = 'whatsapp';
     case TELEGRAM = 'telegram';
+
     public static function values(): array
     {
         return array_column(self::cases(), 'value');
