@@ -45,7 +45,10 @@ Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(fun
 // Admin panel. Fortify adds the sign-in pages.
 Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
     Route::get('invitation/{user}', [SignInController::class, 'invitation'])->middleware(['signed', 'throttle:10,1'])->name('invitation');
-    Route::view('two-factor', 'auth.two-factor')->middleware(['auth', EnsureStaff::class, 'password.confirm'])->name('two-factor');
+    Route::middleware(['auth', EnsureStaff::class, 'password.confirm'])->group(function () {
+        Route::view('two-factor', 'auth.two-factor')->name('two-factor');
+        Route::get('two-factor/recovery-codes', [SignInController::class, 'recoveryCodes'])->name('two-factor.codes');
+    });
 
     Route::middleware(['auth', 'staff'])->group(function () {
         Route::get('/', Admin\Dashboard::class)->name('dashboard');

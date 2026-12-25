@@ -68,4 +68,27 @@ class SignInController extends Controller
             'email' => $user->email,
         ]);
     }
+
+    /**
+     * The user's own recovery codes as a text file.
+     */
+    public function recoveryCodes(Request $request)
+    {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($user->hasEnabledTwoFactorAuthentication(), 404);
+
+        $lines = [
+            __('EduAfrika recovery codes for :email', ['email' => $user->email]),
+            __('Each code works once. Making new codes cancels these.'),
+            '',
+            ...$user->recoveryCodes(),
+        ];
+
+        return response()->streamDownload(
+            fn () => print (implode("\r\n", $lines)."\r\n"),
+            'eduafrika-recovery-codes.txt',
+            ['Content-Type' => 'text/plain; charset=UTF-8']
+        );
+    }
 }

@@ -197,4 +197,25 @@ class SignInTest extends TestCase
         $this->artisan('admin:reset-two-factor', ['email' => $user->email])->assertSuccessful();
         $this->assertFalse($user->refresh()->hasEnabledTwoFactorAuthentication());
     }
+
+    public function test_recovery_codes_can_be_downloaded_after_setup(): void
+    {
+        $url = route('admin.two-factor.codes');
+        $confirmed = ['auth.password_confirmed_at' => time()];
+        $this->get($url)->assertRedirect(route('login'));
+
+        $this->signIn(UserRole::PARTNER);
+        $this->withSession($confirmed)->get($url)->assertForbidden();
+
+        $this->signIn(UserRole::ADMIN, twoFactor: false);
+        $this->withSession($confirmed)->get($url)->assertNotFound();
+
+        $user = $this->signIn(UserRole::ADMIN);
+        $this->withSession(['auth.password_confirmed_at' => 0])->get($url)->assertRedirect(route('password.confirm'));
+        $this->withSession($confirmed)->get(route('admin.two-factor'))->assertSee($url);
+
+        $response = $this->get($url)->assertOk()->assertDownload('eduafrika-recovery-codes.txt');
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+        $this->assertStringContainsString($user->recoveryCodes()[0], $response->streamedContent());
+    }
 }

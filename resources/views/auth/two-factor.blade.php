@@ -10,12 +10,15 @@
                     <li>{{ $code }}</li>
                 @endforeach
             </ul>
-            <form method="post" action="{{ route('two-factor.regenerate-recovery-codes') }}">
-                @csrf
-                <x-ui.button type="submit" variant="secondary">{{ __('Make new codes') }}</x-ui.button>
-            </form>
+            <div class="flex flex-wrap gap-3">
+                <x-ui.button :href="route('admin.two-factor.codes')">{{ __('Download codes') }}</x-ui.button>
+                <form method="post" action="{{ route('two-factor.regenerate-recovery-codes') }}">
+                    @csrf
+                    <x-ui.button type="submit" variant="secondary">{{ __('Make new codes') }}</x-ui.button>
+                </form>
+            </div>
         </x-ui.card>
-        <x-ui.button :href="route('admin.dashboard')">{{ __('Go to the admin panel') }}</x-ui.button>
+        <x-ui.button variant="secondary" :href="route('admin.dashboard')">{{ __('Go to the admin panel') }}</x-ui.button>
     @elseif ($user->two_factor_secret)
         <x-ui.card>
             <p class="mb-3 text-sm">{{ __('Scan this with an authenticator app, then enter the code it shows.') }}</p>
