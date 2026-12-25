@@ -12,6 +12,7 @@ use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -49,6 +50,24 @@ class SubmissionTest extends TestCase
         $header = 'name,type,ownership_type,location.country,location.city,source_url';
 
         return UploadedFile::fake()->createWithContent('import.csv', implode("\n", [$header, ...$rows]));
+    }
+
+    public function test_the_confirmation_link_is_logged_only_in_local_development(): void
+    {
+        Mail::fake();
+        Log::spy();
+        $this->postJson('/api/v1/submissions', $this->body() + ['email' => 'a@example.org'])->assertStatus(202);
+        Log::shouldNotHaveReceived('info');
+
+        $this->app['env'] = 'local';
+        $this->postJson('/api/v1/submissions', $this->body('Other College') + ['email' => 'a@example.org'])->assertStatus(202);
+        $this->app['env'] = 'testing';
+
+        Log::shouldHaveReceived('info')->once()->withArgs(function (string $message) {
+            $this->get(substr($message, (int) strpos($message, 'http')))->assertOk()->assertSee('Confirm');
+
+            return true;
+        });
     }
 
     public function test_an_anonymous_submission_waits_for_confirmation_and_then_review(): void

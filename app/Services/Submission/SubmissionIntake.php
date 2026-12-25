@@ -16,6 +16,7 @@ use App\Utils\Enums\SubmissionKind;
 use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Rules\InstitutionRules;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -69,7 +70,13 @@ class SubmissionIntake extends BaseService
                 return $this->success($submission, __('Submission received'));
             }
 
-            Mail::to($submission->submitter_email)->queue(new ConfirmSubmission($submission));
+            $mail = new ConfirmSubmission($submission);
+            Mail::to($submission->submitter_email)->queue($mail);
+
+            // For testing without a queue worker. Never elsewhere: the link proves who owns the address.
+            if (app()->isLocal()) {
+                Log::info("Confirmation link for submission {$submission->reference}: {$mail->url()}");
+            }
 
             return $this->success($submission, __('Submission received. Confirm it using the link sent to your email'));
         }, __('Unable to save the submission'));

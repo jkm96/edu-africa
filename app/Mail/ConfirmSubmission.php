@@ -27,11 +27,16 @@ class ConfirmSubmission extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(text: 'mail.confirm-submission', with: [
-            'url' => URL::temporarySignedRoute(
-                'submissions.confirm',
-                now()->addHours(48),
-                ['submission' => $this->submission->reference]
-            ),
+            'url' => $this->url(),
         ]);
+    }
+
+    public function url(): string
+    {
+        return URL::temporarySignedRoute(
+            'submissions.confirm',
+            now()->addHours(48),
+            ['submission' => $this->submission->reference]
+        );
     }
 }
