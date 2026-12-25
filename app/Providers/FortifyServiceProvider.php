@@ -39,6 +39,11 @@ class FortifyServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('login:'.hash('sha256', Str::lower((string) $request->string('email')).'|'.$request->ip())),
             Limit::perMinute(20)->by('login-ip:'.$request->ip()),
         ]);
+        // Fortify has no limiter for its password reset forms, so this one runs on all its routes (see config/fortify.php).
+        RateLimiter::for('password-reset', fn (Request $request) => $request->routeIs('password.email', 'password.update') ? [
+            Limit::perMinute(5)->by('password-reset:'.$request->ip()),
+            Limit::perHour(20)->by('password-reset-hour:'.$request->ip()),
+        ] : Limit::none());
         RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)->by('2fa:'.$request->session()->get('login.id')));
     }
 

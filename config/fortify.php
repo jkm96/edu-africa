@@ -15,7 +15,7 @@ return [
     'home' => '/admin',
     'prefix' => 'admin',
     'domain' => null,
-    'middleware' => ['web', 'panel'],
+    'middleware' => ['web', 'panel', 'throttle:password-reset'],
     'auth_middleware' => 'auth',
     'limiters' => [
         'login' => 'login',

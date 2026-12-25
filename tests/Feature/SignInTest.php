@@ -96,6 +96,30 @@ class SignInTest extends TestCase
         Auth::forgetGuards();
     }
 
+    public function test_the_hidden_field_stops_bots(): void
+    {
+        Mail::fake();
+        $this->post('/contribute/sign-in', ['email' => 'a@example.org', 'nickname' => 'x'])->assertSessionHasErrors('nickname');
+        Mail::assertNothingQueued();
+        // Browsers send the field empty.
+        $this->post('/contribute/sign-in', ['email' => 'a@example.org', 'nickname' => ''])->assertSessionHas('sent');
+    }
+
+    public function test_the_staff_password_forms_are_limited(): void
+    {
+        for ($i = 0; $i < 3; $i++) {
+            $this->post('/admin/forgot-password', ['email' => "a$i@example.org"])->assertRedirect();
+        }
+        for ($i = 0; $i < 2; $i++) {
+            $this->post('/admin/reset-password', [])->assertRedirect();
+        }
+
+        $this->post('/admin/forgot-password', ['email' => 'b@example.org'])->assertTooManyRequests();
+        $this->post('/admin/reset-password', [])->assertTooManyRequests();
+        $this->get('/admin/forgot-password')->assertOk();
+        $this->get('/admin/login')->assertOk();
+    }
+
     public function test_a_link_works_once_and_only_for_fifteen_minutes(): void
     {
         $token = $this->requestLink('a@example.org');

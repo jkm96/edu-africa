@@ -88,7 +88,7 @@ By submitting, you agree to publish the data under [CC BY 4.0](LICENSE-DATA.md).
 3. A moderator approves or rejects. New, unflagged entries from partners are published automatically.
 
 Partners can import up to 1000 institutions from a CSV file, at `/contribute/import` or `POST /api/v1/submissions/import`.
-Without an account, one person can send five submissions an hour.
+Without an account, one person can send five submissions an hour. Contributors can send 30 and partners 300, imports not included.
 
 ## 🛡️ Admin panel
 

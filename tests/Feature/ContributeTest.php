@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -106,6 +107,35 @@ class ContributeTest extends TestCase
             'data' => ['name' => 'Z', 'type' => 'college', 'ownership_type' => 'public', 'location' => ['country' => 'KE']],
         ])->assertTooManyRequests();
         $this->assertDatabaseCount('submissions', 5);
+    }
+
+    public function test_an_account_has_an_hourly_limit_by_role(): void
+    {
+        foreach ([UserRole::CONTRIBUTOR, UserRole::PARTNER] as $role) {
+            $user = $this->signIn($role);
+            RateLimiter::increment('submit-user:'.$user->id, 3600, $role->hourlySubmissions() - 1);
+            $before = Submission::count();
+
+            $this->filledForm('First')->set('accepted', true)->call('send')->assertHasNoErrors();
+            $this->filledForm('Second')->set('accepted', true)->call('send')
+                ->assertDispatched('global-toast', fn ($name, $params) => $params['details']['type'] === 'error');
+            $this->assertSame($before + 1, Submission::count());
+        }
+    }
+
+    public function test_tracking_is_limited_and_has_a_hidden_field(): void
+    {
+        $submission = Submission::create(['kind' => 'create', 'status' => 'rejected', 'payload' => ['name' => 'X'], 'rejection_reason' => 'Closed', 'submitter_email' => 'me@example.org']);
+        $url = "/contribute/track?reference=$submission->reference&nickname=";
+
+        $this->get($url.'x')->assertOk()->assertSee('Leave the hidden field empty')->assertDontSee('Closed');
+        for ($i = 0; $i < 9; $i++) {
+            $this->get($url)->assertOk()->assertSee('Closed');
+        }
+        $this->get($url)->assertTooManyRequests();
+        // Neither the empty page nor signing in is affected.
+        $this->get('/contribute/track')->assertOk();
+        $this->get('/contribute/sign-in')->assertOk();
     }
 
     public function test_search_and_tracking(): void

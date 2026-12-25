@@ -49,6 +49,8 @@ class SubmissionIntake extends BaseService
         return $this->execute(function () use ($payload, $target, $sourceUrl, $sender, $email, $ip) {
             if ($sender === null) {
                 HourlyLimit::hit(['submit-ip:'.$ip => 5, 'submit-email:'.hash('sha256', Str::lower((string) $email)) => 5]);
+            } elseif ($sender instanceof User) {
+                HourlyLimit::hit(['submit-user:'.$sender->id => $sender->role->hourlySubmissions()]);
             }
 
             $submission = Submission::create([

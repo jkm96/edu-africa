@@ -51,10 +51,7 @@
                             <x-ui.field type="email" wire:model="email" :label="__('Your email')" :hint="__('We send a link to confirm the submission. It is not published.')" autocomplete="email" required />
                         @endguest
                         <x-contribute.licence wire:model="accepted" />
-                        <div class="sr-only" aria-hidden="true">
-                            <label>{{ __('Leave this empty') }} <input type="text" wire:model="nickname" tabindex="-1" autocomplete="off"></label>
-                        </div>
-                        @error('nickname')<x-ui.notice tone="danger">{{ $message }}</x-ui.notice>@enderror
+                        <x-ui.bot-trap wire:model="nickname" />
                     </div>
                 </x-ui.card>
             @endif

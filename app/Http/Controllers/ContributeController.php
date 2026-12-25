@@ -20,9 +20,13 @@ class ContributeController extends Controller
     {
         $reference = trim((string) $request->string('reference'));
 
+        $isBot = $request->filled('nickname');
+
+        // Not validate(): it would redirect back to this same address, again and again.
         return view('contribute.track', [
             'reference' => $reference,
-            'submission' => Str::isUlid($reference) ? Submission::where('reference', $reference)->first() : null,
+            'isBot' => $isBot,
+            'submission' => ! $isBot && Str::isUlid($reference) ? Submission::where('reference', $reference)->first() : null,
         ]);
     }
 

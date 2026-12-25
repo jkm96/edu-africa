@@ -2,6 +2,7 @@
     <x-ui.card>
         <form method="get" action="{{ route('contribute.track') }}" class="space-y-4">
             <x-ui.field name="reference" :label="__('Reference')" :value="$reference" :hint="__('The 26 characters you received when you sent it')" autocomplete="off" required />
+            <x-ui.bot-trap name="nickname" />
             <x-ui.button type="submit">{{ __('Check') }}</x-ui.button>
         </form>
     </x-ui.card>
@@ -12,6 +13,8 @@
                 <p class="mt-3 text-sm">{{ __('Reason:') }} {{ $submission->rejection_reason }}</p>
             @endif
         </x-ui.card>
+    @elseif ($isBot)
+        <x-ui.notice tone="danger">{{ __('Leave the hidden field empty.') }}</x-ui.notice>
     @elseif ($reference !== '')
         <x-ui.notice tone="danger">{{ __('No submission has this reference.') }}</x-ui.notice>
     @endif

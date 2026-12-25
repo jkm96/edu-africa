@@ -7,6 +7,7 @@
             @csrf
             <p class="text-sm text-text-muted">{{ __('We will email you a link. No password is needed.') }}</p>
             <x-ui.field name="email" type="email" :label="__('Email')" :value="old('email')" autocomplete="email" required />
+            <x-ui.bot-trap name="nickname" />
             <x-ui.button type="submit">{{ __('Email me a link') }}</x-ui.button>
         </form>
     </x-ui.card>

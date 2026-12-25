@@ -33,7 +33,7 @@ Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(fun
         Route::get('/', Contribute\Find::class)->name('home');
         Route::get('new', Contribute\Submit::class)->name('create');
         Route::get('correct/{institution:slug}', Contribute\Submit::class)->name('correct');
-        Route::get('track', [ContributeController::class, 'track'])->middleware('throttle:30,1')->name('track');
+        Route::get('track', [ContributeController::class, 'track'])->middleware('throttle:track')->name('track');
         Route::get('mine', Contribute\Mine::class)->middleware('auth:web')->name('mine');
 
         Route::middleware(['auth:web', 'can:import'])->controller(ContributeController::class)->group(function () {

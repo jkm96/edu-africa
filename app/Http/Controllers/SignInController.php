@@ -18,7 +18,10 @@ class SignInController extends Controller
 
     public function store(Request $request, SignInService $signIn)
     {
-        $data = $request->validate(['email' => ['required', 'email', 'max:255']]);
+        $data = $request->validate(
+            ['email' => ['required', 'email', 'max:255'], 'nickname' => ['prohibited']],
+            ['nickname.prohibited' => __('Leave the hidden field empty.')]
+        );
         $result = $signIn->requestLink($data['email'], (string) $request->ip());
 
         return $result->failed()

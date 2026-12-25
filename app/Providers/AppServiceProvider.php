@@ -96,6 +96,11 @@ class AppServiceProvider extends ServiceProvider
                 : Limit::perMinute(60)->by('ip:'.$request->ip());
         });
 
+        // Opening the empty page is cheap; looking up a reference is what a bot would repeat.
+        RateLimiter::for('track', fn (Request $request) => $request->filled('reference')
+            ? [Limit::perMinute(10)->by('track:'.$request->ip()), Limit::perHour(100)->by('track-hour:'.$request->ip())]
+            : Limit::perMinute(30)->by('track-page:'.$request->ip()));
+
         // Livewire sends every keystroke of a search and every click here.
         RateLimiter::for('panel', fn (Request $request) => Limit::perMinute(180)->by('panel:'.(($id = Auth::guard('admin')->id()) ? "admin-{$id}" : Auth::guard('web')->id() ?? $request->ip())));
         Livewire::setUpdateRoute(fn ($handle) => Route::post('/livewire/update', $handle)->middleware(['web', 'throttle:panel']));
