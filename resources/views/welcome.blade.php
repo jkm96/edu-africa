@@ -1,6 +1,6 @@
 @php($api = url('/api/v1'))
 
-<x-layouts.base width="max-w-4xl" home="/">
+<x-layouts.base width="max-w-4xl">
     <x-slot:nav>
         <nav aria-label="{{ __('Main') }}" class="flex flex-1 flex-wrap gap-x-5">
             <x-layouts.nav-link href="/docs">{{ __('Docs') }}</x-layouts.nav-link>
