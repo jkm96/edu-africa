@@ -104,7 +104,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: reverted
+        example: unverified
         type: string
         enumValues:
           - unverified
@@ -112,6 +112,7 @@ endpoints:
           - approved
           - rejected
           - reverted
+          - withdrawn
         exampleWasSpecified: false
         nullable: true
         deprecated: false
@@ -131,7 +132,7 @@ endpoints:
         name: flagged
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -142,8 +143,8 @@ endpoints:
       page_number: 1
       sort: '-updated_at'
       updated_since: '2025-01-01T00:00:00Z'
-      status: reverted
-      flagged: false
+      status: unverified
+      flagged: true
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -151,11 +152,11 @@ endpoints:
       -
         custom: []
         status: 401
-        content: '{"type":"about:blank","title":"Unauthorized","status":401,"detail":"A valid API token is required."}'
+        content: '{"success":false,"message":"A valid API token is required.","data":null,"errors":[],"meta":[]}'
         headers:
-          content-type: application/problem+json
-          www-authenticate: Bearer
           cache-control: 'no-cache, private'
+          content-type: application/json
+          www-authenticate: Bearer
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -197,7 +198,7 @@ endpoints:
         name: action
         description: ''
         required: true
-        example: reject
+        example: approve
         type: string
         enumValues:
           - approve
@@ -262,7 +263,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      action: reject
+      action: approve
       references:
         - architecto
       reason: 'n'
@@ -322,11 +323,11 @@ endpoints:
       -
         custom: []
         status: 401
-        content: '{"type":"about:blank","title":"Unauthorized","status":401,"detail":"A valid API token is required."}'
+        content: '{"success":false,"message":"A valid API token is required.","data":null,"errors":[],"meta":[]}'
         headers:
-          content-type: application/problem+json
-          www-authenticate: Bearer
           cache-control: 'no-cache, private'
+          content-type: application/json
+          www-authenticate: Bearer
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -413,14 +414,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: architecto
+        example: 01manrkjne16xxds8m4htyn1rp
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: architecto
+      submission_reference: 01manrkjne16xxds8m4htyn1rp
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -430,11 +431,11 @@ endpoints:
       -
         custom: []
         status: 401
-        content: '{"type":"about:blank","title":"Unauthorized","status":401,"detail":"A valid API token is required."}'
+        content: '{"success":false,"message":"A valid API token is required.","data":null,"errors":[],"meta":[]}'
         headers:
-          content-type: application/problem+json
-          www-authenticate: Bearer
           cache-control: 'no-cache, private'
+          content-type: application/json
+          www-authenticate: Bearer
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -472,14 +473,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: architecto
+        example: 01manrkjne16xxds8m4htyn1rp
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: architecto
+      submission_reference: 01manrkjne16xxds8m4htyn1rp
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -521,14 +522,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: architecto
+        example: 01manrkjne16xxds8m4htyn1rp
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: architecto
+      submission_reference: 01manrkjne16xxds8m4htyn1rp
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -582,14 +583,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: architecto
+        example: 01manrkjne16xxds8m4htyn1rp
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: architecto
+      submission_reference: 01manrkjne16xxds8m4htyn1rp
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []

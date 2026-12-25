@@ -110,12 +110,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"paging_meta_data":{"current_page":1,"total_pages":1,"page_size":10,"total_count":3,"last_page":1,"from":1,"to":3},"data":[{"id":3,"country":"RW","country_name":"Rwanda","region":null,"city":"Kigali","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":2,"country":"GH","country_name":"Ghana","region":null,"city":"Accra","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}]},"status_code":200,"message":"Locations retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Locations retrieved successfully","data":[{"id":4,"country":"KE","country_name":"Kenya","region":null,"city":"Kisumu","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":3,"country":"RW","country_name":"Rwanda","region":null,"city":"Kigali","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":2,"country":"GH","country_name":"Ghana","region":null,"city":"Accra","postal_code":null,"latitude":null,"longitude":null,"timezone":null},{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":4,"from":1,"to":4}}}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '54'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -166,12 +166,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"status_code":200,"message":"Location retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Location retrieved successfully","data":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '53'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -210,7 +210,7 @@ endpoints:
         name: country
         description: ''
         required: true
-        example: BJ
+        example: EH
         type: string
         enumValues:
           - DZ
@@ -338,7 +338,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      country: BJ
+      country: EH
       region: b
       city: 'n'
       postal_code: g
@@ -399,7 +399,7 @@ endpoints:
         name: country
         description: ''
         required: false
-        example: BF
+        example: MR
         type: string
         enumValues:
           - DZ
@@ -527,7 +527,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      country: BF
+      country: MR
       region: b
       city: 'n'
       postal_code: g

@@ -74,6 +74,17 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      accept_licence:
+        custom: []
+        name: accept_licence
+        description: 'Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so. Must be accepted.'
+        required: true
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       data:
         custom: []
         name: data
@@ -101,7 +112,7 @@ endpoints:
         name: data.type
         description: ''
         required: true
-        example: university
+        example: vocational
         type: string
         enumValues:
           - university
@@ -116,7 +127,7 @@ endpoints:
         name: data.accreditation_status
         description: ''
         required: false
-        example: unknown
+        example: unaccredited
         type: string
         enumValues:
           - accredited
@@ -130,7 +141,7 @@ endpoints:
         name: data.ownership_type
         description: ''
         required: true
-        example: private
+        example: public
         type: string
         enumValues:
           - public
@@ -233,7 +244,7 @@ endpoints:
         name: data.location.country
         description: ''
         required: true
-        example: AO
+        example: DJ
         type: string
         enumValues:
           - DZ
@@ -387,7 +398,7 @@ endpoints:
         name: 'data.programs[].level'
         description: ''
         required: true
-        example: degree
+        example: diploma
         type: string
         enumValues:
           - certificate
@@ -403,7 +414,7 @@ endpoints:
         name: 'data.programs[].mode'
         description: ''
         required: false
-        example: full_time
+        example: part_time
         type: string
         enumValues:
           - full_time
@@ -483,11 +494,12 @@ endpoints:
       institution: b
       source_url: 'http://bailey.com/'
       email: rempel.chadrick@example.org
+      accept_licence: true
       data:
         name: b
-        type: university
-        accreditation_status: unknown
-        ownership_type: private
+        type: vocational
+        accreditation_status: unaccredited
+        ownership_type: public
         accreditation_body: 'n'
         accreditation_expires_on: '2026-12-25'
         founded_year: 7
@@ -496,7 +508,7 @@ endpoints:
         phone: kcmyuwpwlvqwrsit
         logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
         location:
-          country: AO
+          country: DJ
           region: b
           city: 'n'
           postal_code: g
@@ -506,8 +518,8 @@ endpoints:
         programs:
           -
             name: 'y'
-            level: degree
-            mode: full_time
+            level: diploma
+            mode: part_time
             duration: v
             faculty_or_school: d
             entry_requirements: l
@@ -547,14 +559,14 @@ endpoints:
         name: submission_reference
         description: ''
         required: true
-        example: architecto
+        example: 01manrkjne16xxds8m4htyn1rp
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      submission_reference: architecto
+      submission_reference: 01manrkjne16xxds8m4htyn1rp
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -563,13 +575,13 @@ endpoints:
     responses:
       -
         custom: []
-        status: 404
-        content: '{"type":"about:blank","title":"Not Found","status":404,"detail":"Submission not found"}'
+        status: 200
+        content: '{"success":true,"message":"Submission retrieved successfully","data":{"reference":"01manrkjne16xxds8m4htyn1rp","kind":"create","status":"approved","rejection_reason":null},"errors":null,"meta":[]}'
         headers:
-          content-type: application/problem+json
           cache-control: 'no-cache, private'
+          content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '46'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -616,7 +628,19 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-    cleanBodyParameters: []
+      accept_licence:
+        custom: []
+        name: accept_licence
+        description: 'Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so. Must be accepted.'
+        required: true
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      accept_licence: true
     fileParameters:
       file: null
     responses: []

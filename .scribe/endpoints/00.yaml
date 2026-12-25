@@ -267,12 +267,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"paging_meta_data":{"current_page":1,"total_pages":1,"page_size":10,"total_count":1,"last_page":1,"from":1,"to":1},"data":[{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2de7b007cc0","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T03:49:04.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}}]},"status_code":200,"message":"Institutions retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Institutions retrieved successfully","data":[{"id":5,"name":"Hillside University","slug":"hillside-university-6b2df69a88599","type":"university","accreditation_status":null,"accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":4,"source_url":"https:\/\/example.org\/hillside","last_verified_on":null,"updated_at":"2026-12-25T04:52:42.000000Z","location":{"id":4,"country":"KE","country_name":"Kenya","region":null,"city":"Kisumu","postal_code":null,"latitude":null,"longitude":null,"timezone":null}},{"id":4,"name":"Lakeside University","slug":"lakeside-university-6b2df63c5750f","type":"university","accreditation_status":null,"accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":4,"source_url":"https:\/\/example.org\/lakeside","last_verified_on":null,"updated_at":"2026-12-25T04:51:08.000000Z","location":{"id":4,"country":"KE","country_name":"Kenya","region":null,"city":"Kisumu","postal_code":null,"latitude":null,"longitude":null,"timezone":null}},{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df6005cd4d","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T04:50:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":3,"from":1,"to":3}}}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '59'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -323,12 +323,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2de7b007cc0","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T03:49:04.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"programs":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2de7b00a9b5","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T03:49:04.000000Z"}],"contacts":[],"tags":[{"id":1,"name":"Stem","slug":"stem"}]},"status_code":200,"message":"Institution retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Institution retrieved successfully","data":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df6005cd4d","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T04:50:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"programs":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df6006020d","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T04:50:08.000000Z"}],"contacts":[],"tags":[{"id":1,"name":"Stem","slug":"stem"}]},"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '58'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -379,7 +379,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2de7b00a9b5","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T03:49:04.000000Z"}],"status_code":200,"message":"Programs retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df6006020d","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T04:50:08.000000Z"}],"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
@@ -434,7 +434,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: college
+        example: vocational
         type: string
         enumValues:
           - university
@@ -463,235 +463,6 @@ endpoints:
         name: ownership_type
         description: ''
         required: true
-        example: ngo
-        type: string
-        enumValues:
-          - public
-          - private
-          - religious
-          - ngo
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      accreditation_body:
-        custom: []
-        name: accreditation_body
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: 'n'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      accreditation_expires_on:
-        custom: []
-        name: accreditation_expires_on
-        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
-        required: false
-        example: '2026-12-25'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      founded_year:
-        custom: []
-        name: founded_year
-        description: 'Must be at least 800. Must not be greater than 2026.'
-        required: false
-        example: 7
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      website_url:
-        custom: []
-        name: website_url
-        description: 'Must be a valid URL. Must not be greater than 255 characters.'
-        required: false
-        example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      email:
-        custom: []
-        name: email
-        description: 'Must be a valid email address. Must not be greater than 255 characters.'
-        required: false
-        example: mya96@example.com
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      phone:
-        custom: []
-        name: phone
-        description: 'Must not be greater than 20 characters.'
-        required: false
-        example: kcmyuwpwlvqwrsit
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      logo_url:
-        custom: []
-        name: logo_url
-        description: 'Must be a valid URL. Must not be greater than 255 characters.'
-        required: false
-        example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      location_id:
-        custom: []
-        name: location_id
-        description: 'Must match an existing stored value.'
-        required: true
-        example: 16
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      source_url:
-        custom: []
-        name: source_url
-        description: 'Must be a valid URL. Must not be greater than 255 characters.'
-        required: false
-        example: 'http://bailey.com/'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      last_verified_on:
-        custom: []
-        name: last_verified_on
-        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
-        required: false
-        example: '2023-01-18'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-    cleanBodyParameters:
-      name: b
-      type: college
-      accreditation_status: unknown
-      ownership_type: ngo
-      accreditation_body: 'n'
-      accreditation_expires_on: '2026-12-25'
-      founded_year: 7
-      website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
-      email: mya96@example.com
-      phone: kcmyuwpwlvqwrsit
-      logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
-      location_id: 16
-      source_url: 'http://bailey.com/'
-      last_verified_on: '2023-01-18'
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth:
-      - headers
-      - Authorization
-      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - PUT
-      - PATCH
-    uri: 'api/v1/institutions/{id}'
-    metadata:
-      custom: []
-      groupName: Institutions
-      groupDescription: |-
-
-        APIs for managing institutions
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Update an institution.'
-      description: ''
-      authenticated: true
-      deprecated: false
-    headers:
-      Authorization: 'Bearer {YOUR_AUTH_KEY}'
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters:
-      id:
-        custom: []
-        name: id
-        description: 'The ID of the institution.'
-        required: true
-        example: 1
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-    cleanUrlParameters:
-      id: 1
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      name:
-        custom: []
-        name: name
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: b
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      type:
-        custom: []
-        name: type
-        description: ''
-        required: false
-        example: university
-        type: string
-        enumValues:
-          - university
-          - college
-          - high_school
-          - vocational
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      accreditation_status:
-        custom: []
-        name: accreditation_status
-        description: ''
-        required: false
-        example: unknown
-        type: string
-        enumValues:
-          - accredited
-          - unaccredited
-          - unknown
-        exampleWasSpecified: false
-        nullable: true
-        deprecated: false
-      ownership_type:
-        custom: []
-        name: ownership_type
-        description: ''
-        required: false
         example: private
         type: string
         enumValues:
@@ -783,6 +554,235 @@ endpoints:
         custom: []
         name: location_id
         description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      source_url:
+        custom: []
+        name: source_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://bailey.com/'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      last_verified_on:
+        custom: []
+        name: last_verified_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
+        required: false
+        example: '2023-01-18'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      type: vocational
+      accreditation_status: unknown
+      ownership_type: private
+      accreditation_body: 'n'
+      accreditation_expires_on: '2026-12-25'
+      founded_year: 7
+      website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+      email: mya96@example.com
+      phone: kcmyuwpwlvqwrsit
+      logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+      location_id: 16
+      source_url: 'http://bailey.com/'
+      last_verified_on: '2023-01-18'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/institutions/{id}'
+    metadata:
+      custom: []
+      groupName: Institutions
+      groupDescription: |-
+
+        APIs for managing institutions
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update an institution.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the institution.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      type:
+        custom: []
+        name: type
+        description: ''
+        required: false
+        example: high_school
+        type: string
+        enumValues:
+          - university
+          - college
+          - high_school
+          - vocational
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_status:
+        custom: []
+        name: accreditation_status
+        description: ''
+        required: false
+        example: unknown
+        type: string
+        enumValues:
+          - accredited
+          - unaccredited
+          - unknown
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ownership_type:
+        custom: []
+        name: ownership_type
+        description: ''
+        required: false
+        example: religious
+        type: string
+        enumValues:
+          - public
+          - private
+          - religious
+          - ngo
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_body:
+        custom: []
+        name: accreditation_body
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      accreditation_expires_on:
+        custom: []
+        name: accreditation_expires_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: false
+        example: '2026-12-25'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      founded_year:
+        custom: []
+        name: founded_year
+        description: 'Must be at least 800. Must not be greater than 2026.'
+        required: false
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      website_url:
+        custom: []
+        name: website_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: mya96@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Must not be greater than 20 characters.'
+        required: false
+        example: kcmyuwpwlvqwrsit
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      logo_url:
+        custom: []
+        name: logo_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      location_id:
+        custom: []
+        name: location_id
+        description: 'Must match an existing stored value.'
         required: false
         example: 16
         type: integer
@@ -814,9 +814,9 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: university
+      type: high_school
       accreditation_status: unknown
-      ownership_type: private
+      ownership_type: religious
       accreditation_body: 'n'
       accreditation_expires_on: '2026-12-25'
       founded_year: 7

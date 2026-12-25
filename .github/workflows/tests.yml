@@ -23,6 +23,7 @@ jobs:
           extensions: pdo_sqlite, pdo_mysql, intl
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci && npm run build
       - run: cp .env.example .env && php artisan key:generate
       - name: Start MySQL
         if: matrix.database == 'mysql'
@@ -49,5 +50,6 @@ jobs:
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: composer audit --locked
+      - run: npm audit
       - run: vendor/bin/pint --test
       - run: php vendor/bin/phpstan analyse --no-progress --memory-limit=1G

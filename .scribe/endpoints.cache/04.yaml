@@ -36,12 +36,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":[{"id":2,"name":"Business","slug":"business"},{"id":1,"name":"Stem","slug":"stem"},{"id":3,"name":"Trades","slug":"trades"}],"status_code":200,"message":"Tags retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Tags retrieved successfully","data":[{"id":2,"name":"Business","slug":"business"},{"id":1,"name":"Stem","slug":"stem"},{"id":3,"name":"Trades","slug":"trades"}],"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '50'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -92,12 +92,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"id":1,"name":"Stem","slug":"stem"},"status_code":200,"message":"Tag retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Tag retrieved successfully","data":{"id":1,"name":"Stem","slug":"stem"},"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '49'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
     responseFields: []

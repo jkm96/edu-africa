@@ -330,15 +330,16 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 56
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: [],
-    &quot;status_code&quot;: 200,
+    &quot;success&quot;: true,
     &quot;message&quot;: &quot;Contacts retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;data&quot;: [],
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -472,18 +473,19 @@ fetch(url, {
             <summary style="cursor: pointer;">
                 <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
             </summary>
-            <pre><code class="language-http">content-type: application/problem+json
-cache-control: no-cache, private
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 55
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;type&quot;: &quot;about:blank&quot;,
-    &quot;title&quot;: &quot;Not Found&quot;,
-    &quot;status&quot;: 404,
-    &quot;detail&quot;: &quot;Contact not found&quot;
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Contact not found&quot;,
+    &quot;data&quot;: null,
+    &quot;errors&quot;: [],
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -604,7 +606,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"email\",
+    \"type\": \"phone\",
     \"label\": \"b\",
     \"value\": \"n\"
 }"
@@ -623,7 +625,7 @@ const headers = {
 };
 
 let body = {
-    "type": "email",
+    "type": "phone",
     "label": "b",
     "value": "n"
 };
@@ -742,10 +744,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-institutions--institution_id--contacts"
-               value="email"
+               value="phone"
                data-component="body">
     <br>
-<p>Example: <code>email</code></p>
+<p>Example: <code>phone</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>email</code></li> <li><code>phone</code></li> <li><code>whatsapp</code></li> <li><code>telegram</code></li></ul>
         </div>
@@ -794,7 +796,7 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"telegram\",
+    \"type\": \"phone\",
     \"label\": \"b\",
     \"value\": \"n\"
 }"
@@ -813,7 +815,7 @@ const headers = {
 };
 
 let body = {
-    "type": "telegram",
+    "type": "phone",
     "label": "b",
     "value": "n"
 };
@@ -948,10 +950,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-v1-institutions--institution_id--contacts--id-"
-               value="telegram"
+               value="phone"
                data-component="body">
     <br>
-<p>Example: <code>telegram</code></p>
+<p>Example: <code>phone</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>email</code></li> <li><code>phone</code></li> <li><code>whatsapp</code></li> <li><code>telegram</code></li></ul>
         </div>
@@ -1193,57 +1195,116 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 59
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: {
-        &quot;paging_meta_data&quot;: {
-            &quot;current_page&quot;: 1,
-            &quot;total_pages&quot;: 1,
-            &quot;page_size&quot;: 10,
-            &quot;total_count&quot;: 1,
-            &quot;last_page&quot;: 1,
-            &quot;from&quot;: 1,
-            &quot;to&quot;: 1
-        },
-        &quot;data&quot;: [
-            {
-                &quot;id&quot;: 1,
-                &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-                &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2de7b007cc0&quot;,
-                &quot;type&quot;: &quot;university&quot;,
-                &quot;accreditation_status&quot;: &quot;unknown&quot;,
-                &quot;accreditation_body&quot;: null,
-                &quot;accreditation_expires_on&quot;: null,
-                &quot;ownership_type&quot;: &quot;public&quot;,
-                &quot;founded_year&quot;: null,
-                &quot;website_url&quot;: null,
-                &quot;email&quot;: null,
-                &quot;phone&quot;: null,
-                &quot;logo_url&quot;: null,
-                &quot;location_id&quot;: 1,
-                &quot;source_url&quot;: null,
-                &quot;last_verified_on&quot;: null,
-                &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;,
-                &quot;location&quot;: {
-                    &quot;id&quot;: 1,
-                    &quot;country&quot;: &quot;KE&quot;,
-                    &quot;country_name&quot;: &quot;Kenya&quot;,
-                    &quot;region&quot;: null,
-                    &quot;city&quot;: &quot;Nairobi&quot;,
-                    &quot;postal_code&quot;: null,
-                    &quot;latitude&quot;: null,
-                    &quot;longitude&quot;: null,
-                    &quot;timezone&quot;: null
-                }
-            }
-        ]
-    },
-    &quot;status_code&quot;: 200,
+    &quot;success&quot;: true,
     &quot;message&quot;: &quot;Institutions retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 5,
+            &quot;name&quot;: &quot;Hillside University&quot;,
+            &quot;slug&quot;: &quot;hillside-university-6b2df69a88599&quot;,
+            &quot;type&quot;: &quot;university&quot;,
+            &quot;accreditation_status&quot;: null,
+            &quot;accreditation_body&quot;: null,
+            &quot;accreditation_expires_on&quot;: null,
+            &quot;ownership_type&quot;: &quot;public&quot;,
+            &quot;founded_year&quot;: null,
+            &quot;website_url&quot;: null,
+            &quot;email&quot;: null,
+            &quot;phone&quot;: null,
+            &quot;logo_url&quot;: null,
+            &quot;location_id&quot;: 4,
+            &quot;source_url&quot;: &quot;https://example.org/hillside&quot;,
+            &quot;last_verified_on&quot;: null,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:52:42.000000Z&quot;,
+            &quot;location&quot;: {
+                &quot;id&quot;: 4,
+                &quot;country&quot;: &quot;KE&quot;,
+                &quot;country_name&quot;: &quot;Kenya&quot;,
+                &quot;region&quot;: null,
+                &quot;city&quot;: &quot;Kisumu&quot;,
+                &quot;postal_code&quot;: null,
+                &quot;latitude&quot;: null,
+                &quot;longitude&quot;: null,
+                &quot;timezone&quot;: null
+            }
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;name&quot;: &quot;Lakeside University&quot;,
+            &quot;slug&quot;: &quot;lakeside-university-6b2df63c5750f&quot;,
+            &quot;type&quot;: &quot;university&quot;,
+            &quot;accreditation_status&quot;: null,
+            &quot;accreditation_body&quot;: null,
+            &quot;accreditation_expires_on&quot;: null,
+            &quot;ownership_type&quot;: &quot;public&quot;,
+            &quot;founded_year&quot;: null,
+            &quot;website_url&quot;: null,
+            &quot;email&quot;: null,
+            &quot;phone&quot;: null,
+            &quot;logo_url&quot;: null,
+            &quot;location_id&quot;: 4,
+            &quot;source_url&quot;: &quot;https://example.org/lakeside&quot;,
+            &quot;last_verified_on&quot;: null,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:51:08.000000Z&quot;,
+            &quot;location&quot;: {
+                &quot;id&quot;: 4,
+                &quot;country&quot;: &quot;KE&quot;,
+                &quot;country_name&quot;: &quot;Kenya&quot;,
+                &quot;region&quot;: null,
+                &quot;city&quot;: &quot;Kisumu&quot;,
+                &quot;postal_code&quot;: null,
+                &quot;latitude&quot;: null,
+                &quot;longitude&quot;: null,
+                &quot;timezone&quot;: null
+            }
+        },
+        {
+            &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
+            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df6005cd4d&quot;,
+            &quot;type&quot;: &quot;university&quot;,
+            &quot;accreditation_status&quot;: &quot;unknown&quot;,
+            &quot;accreditation_body&quot;: null,
+            &quot;accreditation_expires_on&quot;: null,
+            &quot;ownership_type&quot;: &quot;public&quot;,
+            &quot;founded_year&quot;: null,
+            &quot;website_url&quot;: null,
+            &quot;email&quot;: null,
+            &quot;phone&quot;: null,
+            &quot;logo_url&quot;: null,
+            &quot;location_id&quot;: 1,
+            &quot;source_url&quot;: null,
+            &quot;last_verified_on&quot;: null,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;,
+            &quot;location&quot;: {
+                &quot;id&quot;: 1,
+                &quot;country&quot;: &quot;KE&quot;,
+                &quot;country_name&quot;: &quot;Kenya&quot;,
+                &quot;region&quot;: null,
+                &quot;city&quot;: &quot;Nairobi&quot;,
+                &quot;postal_code&quot;: null,
+                &quot;latitude&quot;: null,
+                &quot;longitude&quot;: null,
+                &quot;timezone&quot;: null
+            }
+        }
+    ],
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: {
+        &quot;pagination&quot;: {
+            &quot;current_page&quot;: 1,
+            &quot;last_page&quot;: 1,
+            &quot;page_size&quot;: 10,
+            &quot;total_count&quot;: 3,
+            &quot;from&quot;: 1,
+            &quot;to&quot;: 3
+        }
+    }
 }</code>
  </pre>
     </span>
@@ -1546,15 +1607,17 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 58
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Institution retrieved successfully&quot;,
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-        &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2de7b007cc0&quot;,
+        &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df6005cd4d&quot;,
         &quot;type&quot;: &quot;university&quot;,
         &quot;accreditation_status&quot;: &quot;unknown&quot;,
         &quot;accreditation_body&quot;: null,
@@ -1568,7 +1631,7 @@ access-control-allow-origin: *
         &quot;location_id&quot;: 1,
         &quot;source_url&quot;: null,
         &quot;last_verified_on&quot;: null,
-        &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;,
         &quot;location&quot;: {
             &quot;id&quot;: 1,
             &quot;country&quot;: &quot;KE&quot;,
@@ -1584,7 +1647,7 @@ access-control-allow-origin: *
             {
                 &quot;id&quot;: 1,
                 &quot;name&quot;: &quot;BSc Computer Science&quot;,
-                &quot;slug&quot;: &quot;bsc-computer-science-6b2de7b00a9b5&quot;,
+                &quot;slug&quot;: &quot;bsc-computer-science-6b2df6006020d&quot;,
                 &quot;level&quot;: &quot;degree&quot;,
                 &quot;mode&quot;: null,
                 &quot;duration&quot;: null,
@@ -1594,7 +1657,7 @@ access-control-allow-origin: *
                 &quot;currency&quot;: null,
                 &quot;language_of_instruction&quot;: null,
                 &quot;institution_id&quot;: 1,
-                &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
+                &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
             }
         ],
         &quot;contacts&quot;: [],
@@ -1606,9 +1669,8 @@ access-control-allow-origin: *
             }
         ]
     },
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Institution retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -1750,11 +1812,13 @@ access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Programs retrieved successfully&quot;,
     &quot;data&quot;: [
         {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;BSc Computer Science&quot;,
-            &quot;slug&quot;: &quot;bsc-computer-science-6b2de7b00a9b5&quot;,
+            &quot;slug&quot;: &quot;bsc-computer-science-6b2df6006020d&quot;,
             &quot;level&quot;: &quot;degree&quot;,
             &quot;mode&quot;: null,
             &quot;duration&quot;: null,
@@ -1764,12 +1828,11 @@ access-control-allow-origin: *
             &quot;currency&quot;: null,
             &quot;language_of_instruction&quot;: null,
             &quot;institution_id&quot;: 1,
-            &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
         }
     ],
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Programs retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -1879,9 +1942,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"type\": \"college\",
+    \"type\": \"vocational\",
     \"accreditation_status\": \"unknown\",
-    \"ownership_type\": \"ngo\",
+    \"ownership_type\": \"private\",
     \"accreditation_body\": \"n\",
     \"accreditation_expires_on\": \"2026-12-25\",
     \"founded_year\": 7,
@@ -1909,9 +1972,9 @@ const headers = {
 
 let body = {
     "name": "b",
-    "type": "college",
+    "type": "vocational",
     "accreditation_status": "unknown",
-    "ownership_type": "ngo",
+    "ownership_type": "private",
     "accreditation_body": "n",
     "accreditation_expires_on": "2026-12-25",
     "founded_year": 7,
@@ -2037,10 +2100,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-institutions"
-               value="college"
+               value="vocational"
                data-component="body">
     <br>
-<p>Example: <code>college</code></p>
+<p>Example: <code>vocational</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
         </div>
@@ -2065,10 +2128,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="ownership_type"                data-endpoint="POSTapi-v1-institutions"
-               value="ngo"
+               value="private"
                data-component="body">
     <br>
-<p>Example: <code>ngo</code></p>
+<p>Example: <code>private</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>public</code></li> <li><code>private</code></li> <li><code>religious</code></li> <li><code>ngo</code></li></ul>
         </div>
@@ -2214,9 +2277,9 @@ Must be one of:
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"type\": \"university\",
+    \"type\": \"high_school\",
     \"accreditation_status\": \"unknown\",
-    \"ownership_type\": \"private\",
+    \"ownership_type\": \"religious\",
     \"accreditation_body\": \"n\",
     \"accreditation_expires_on\": \"2026-12-25\",
     \"founded_year\": 7,
@@ -2244,9 +2307,9 @@ const headers = {
 
 let body = {
     "name": "b",
-    "type": "university",
+    "type": "high_school",
     "accreditation_status": "unknown",
-    "ownership_type": "private",
+    "ownership_type": "religious",
     "accreditation_body": "n",
     "accreditation_expires_on": "2026-12-25",
     "founded_year": 7,
@@ -2389,10 +2452,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="university"
+               value="high_school"
                data-component="body">
     <br>
-<p>Example: <code>university</code></p>
+<p>Example: <code>high_school</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
         </div>
@@ -2417,10 +2480,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="ownership_type"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="private"
+               value="religious"
                data-component="body">
     <br>
-<p>Example: <code>private</code></p>
+<p>Example: <code>religious</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>public</code></li> <li><code>private</code></li> <li><code>religious</code></li> <li><code>ngo</code></li></ul>
         </div>
@@ -2884,60 +2947,70 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 54
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: {
-        &quot;paging_meta_data&quot;: {
-            &quot;current_page&quot;: 1,
-            &quot;total_pages&quot;: 1,
-            &quot;page_size&quot;: 10,
-            &quot;total_count&quot;: 3,
-            &quot;last_page&quot;: 1,
-            &quot;from&quot;: 1,
-            &quot;to&quot;: 3
-        },
-        &quot;data&quot;: [
-            {
-                &quot;id&quot;: 3,
-                &quot;country&quot;: &quot;RW&quot;,
-                &quot;country_name&quot;: &quot;Rwanda&quot;,
-                &quot;region&quot;: null,
-                &quot;city&quot;: &quot;Kigali&quot;,
-                &quot;postal_code&quot;: null,
-                &quot;latitude&quot;: null,
-                &quot;longitude&quot;: null,
-                &quot;timezone&quot;: null
-            },
-            {
-                &quot;id&quot;: 2,
-                &quot;country&quot;: &quot;GH&quot;,
-                &quot;country_name&quot;: &quot;Ghana&quot;,
-                &quot;region&quot;: null,
-                &quot;city&quot;: &quot;Accra&quot;,
-                &quot;postal_code&quot;: null,
-                &quot;latitude&quot;: null,
-                &quot;longitude&quot;: null,
-                &quot;timezone&quot;: null
-            },
-            {
-                &quot;id&quot;: 1,
-                &quot;country&quot;: &quot;KE&quot;,
-                &quot;country_name&quot;: &quot;Kenya&quot;,
-                &quot;region&quot;: null,
-                &quot;city&quot;: &quot;Nairobi&quot;,
-                &quot;postal_code&quot;: null,
-                &quot;latitude&quot;: null,
-                &quot;longitude&quot;: null,
-                &quot;timezone&quot;: null
-            }
-        ]
-    },
-    &quot;status_code&quot;: 200,
+    &quot;success&quot;: true,
     &quot;message&quot;: &quot;Locations retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 4,
+            &quot;country&quot;: &quot;KE&quot;,
+            &quot;country_name&quot;: &quot;Kenya&quot;,
+            &quot;region&quot;: null,
+            &quot;city&quot;: &quot;Kisumu&quot;,
+            &quot;postal_code&quot;: null,
+            &quot;latitude&quot;: null,
+            &quot;longitude&quot;: null,
+            &quot;timezone&quot;: null
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;country&quot;: &quot;RW&quot;,
+            &quot;country_name&quot;: &quot;Rwanda&quot;,
+            &quot;region&quot;: null,
+            &quot;city&quot;: &quot;Kigali&quot;,
+            &quot;postal_code&quot;: null,
+            &quot;latitude&quot;: null,
+            &quot;longitude&quot;: null,
+            &quot;timezone&quot;: null
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;country&quot;: &quot;GH&quot;,
+            &quot;country_name&quot;: &quot;Ghana&quot;,
+            &quot;region&quot;: null,
+            &quot;city&quot;: &quot;Accra&quot;,
+            &quot;postal_code&quot;: null,
+            &quot;latitude&quot;: null,
+            &quot;longitude&quot;: null,
+            &quot;timezone&quot;: null
+        },
+        {
+            &quot;id&quot;: 1,
+            &quot;country&quot;: &quot;KE&quot;,
+            &quot;country_name&quot;: &quot;Kenya&quot;,
+            &quot;region&quot;: null,
+            &quot;city&quot;: &quot;Nairobi&quot;,
+            &quot;postal_code&quot;: null,
+            &quot;latitude&quot;: null,
+            &quot;longitude&quot;: null,
+            &quot;timezone&quot;: null
+        }
+    ],
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: {
+        &quot;pagination&quot;: {
+            &quot;current_page&quot;: 1,
+            &quot;last_page&quot;: 1,
+            &quot;page_size&quot;: 10,
+            &quot;total_count&quot;: 4,
+            &quot;from&quot;: 1,
+            &quot;to&quot;: 4
+        }
+    }
 }</code>
  </pre>
     </span>
@@ -3136,11 +3209,13 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 53
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Location retrieved successfully&quot;,
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;country&quot;: &quot;KE&quot;,
@@ -3152,9 +3227,8 @@ access-control-allow-origin: *
         &quot;longitude&quot;: null,
         &quot;timezone&quot;: null
     },
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Location retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -3263,7 +3337,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"country\": \"BJ\",
+    \"country\": \"EH\",
     \"region\": \"b\",
     \"city\": \"n\",
     \"postal_code\": \"g\",
@@ -3286,7 +3360,7 @@ const headers = {
 };
 
 let body = {
-    "country": "BJ",
+    "country": "EH",
     "region": "b",
     "city": "n",
     "postal_code": "g",
@@ -3396,10 +3470,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="country"                data-endpoint="POSTapi-v1-locations"
-               value="BJ"
+               value="EH"
                data-component="body">
     <br>
-<p>Example: <code>BJ</code></p>
+<p>Example: <code>EH</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
         </div>
@@ -3496,7 +3570,7 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"country\": \"BF\",
+    \"country\": \"MR\",
     \"region\": \"b\",
     \"city\": \"n\",
     \"postal_code\": \"g\",
@@ -3519,7 +3593,7 @@ const headers = {
 };
 
 let body = {
-    "country": "BF",
+    "country": "MR",
     "region": "b",
     "city": "n",
     "postal_code": "g",
@@ -3646,10 +3720,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="country"                data-endpoint="PUTapi-v1-locations--id-"
-               value="BF"
+               value="MR"
                data-component="body">
     <br>
-<p>Example: <code>BF</code></p>
+<p>Example: <code>MR</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
         </div>
@@ -3926,72 +4000,131 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 52
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;data&quot;: {
-        &quot;paging_meta_data&quot;: {
-            &quot;current_page&quot;: 1,
-            &quot;total_pages&quot;: 1,
-            &quot;page_size&quot;: 10,
-            &quot;total_count&quot;: 3,
-            &quot;last_page&quot;: 1,
-            &quot;from&quot;: 1,
-            &quot;to&quot;: 3
-        },
-        &quot;data&quot;: [
-            {
-                &quot;id&quot;: 3,
-                &quot;name&quot;: &quot;Certificate in Carpentry&quot;,
-                &quot;slug&quot;: &quot;certificate-in-carpentry-6b2de7b00dd15&quot;,
-                &quot;level&quot;: &quot;certificate&quot;,
-                &quot;mode&quot;: null,
-                &quot;duration&quot;: null,
-                &quot;faculty_or_school&quot;: null,
-                &quot;entry_requirements&quot;: null,
-                &quot;tuition_fee&quot;: null,
-                &quot;currency&quot;: null,
-                &quot;language_of_instruction&quot;: null,
-                &quot;institution_id&quot;: 3,
-                &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
-            },
-            {
-                &quot;id&quot;: 2,
-                &quot;name&quot;: &quot;Diploma in Accounting&quot;,
-                &quot;slug&quot;: &quot;diploma-in-accounting-6b2de7b00c5b2&quot;,
-                &quot;level&quot;: &quot;diploma&quot;,
-                &quot;mode&quot;: null,
-                &quot;duration&quot;: null,
-                &quot;faculty_or_school&quot;: null,
-                &quot;entry_requirements&quot;: null,
-                &quot;tuition_fee&quot;: null,
-                &quot;currency&quot;: null,
-                &quot;language_of_instruction&quot;: null,
-                &quot;institution_id&quot;: 2,
-                &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
-            },
-            {
-                &quot;id&quot;: 1,
-                &quot;name&quot;: &quot;BSc Computer Science&quot;,
-                &quot;slug&quot;: &quot;bsc-computer-science-6b2de7b00a9b5&quot;,
-                &quot;level&quot;: &quot;degree&quot;,
-                &quot;mode&quot;: null,
-                &quot;duration&quot;: null,
-                &quot;faculty_or_school&quot;: null,
-                &quot;entry_requirements&quot;: null,
-                &quot;tuition_fee&quot;: null,
-                &quot;currency&quot;: null,
-                &quot;language_of_instruction&quot;: null,
-                &quot;institution_id&quot;: 1,
-                &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
-            }
-        ]
-    },
-    &quot;status_code&quot;: 200,
+    &quot;success&quot;: true,
     &quot;message&quot;: &quot;Programs retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 7,
+            &quot;name&quot;: &quot;Medicine&quot;,
+            &quot;slug&quot;: &quot;medicine-6b2df69b42443&quot;,
+            &quot;level&quot;: &quot;degree&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 5,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:52:43.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 6,
+            &quot;name&quot;: &quot;Law&quot;,
+            &quot;slug&quot;: &quot;law-6b2df69a893be&quot;,
+            &quot;level&quot;: &quot;degree&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 5,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:52:42.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 5,
+            &quot;name&quot;: &quot;Medicine&quot;,
+            &quot;slug&quot;: &quot;medicine-6b2df63cedc46&quot;,
+            &quot;level&quot;: &quot;degree&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 4,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:51:08.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 4,
+            &quot;name&quot;: &quot;Law&quot;,
+            &quot;slug&quot;: &quot;law-6b2df63c57ed8&quot;,
+            &quot;level&quot;: &quot;degree&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 4,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:51:08.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 3,
+            &quot;name&quot;: &quot;Certificate in Carpentry&quot;,
+            &quot;slug&quot;: &quot;certificate-in-carpentry-6b2df6006594f&quot;,
+            &quot;level&quot;: &quot;certificate&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 3,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;name&quot;: &quot;Diploma in Accounting&quot;,
+            &quot;slug&quot;: &quot;diploma-in-accounting-6b2df6006334f&quot;,
+            &quot;level&quot;: &quot;diploma&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 2,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
+        },
+        {
+            &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;BSc Computer Science&quot;,
+            &quot;slug&quot;: &quot;bsc-computer-science-6b2df6006020d&quot;,
+            &quot;level&quot;: &quot;degree&quot;,
+            &quot;mode&quot;: null,
+            &quot;duration&quot;: null,
+            &quot;faculty_or_school&quot;: null,
+            &quot;entry_requirements&quot;: null,
+            &quot;tuition_fee&quot;: null,
+            &quot;currency&quot;: null,
+            &quot;language_of_instruction&quot;: null,
+            &quot;institution_id&quot;: 1,
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
+        }
+    ],
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: {
+        &quot;pagination&quot;: {
+            &quot;current_page&quot;: 1,
+            &quot;last_page&quot;: 1,
+            &quot;page_size&quot;: 10,
+            &quot;total_count&quot;: 7,
+            &quot;from&quot;: 1,
+            &quot;to&quot;: 7
+        }
+    }
 }</code>
  </pre>
     </span>
@@ -4230,15 +4363,17 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 51
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Program retrieved successfully&quot;,
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;name&quot;: &quot;BSc Computer Science&quot;,
-        &quot;slug&quot;: &quot;bsc-computer-science-6b2de7b00a9b5&quot;,
+        &quot;slug&quot;: &quot;bsc-computer-science-6b2df6006020d&quot;,
         &quot;level&quot;: &quot;degree&quot;,
         &quot;mode&quot;: null,
         &quot;duration&quot;: null,
@@ -4248,11 +4383,11 @@ access-control-allow-origin: *
         &quot;currency&quot;: null,
         &quot;language_of_instruction&quot;: null,
         &quot;institution_id&quot;: 1,
-        &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;,
         &quot;institution&quot;: {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2de7b007cc0&quot;,
+            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df6005cd4d&quot;,
             &quot;type&quot;: &quot;university&quot;,
             &quot;accreditation_status&quot;: &quot;unknown&quot;,
             &quot;accreditation_body&quot;: null,
@@ -4266,12 +4401,11 @@ access-control-allow-origin: *
             &quot;location_id&quot;: 1,
             &quot;source_url&quot;: null,
             &quot;last_verified_on&quot;: null,
-            &quot;updated_at&quot;: &quot;2026-12-25T03:49:04.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-25T04:50:08.000000Z&quot;
         }
     },
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Program retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -4382,8 +4516,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"institution_id\": \"architecto\",
     \"name\": \"n\",
-    \"level\": \"diploma\",
-    \"mode\": \"full_time\",
+    \"level\": \"masters\",
+    \"mode\": \"part_time\",
     \"duration\": \"g\",
     \"faculty_or_school\": \"z\",
     \"entry_requirements\": \"m\",
@@ -4408,8 +4542,8 @@ const headers = {
 let body = {
     "institution_id": "architecto",
     "name": "n",
-    "level": "diploma",
-    "mode": "full_time",
+    "level": "masters",
+    "mode": "part_time",
     "duration": "g",
     "faculty_or_school": "z",
     "entry_requirements": "m",
@@ -4543,10 +4677,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="level"                data-endpoint="POSTapi-v1-programs"
-               value="diploma"
+               value="masters"
                data-component="body">
     <br>
-<p>Example: <code>diploma</code></p>
+<p>Example: <code>masters</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>certificate</code></li> <li><code>diploma</code></li> <li><code>degree</code></li> <li><code>masters</code></li> <li><code>phd</code></li></ul>
         </div>
@@ -4557,10 +4691,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="mode"                data-endpoint="POSTapi-v1-programs"
-               value="full_time"
+               value="part_time"
                data-component="body">
     <br>
-<p>Example: <code>full_time</code></p>
+<p>Example: <code>part_time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full_time</code></li> <li><code>part_time</code></li> <li><code>online</code></li></ul>
         </div>
@@ -4659,7 +4793,7 @@ Must be one of:
     --data "{
     \"institution_id\": \"architecto\",
     \"name\": \"n\",
-    \"level\": \"masters\",
+    \"level\": \"degree\",
     \"mode\": \"full_time\",
     \"duration\": \"g\",
     \"faculty_or_school\": \"z\",
@@ -4685,7 +4819,7 @@ const headers = {
 let body = {
     "institution_id": "architecto",
     "name": "n",
-    "level": "masters",
+    "level": "degree",
     "mode": "full_time",
     "duration": "g",
     "faculty_or_school": "z",
@@ -4837,10 +4971,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="level"                data-endpoint="PUTapi-v1-programs--id-"
-               value="masters"
+               value="degree"
                data-component="body">
     <br>
-<p>Example: <code>masters</code></p>
+<p>Example: <code>degree</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>certificate</code></li> <li><code>diploma</code></li> <li><code>degree</code></li> <li><code>masters</code></li> <li><code>phd</code></li></ul>
         </div>
@@ -5122,11 +5256,13 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 48
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Countries retrieved successfully&quot;,
     &quot;data&quot;: [
         {
             &quot;code&quot;: &quot;DZ&quot;,
@@ -5349,9 +5485,8 @@ access-control-allow-origin: *
             &quot;name&quot;: &quot;Zimbabwe&quot;
         }
     ],
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Countries retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -5475,11 +5610,13 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 47
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Reference values retrieved successfully&quot;,
     &quot;data&quot;: {
         &quot;institution_type&quot;: [
             &quot;university&quot;,
@@ -5517,9 +5654,8 @@ access-control-allow-origin: *
             &quot;telegram&quot;
         ]
     },
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Reference values retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -5745,7 +5881,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/admin/submissions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;status=reverted&amp;flagged=" \
+    --get "http://localhost/api/v1/admin/submissions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;status=unverified&amp;flagged=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5761,8 +5897,8 @@ const params = {
     "page_number": "1",
     "sort": "-updated_at",
     "updated_since": "2025-01-01T00:00:00Z",
-    "status": "reverted",
-    "flagged": "0",
+    "status": "unverified",
+    "flagged": "1",
 };
 Object.keys(params)
     .forEach(key =&gt; url.searchParams.append(key, params[key]));
@@ -5789,17 +5925,18 @@ fetch(url, {
             <summary style="cursor: pointer;">
                 <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
             </summary>
-            <pre><code class="language-http">content-type: application/problem+json
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
 www-authenticate: Bearer
-cache-control: no-cache, private
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;type&quot;: &quot;about:blank&quot;,
-    &quot;title&quot;: &quot;Unauthorized&quot;,
-    &quot;status&quot;: 401,
-    &quot;detail&quot;: &quot;A valid API token is required.&quot;
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;A valid API token is required.&quot;,
+    &quot;data&quot;: null,
+    &quot;errors&quot;: [],
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -5968,12 +6105,12 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="GETapi-v1-admin-submissions"
-               value="reverted"
+               value="unverified"
                data-component="query">
     <br>
-<p>Example: <code>reverted</code></p>
+<p>Example: <code>unverified</code></p>
 Must be one of:
-<ul style="list-style-type: square;"><li><code>unverified</code></li> <li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>reverted</code></li></ul>
+<ul style="list-style-type: square;"><li><code>unverified</code></li> <li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>reverted</code></li> <li><code>withdrawn</code></li></ul>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>batch_id</code></b>&nbsp;&nbsp;
@@ -6007,7 +6144,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
             </div>
                 </form>
 
@@ -6030,7 +6167,7 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"action\": \"reject\",
+    \"action\": \"approve\",
     \"references\": [
         \"architecto\"
     ],
@@ -6053,7 +6190,7 @@ const headers = {
 };
 
 let body = {
-    "action": "reject",
+    "action": "approve",
     "references": [
         "architecto"
     ],
@@ -6163,10 +6300,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="action"                data-endpoint="POSTapi-v1-admin-submissions-bulk-review"
-               value="reject"
+               value="approve"
                data-component="body">
     <br>
-<p>Example: <code>reject</code></p>
+<p>Example: <code>approve</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>approve</code></li> <li><code>reject</code></li></ul>
         </div>
@@ -6301,17 +6438,18 @@ fetch(url, {
             <summary style="cursor: pointer;">
                 <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
             </summary>
-            <pre><code class="language-http">content-type: application/problem+json
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
 www-authenticate: Bearer
-cache-control: no-cache, private
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;type&quot;: &quot;about:blank&quot;,
-    &quot;title&quot;: &quot;Unauthorized&quot;,
-    &quot;status&quot;: 401,
-    &quot;detail&quot;: &quot;A valid API token is required.&quot;
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;A valid API token is required.&quot;,
+    &quot;data&quot;: null,
+    &quot;errors&quot;: [],
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -6566,7 +6704,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/admin/submissions/architecto" \
+    --get "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6574,7 +6712,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto"
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp"
 );
 
 const headers = {
@@ -6599,17 +6737,18 @@ fetch(url, {
             <summary style="cursor: pointer;">
                 <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
             </summary>
-            <pre><code class="language-http">content-type: application/problem+json
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
 www-authenticate: Bearer
-cache-control: no-cache, private
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;type&quot;: &quot;about:blank&quot;,
-    &quot;title&quot;: &quot;Unauthorized&quot;,
-    &quot;status&quot;: 401,
-    &quot;detail&quot;: &quot;A valid API token is required.&quot;
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;A valid API token is required.&quot;,
+    &quot;data&quot;: null,
+    &quot;errors&quot;: [],
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -6704,10 +6843,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="submission_reference"                data-endpoint="GETapi-v1-admin-submissions--submission_reference-"
-               value="architecto"
+               value="01manrkjne16xxds8m4htyn1rp"
                data-component="url">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>01manrkjne16xxds8m4htyn1rp</code></p>
             </div>
                     </form>
 
@@ -6725,7 +6864,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/approve" \
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/approve" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6733,7 +6872,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/approve"
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/approve"
 );
 
 const headers = {
@@ -6843,10 +6982,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="submission_reference"                data-endpoint="POSTapi-v1-admin-submissions--submission_reference--approve"
-               value="architecto"
+               value="01manrkjne16xxds8m4htyn1rp"
                data-component="url">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>01manrkjne16xxds8m4htyn1rp</code></p>
             </div>
                     </form>
 
@@ -6864,7 +7003,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/reject" \
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/reject" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -6876,7 +7015,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/reject"
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/reject"
 );
 
 const headers = {
@@ -6990,10 +7129,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="submission_reference"                data-endpoint="POSTapi-v1-admin-submissions--submission_reference--reject"
-               value="architecto"
+               value="01manrkjne16xxds8m4htyn1rp"
                data-component="url">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>01manrkjne16xxds8m4htyn1rp</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -7024,7 +7163,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/revert" \
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/revert" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7032,7 +7171,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/revert"
+    "http://localhost/api/v1/admin/submissions/01manrkjne16xxds8m4htyn1rp/revert"
 );
 
 const headers = {
@@ -7142,10 +7281,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="submission_reference"                data-endpoint="POSTapi-v1-admin-submissions--submission_reference--revert"
-               value="architecto"
+               value="01manrkjne16xxds8m4htyn1rp"
                data-component="url">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>01manrkjne16xxds8m4htyn1rp</code></p>
             </div>
                     </form>
 
@@ -7174,11 +7313,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"institution\": \"b\",
     \"source_url\": \"http:\\/\\/bailey.com\\/\",
     \"email\": \"rempel.chadrick@example.org\",
+    \"accept_licence\": true,
     \"data\": {
         \"name\": \"b\",
-        \"type\": \"university\",
-        \"accreditation_status\": \"unknown\",
-        \"ownership_type\": \"private\",
+        \"type\": \"vocational\",
+        \"accreditation_status\": \"unaccredited\",
+        \"ownership_type\": \"public\",
         \"accreditation_body\": \"n\",
         \"accreditation_expires_on\": \"2026-12-25\",
         \"founded_year\": 7,
@@ -7187,7 +7327,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         \"phone\": \"kcmyuwpwlvqwrsit\",
         \"logo_url\": \"http:\\/\\/www.okeefe.net\\/et-consequatur-aut-dolores-enim\",
         \"location\": {
-            \"country\": \"AO\",
+            \"country\": \"DJ\",
             \"region\": \"b\",
             \"city\": \"n\",
             \"postal_code\": \"g\",
@@ -7198,8 +7338,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
         \"programs\": [
             {
                 \"name\": \"y\",
-                \"level\": \"degree\",
-                \"mode\": \"full_time\",
+                \"level\": \"diploma\",
+                \"mode\": \"part_time\",
                 \"duration\": \"v\",
                 \"faculty_or_school\": \"d\",
                 \"entry_requirements\": \"l\",
@@ -7228,11 +7368,12 @@ let body = {
     "institution": "b",
     "source_url": "http:\/\/bailey.com\/",
     "email": "rempel.chadrick@example.org",
+    "accept_licence": true,
     "data": {
         "name": "b",
-        "type": "university",
-        "accreditation_status": "unknown",
-        "ownership_type": "private",
+        "type": "vocational",
+        "accreditation_status": "unaccredited",
+        "ownership_type": "public",
         "accreditation_body": "n",
         "accreditation_expires_on": "2026-12-25",
         "founded_year": 7,
@@ -7241,7 +7382,7 @@ let body = {
         "phone": "kcmyuwpwlvqwrsit",
         "logo_url": "http:\/\/www.okeefe.net\/et-consequatur-aut-dolores-enim",
         "location": {
-            "country": "AO",
+            "country": "DJ",
             "region": "b",
             "city": "n",
             "postal_code": "g",
@@ -7252,8 +7393,8 @@ let body = {
         "programs": [
             {
                 "name": "y",
-                "level": "degree",
-                "mode": "full_time",
+                "level": "diploma",
+                "mode": "part_time",
                 "duration": "v",
                 "faculty_or_school": "d",
                 "entry_requirements": "l",
@@ -7398,6 +7539,28 @@ Must be one of:
 <p>Required without a token. The submission waits until this address is confirmed. Must be a valid email address. Must not be greater than 255 characters. Example: <code>rempel.chadrick@example.org</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>accept_licence</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-v1-submissions" style="display: none">
+            <input type="radio" name="accept_licence"
+                   value="true"
+                   data-endpoint="POSTapi-v1-submissions"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v1-submissions" style="display: none">
+            <input type="radio" name="accept_licence"
+                   value="false"
+                   data-endpoint="POSTapi-v1-submissions"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so. Must be accepted. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
         <details>
             <summary style="padding-bottom: 10px;">
                 <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
@@ -7426,10 +7589,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.type"                data-endpoint="POSTapi-v1-submissions"
-               value="university"
+               value="vocational"
                data-component="body">
     <br>
-<p>Example: <code>university</code></p>
+<p>Example: <code>vocational</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
                     </div>
@@ -7440,10 +7603,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.accreditation_status"                data-endpoint="POSTapi-v1-submissions"
-               value="unknown"
+               value="unaccredited"
                data-component="body">
     <br>
-<p>Example: <code>unknown</code></p>
+<p>Example: <code>unaccredited</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>accredited</code></li> <li><code>unaccredited</code></li> <li><code>unknown</code></li></ul>
                     </div>
@@ -7454,10 +7617,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.ownership_type"                data-endpoint="POSTapi-v1-submissions"
-               value="private"
+               value="public"
                data-component="body">
     <br>
-<p>Example: <code>private</code></p>
+<p>Example: <code>public</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>public</code></li> <li><code>private</code></li> <li><code>religious</code></li> <li><code>ngo</code></li></ul>
                     </div>
@@ -7562,10 +7725,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.location.country"                data-endpoint="POSTapi-v1-submissions"
-               value="AO"
+               value="DJ"
                data-component="body">
     <br>
-<p>Example: <code>AO</code></p>
+<p>Example: <code>DJ</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
                     </div>
@@ -7672,10 +7835,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.programs.0.level"                data-endpoint="POSTapi-v1-submissions"
-               value="degree"
+               value="diploma"
                data-component="body">
     <br>
-<p>Example: <code>degree</code></p>
+<p>Example: <code>diploma</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>certificate</code></li> <li><code>diploma</code></li> <li><code>degree</code></li> <li><code>masters</code></li> <li><code>phd</code></li></ul>
                     </div>
@@ -7686,10 +7849,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.programs.0.mode"                data-endpoint="POSTapi-v1-submissions"
-               value="full_time"
+               value="part_time"
                data-component="body">
     <br>
-<p>Example: <code>full_time</code></p>
+<p>Example: <code>part_time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full_time</code></li> <li><code>part_time</code></li> <li><code>online</code></li></ul>
                     </div>
@@ -7784,14 +7947,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/submissions/architecto" \
+    --get "http://localhost/api/v1/submissions/01manrkjne16xxds8m4htyn1rp" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/submissions/architecto"
+    "http://localhost/api/v1/submissions/01manrkjne16xxds8m4htyn1rp"
 );
 
 const headers = {
@@ -7809,24 +7972,30 @@ fetch(url, {
 
 <span id="example-responses-GETapi-v1-submissions--submission_reference-">
             <blockquote>
-            <p>Example response (404):</p>
+            <p>Example response (200):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
                 <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
             </summary>
-            <pre><code class="language-http">content-type: application/problem+json
-cache-control: no-cache, private
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 46
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;type&quot;: &quot;about:blank&quot;,
-    &quot;title&quot;: &quot;Not Found&quot;,
-    &quot;status&quot;: 404,
-    &quot;detail&quot;: &quot;Submission not found&quot;
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Submission retrieved successfully&quot;,
+    &quot;data&quot;: {
+        &quot;reference&quot;: &quot;01manrkjne16xxds8m4htyn1rp&quot;,
+        &quot;kind&quot;: &quot;create&quot;,
+        &quot;status&quot;: &quot;approved&quot;,
+        &quot;rejection_reason&quot;: null
+    },
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -7909,10 +8078,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="submission_reference"                data-endpoint="GETapi-v1-submissions--submission_reference-"
-               value="architecto"
+               value="01manrkjne16xxds8m4htyn1rp"
                data-component="url">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>01manrkjne16xxds8m4htyn1rp</code></p>
             </div>
                     </form>
 
@@ -7935,7 +8104,8 @@ location.country, location.city and source_url. At most 1000 rows.</p>
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@/tmp/phpg7786poo5n5f2eXAKWe" </code></pre></div>
+    --form "accept_licence=1"\
+    --form "file=@/tmp/phpoo9375uebuq65WdFS32" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -7950,6 +8120,7 @@ const headers = {
 };
 
 const body = new FormData();
+body.append('accept_licence', '1');
 body.append('file', document.querySelector('input[name="file"]').files[0]);
 
 fetch(url, {
@@ -8056,7 +8227,29 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Must not be greater than 2048 kilobytes. Example: <code>/tmp/phpg7786poo5n5f2eXAKWe</code></p>
+<p>Must be a file. Must not be greater than 2048 kilobytes. Example: <code>/tmp/phpoo9375uebuq65WdFS32</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>accept_licence</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-v1-submissions-import" style="display: none">
+            <input type="radio" name="accept_licence"
+                   value="true"
+                   data-endpoint="POSTapi-v1-submissions-import"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v1-submissions-import" style="display: none">
+            <input type="radio" name="accept_licence"
+                   value="false"
+                   data-endpoint="POSTapi-v1-submissions-import"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so. Must be accepted. Example: <code>true</code></p>
         </div>
         </form>
 
@@ -8111,11 +8304,13 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 50
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Tags retrieved successfully&quot;,
     &quot;data&quot;: [
         {
             &quot;id&quot;: 2,
@@ -8133,9 +8328,8 @@ access-control-allow-origin: *
             &quot;slug&quot;: &quot;trades&quot;
         }
     ],
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Tags retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>
@@ -8259,19 +8453,20 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 49
+x-ratelimit-remaining: 57
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Tag retrieved successfully&quot;,
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;name&quot;: &quot;Stem&quot;,
         &quot;slug&quot;: &quot;stem&quot;
     },
-    &quot;status_code&quot;: 200,
-    &quot;message&quot;: &quot;Tag retrieved successfully&quot;,
-    &quot;succeeded&quot;: true
+    &quot;errors&quot;: null,
+    &quot;meta&quot;: []
 }</code>
  </pre>
     </span>

@@ -27,7 +27,8 @@ Africa has a vast and diverse educational landscape, but reliable, standardized 
 
 - **Framework**: Laravel 12 (PHP 8.2+)
 - **Database**: MySQL 8 or SQLite (both tested in CI)
-- **Authentication**: none for reading; Sanctum tokens for writing
+- **Authentication**: none for reading; Sanctum tokens for writing; Fortify and emailed links for the panels
+- **Panels**: Blade, Livewire 3 and Tailwind 4 (needs Node.js to build)
 - **Documentation**: `/docs`, and OpenAPI in [docs/openapi.yaml](docs/openapi.yaml)
 
 ## ⚡ Setup
@@ -35,6 +36,7 @@ Africa has a vast and diverse educational landscape, but reliable, standardized 
 ```bash
 composer install
 cp .env.example .env && php artisan key:generate
+npm ci && npm run build          # styles for the panels
 php artisan migrate
 php artisan db:seed              # optional: fictional sample data
 php artisan serve
@@ -42,11 +44,19 @@ php artisan queue:work           # checks submissions, sends mail, runs batches
 php artisan schedule:work        # nightly export and cleanup
 ```
 
+Then invite the first admin. The email has a link to set a password; two-factor authentication is set up at first sign-in.
+With `MAIL_MAILER=log`, the link is in `storage/logs/laravel.log`.
+
+```bash
+php artisan admin:invite you@example.org --role=admin
+```
+
 Submissions are not checked and emails are not sent unless a queue worker runs.
 
 In production, also set `APP_ENV=production`, `APP_DEBUG=false`, a real `MAIL_MAILER`, and
 `TRUSTED_PROXIES` if the app is behind a CDN or load balancer. Without `TRUSTED_PROXIES`, everyone
 behind the proxy shares one rate limit. Limit the request body size in the web server too.
+The panels need HTTPS in production, because sign-in cookies are then sent over HTTPS only.
 
 ## 🔌 Using the API
 
@@ -57,28 +67,39 @@ curl 'http://localhost:8000/api/v1/institutions?country=KE&type=university&sort=
 - Countries are ISO codes (`/api/v1/countries`); fixed values are in `/api/v1/reference`.
 - To stay in sync, use `updated_since`. It does not report deletions, so also compare with a full export now and then.
 - For the whole dataset, download `/api/v1/exports/institutions.csv` (also `.json`, and `programs`). It is rebuilt every night.
-- Errors follow [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457).
+- Every answer has `success` and `message`, then `data`, or `errors` if some fields are not valid. Lists add `meta.pagination`.
 - Limits: 60 requests a minute per IP address, 600 with a token.
 
 ## 🤝 Contributing data
 
-Anyone can send a new institution or a correction to `POST /api/v1/submissions`. Nothing is published before review.
+Anyone can send a new institution or a correction at `/contribute`, or to `POST /api/v1/submissions` with
+`"accept_licence": true`. Nothing is published before review.
 By submitting, you agree to publish the data under [CC BY 4.0](LICENSE-DATA.md).
 
 1. Without a token, the sender confirms their email address first.
 2. Automatic checks flag likely duplicates, missing sources, suspicious text and accreditation changes.
 3. A moderator approves or rejects. New, unflagged entries from partners are published automatically.
 
-Partners can import up to 1000 institutions from a CSV file at `POST /api/v1/submissions/import`.
+Partners can import up to 1000 institutions from a CSV file, at `/contribute/import` or `POST /api/v1/submissions/import`.
+Without an account, one person can send five submissions an hour.
+
+## 🛡️ Admin panel
+
+Moderators and admins review submissions, edit institutions and undo mistakes at `/admin`.
+
+- **Invite staff** under Users, or with `admin:invite`. They need a password and two-factor authentication.
+- **Make someone a partner** under Users, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
+- **Lost phone:** Users, or `php artisan admin:reset-two-factor someone@example.org`.
+- Changing a role or disabling an account ends that person's sessions and revokes their API tokens.
 
 ### Roles and tokens
 
 | Role | Can |
 |---|---|
-| contributor | submit without confirming an email |
+| contributor | submit without confirming each time |
 | partner | also import files and publish clean new entries |
 | moderator | also edit records and review submissions |
-| admin | also delete and restore |
+| admin | also delete, restore and manage users |
 
 ```bash
 php artisan api:token someone@example.org --role=moderator --days=90
@@ -94,11 +115,15 @@ send `"include_flagged": true`. Undo a whole batch with `POST /api/v1/admin/subm
 ## 🧪 Development
 
 ```bash
+npm run build                    # the panel tests need the built styles
 php artisan test
 vendor/bin/pint --test
 vendor/bin/phpstan analyse
 composer docs                    # after changing an endpoint; use a database with sample data only
 ```
+
+Panel text is in `__()` and [lang/en](lang/en), ready for translation. The components in
+[resources/views/components/ui](resources/views/components/ui) are based on the author's `gaturu/ui` kit and are under this project's licence.
 
 ## 📘 License
 
