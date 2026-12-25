@@ -24,14 +24,17 @@ use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Livewire;
+use Symfony\Component\Mime\Address;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -74,6 +77,14 @@ class AppServiceProvider extends ServiceProvider
             // One identity per browser: staff leave the submission panel.
             if ($event->guard === 'admin') {
                 Auth::guard('web')->logout();
+            }
+        });
+
+        // Every email passes here right before it is sent. Local only: the log must not collect addresses elsewhere.
+        Event::listen(function (MessageSending $event) {
+            if (app()->isLocal()) {
+                $to = implode(', ', array_map(fn (Address $address) => $address->getAddress(), $event->message->getTo()));
+                Log::info("Sending email to {$to}: {$event->message->getSubject()}");
             }
         });
 

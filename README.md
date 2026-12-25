@@ -56,6 +56,7 @@ Running the seeder again never changes an existing staff account. To add more, u
 
 Submissions are not checked and emails are not sent unless a queue worker runs.
 With `APP_ENV=local`, the link that confirms a submission is also written to the log in `storage/logs` right away.
+Every email is logged there too when it is sent, with its address and subject.
 Set `APP_URL` to the address you open in the browser, port included: links in emails point to it.
 Restart the queue worker after changing `.env`, because it keeps the old values.
 
