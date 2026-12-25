@@ -13,6 +13,8 @@ class Dashboard extends AdminComponent
 
         return view('livewire.admin.dashboard', [
             'waiting' => $waiting()->count(),
+            // Not reviewable yet: the sender has not opened the link in the email.
+            'unconfirmed' => Submission::where('status', SubmissionStatus::UNVERIFIED)->count(),
             'flagged' => $waiting()->whereNotNull('flags')->count(),
             'failed' => $waiting()->whereNotNull('last_error')->count(),
             'oldest' => $waiting()->oldest('id')->first()?->created_at,

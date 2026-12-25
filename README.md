@@ -90,6 +90,7 @@ Without an account, one person can send five submissions an hour.
 
 Moderators and admins review submissions, edit institutions and undo mistakes at `/admin`.
 
+- Staff add institutions and import files here. The pages under `/contribute` send them to the admin panel.
 - **Invite staff** under Users, or with `admin:invite`. They need a password and two-factor authentication.
 - **Make someone a partner** under Users, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
 - **Lost phone:** Users, or `php artisan admin:reset-two-factor someone@example.org`.

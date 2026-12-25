@@ -6,6 +6,7 @@ use App\Models\Institution;
 use App\Support\BaseService;
 use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
+use Illuminate\Support\Facades\DB;
 
 class InstitutionService extends BaseService implements InstitutionServiceInterface
 {
@@ -27,6 +28,15 @@ class InstitutionService extends BaseService implements InstitutionServiceInterf
     {
         return $this->execute(
             fn () => Institution::create($data),
+            'Unable to create the institution',
+            'Institution created successfully'
+        );
+    }
+
+    public function storeComplete(array $data): ServiceResponse
+    {
+        return $this->execute(
+            fn () => DB::transaction(fn () => Institution::createComplete($data)),
             'Unable to create the institution',
             'Institution created successfully'
         );

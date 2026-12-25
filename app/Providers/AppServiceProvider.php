@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\EnsureTwoFactor;
+use App\Http\Middleware\RedirectStaff;
 use App\Models\User;
 use App\Services\Contact\ContactService;
 use App\Services\Contact\ContactServiceInterface;
@@ -58,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn () => Password::min(12)->letters()->numbers());
 
         // Livewire repeats these checks on every action, not only when the page opens.
-        Livewire::addPersistentMiddleware([EnsureStaff::class, EnsureTwoFactor::class, RequirePassword::class]);
+        Livewire::addPersistentMiddleware([EnsureStaff::class, EnsureTwoFactor::class, RedirectStaff::class, RequirePassword::class]);
 
         Event::listen(function (Login $event) {
             if ($event->guard === 'web' && $event->user instanceof User) {

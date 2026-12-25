@@ -1,10 +1,17 @@
-@php($api = url('/api/v1'))
+@php
+    $api = url('/api/v1');
+    $isStaff = (bool) auth()->user()?->isStaff();
+@endphp
 
 <x-layouts.base width="max-w-4xl">
     <x-slot:nav>
         <nav aria-label="{{ __('Main') }}" class="flex flex-1 flex-wrap gap-x-5">
             <x-layouts.nav-link href="/docs">{{ __('Docs') }}</x-layouts.nav-link>
-            <x-layouts.nav-link :href="route('contribute.home')">{{ __('Contribute') }}</x-layouts.nav-link>
+            @if ($isStaff)
+                <x-layouts.nav-link :href="route('admin.dashboard')">{{ __('Admin panel') }}</x-layouts.nav-link>
+            @else
+                <x-layouts.nav-link :href="route('contribute.home')">{{ __('Contribute') }}</x-layouts.nav-link>
+            @endif
         </nav>
     </x-slot:nav>
 
@@ -65,8 +72,10 @@
 
     <x-ui.card :title="__('Something missing or wrong?')">
         <p class="mb-3 text-sm">{{ __('Anyone can add or correct an institution. A moderator checks it before it is published.') }}</p>
-        <x-ui.button variant="secondary" :href="route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
+        <x-ui.button variant="secondary" :href="$isStaff ? route('admin.institutions') : route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
     </x-ui.card>
 
+    @unless ($isStaff)
     <footer class="text-sm text-text-muted"><a class="underline" href="{{ route('login') }}">{{ __('Moderator sign-in') }}</a></footer>
+    @endunless
 </x-layouts.base>

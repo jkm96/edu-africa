@@ -33,7 +33,7 @@ class SubmissionReviewer
             $data = $this->validate($submission);
 
             $institution = $submission->kind === SubmissionKind::CREATE
-                ? $this->createInstitution($data + ['source_url' => $submission->source_url])
+                ? Institution::createComplete($data + ['source_url' => $submission->source_url])
                 : $this->updateInstitution($submission, $data);
 
             $submission->institution_id = $institution->id;
@@ -148,16 +148,6 @@ class SubmissionReviewer
 
             return $locked;
         });
-    }
-
-    private function createInstitution(array $data): Institution
-    {
-        $institution = Institution::create(
-            Arr::except($data, ['location', 'programs']) + ['location_id' => Location::match($data['location'])->id]
-        );
-        $institution->programs()->createMany($data['programs'] ?? []);
-
-        return $institution;
     }
 
     private function updateInstitution(Submission $submission, array $data): Institution

@@ -4,6 +4,7 @@ use App\Exceptions\ApiExceptionRenderer;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\EnsureTwoFactor;
+use App\Http\Middleware\RedirectStaff;
 use App\Http\Middleware\SecurePanel;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
@@ -25,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Before the login check, so that an ended session leads to the sign-in page.
         $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: EnsureAccountIsActive::class);
         $middleware->group('staff', [EnsureStaff::class, EnsureTwoFactor::class]);
-        $middleware->alias(['two-factor' => EnsureTwoFactor::class, 'panel' => SecurePanel::class]);
+        $middleware->alias(['not-staff' => RedirectStaff::class, 'panel' => SecurePanel::class]);
         // The API never redirects: guests get a 401.
         $middleware->redirectGuestsTo(fn (Request $request) => match (true) {
             $request->is('api/*') => null,

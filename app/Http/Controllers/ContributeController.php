@@ -26,9 +26,15 @@ class ContributeController extends Controller
         ]);
     }
 
+    /**
+     * The same page serves partners and, in the admin panel, staff.
+     */
     public function import(Request $request, BulkReview $bulk)
     {
-        return view('contribute.import', ['batches' => $bulk->batches($request->user())->data]);
+        return view('import', [
+            'isAdmin' => $request->routeIs('admin.*'),
+            'batches' => $bulk->batches($request->user())->data,
+        ]);
     }
 
     public function storeImport(ImportSubmissionsRequest $request, SubmissionIntake $intake)
@@ -39,7 +45,7 @@ class ContributeController extends Controller
             return back()->withErrors($result->errors ?: ['file' => $result->message]);
         }
 
-        return redirect()->route('contribute.import')->with('success', $result->message)->with('rejected', array_map(
+        return redirect()->route($request->routeIs('admin.*') ? 'admin.import' : 'contribute.import')->with('success', $result->message)->with('rejected', array_map(
             fn ($row) => ['line' => $row['line'], 'message' => implode(' ', array_merge(...array_values($row['errors'])))],
             array_slice($result->data['rejected'], 0, 100)
         ));

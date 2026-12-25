@@ -12,6 +12,9 @@ interface InstitutionServiceInterface
     /** data: Institution */
     public function store(array $data): ServiceResponse;
 
+    /** Create an institution with its location and programs. data: Institution */
+    public function storeComplete(array $data): ServiceResponse;
+
     /** data: Institution with location, programs, contacts and tags loaded */
     public function show(string $idOrSlug): ServiceResponse;
 

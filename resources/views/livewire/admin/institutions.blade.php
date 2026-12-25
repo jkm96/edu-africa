@@ -1,6 +1,8 @@
 @use('App\Utils\{Countries, Labels}')
 
 <div class="space-y-4">
+    <x-ui.button :href="route('admin.institution.create')">{{ __('Add an institution') }}</x-ui.button>
+
     <div class="grid items-end gap-4 sm:grid-cols-3">
         <x-ui.field type="search" wire:model.live.debounce.400ms="search" :label="__('Search')" />
         <x-ui.field type="select" wire:model.live="country" :label="__('Country')" :options="Countries::NAMES" :blank="__('All')" />

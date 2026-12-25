@@ -17,17 +17,17 @@ Route::middleware(['panel', 'signed', 'throttle:30,1'])->group(function () {
     Route::post('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'store']);
 });
 
-// Submission panel
+// Submission panel, for everyone except staff
 Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(function () {
-    Route::middleware('throttle:30,1')->controller(SignInController::class)->group(function () {
+    Route::middleware(['not-staff', 'throttle:30,1'])->controller(SignInController::class)->group(function () {
         Route::get('sign-in', 'create')->name('sign-in');
         Route::post('sign-in', 'store');
         Route::get('sign-in/{token}', 'confirm')->name('sign-in.confirm');
         Route::post('sign-in/{token}', 'login');
-        Route::post('sign-out', 'destroy')->name('sign-out');
     });
+    Route::post('sign-out', [SignInController::class, 'destroy'])->name('sign-out');
 
-    Route::middleware('two-factor')->group(function () {
+    Route::middleware('not-staff')->group(function () {
         Route::get('/', Contribute\Find::class)->name('home');
         Route::get('new', Contribute\Submit::class)->name('create');
         Route::get('correct/{institution:slug}', Contribute\Submit::class)->name('correct');
@@ -57,7 +57,13 @@ Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
         Route::get('batches', Admin\Batches::class)->name('batches');
         Route::get('batches/{batch}', Admin\BatchPage::class)->whereUlid('batch')->name('batch');
         Route::get('institutions', Admin\Institutions::class)->name('institutions');
+        Route::get('institutions/new', Admin\InstitutionCreate::class)->name('institution.create');
         Route::get('institutions/{institution}', Admin\InstitutionPage::class)->name('institution');
+        Route::controller(ContributeController::class)->group(function () {
+            Route::get('import', 'import')->name('import');
+            Route::post('import', 'storeImport')->middleware('throttle:10,1');
+            Route::get('import/template', 'template')->name('import.template');
+        });
         Route::get('tags', Admin\Tags::class)->name('tags');
         Route::get('users', Admin\Users::class)->middleware('password.confirm:password.confirm,1800')->name('users');
     });

@@ -151,7 +151,8 @@ class ContributeTest extends TestCase
 
         // A password alone must not let staff publish through the public panel.
         $this->signIn(UserRole::MODERATOR, twoFactor: false);
-        $this->post('/contribute/import', ['file' => $file(), 'accept_licence' => '1'])->assertRedirect(route('admin.two-factor'));
+        $this->post('/contribute/import', ['file' => $file(), 'accept_licence' => '1'])->assertRedirect(route('admin.dashboard'));
+        $this->assertDatabaseCount('submissions', 0);
 
         $this->signIn(UserRole::PARTNER);
         $this->get('/contribute/import/template')->assertOk()->assertDownload();

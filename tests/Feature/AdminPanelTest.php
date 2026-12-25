@@ -14,6 +14,7 @@ use App\Services\Submission\SubmissionIntake;
 use App\Services\User\UserService;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -340,5 +341,52 @@ class AdminPanelTest extends TestCase
         $this->assertStringContainsString("frame-ancestors 'none'", $policy);
         $this->assertStringNotContainsString('unsafe-inline', $policy);
         $this->assertMatchesRegularExpression("/script-src 'self' 'nonce-[^']{20,}'/", $policy);
+    }
+
+    public function test_staff_are_sent_from_the_submission_panel_to_the_admin_panel(): void
+    {
+        $slug = $this->institution()->slug;
+        $this->signIn(UserRole::ADMIN);
+
+        foreach (['', '/new', "/correct/$slug", '/track', '/mine', '/import', '/import/template', '/sign-in', '/sign-in/abc'] as $page) {
+            $this->get('/contribute'.$page)->assertRedirect(route('admin.dashboard'));
+        }
+
+        $this->post('/contribute/sign-in/abc')->assertRedirect(route('admin.dashboard'));
+        $this->get('/')->assertOk()->assertSee('Admin panel')->assertDontSee('href="'.route('contribute.home').'"', false);
+    }
+
+    public function test_staff_add_an_institution_and_import_a_file(): void
+    {
+        $this->signIn(UserRole::MODERATOR);
+        $this->get('/admin/institutions/new')->assertOk();
+        Livewire::test(Admin\InstitutionCreate::class)
+            ->call('save')->assertHasErrors('form.data.name')
+            ->set('form.data.name', 'Hill College')->set('form.data.type', 'college')->set('form.data.ownership_type', 'public')
+            ->set('form.data.location.country', 'KE')
+            ->call('addProgram')->set('form.data.programs.0.name', 'Law')->set('form.data.programs.0.level', 'degree')
+            ->call('save')->assertHasNoErrors()->assertRedirect(route('admin.institution', Institution::sole()));
+        $this->assertSame('Law', Institution::sole()->programs()->sole()->name);
+
+        $this->get('/admin/import')->assertOk()->assertSee('published without review');
+        $this->get('/admin/import/template')->assertDownload();
+        $csv = "name,type,ownership_type,location.country,source_url\nLake University,university,public,KE,https://example.org\n";
+        $this->post('/admin/import', ['file' => UploadedFile::fake()->createWithContent('a.csv', $csv), 'accept_licence' => '1'])
+            ->assertRedirect(route('admin.import'))->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('institutions', ['name' => 'Lake University']);
+
+        $this->signIn(UserRole::PARTNER);
+        Livewire::test(Admin\InstitutionCreate::class)->assertForbidden();
+        $this->get('/admin/import')->assertForbidden();
+    }
+
+    public function test_the_dashboard_counts_unconfirmed_submissions(): void
+    {
+        $submission = Submission::create(['kind' => 'create', 'status' => 'unverified', 'payload' => ['name' => 'Quiet College'], 'submitter_email' => 'a@example.org']);
+        $this->signIn(UserRole::MODERATOR);
+
+        Livewire::test(Admin\Dashboard::class)->assertViewHas('unconfirmed', 1)->assertViewHas('waiting', 0)->assertSee('Email not confirmed');
+        $this->get('/admin/submissions?f[status]=unverified')->assertOk()->assertSee('Quiet College');
+        $this->get("/admin/submissions/$submission->reference")->assertOk()->assertSee('has not confirmed their email');
     }
 }

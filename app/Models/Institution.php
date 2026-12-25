@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 class Institution extends Model
@@ -82,6 +83,19 @@ class Institution extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    /**
+     * Create an institution together with its location and programs. Call it inside a transaction.
+     */
+    public static function createComplete(array $data): self
+    {
+        $institution = static::create(
+            Arr::except($data, ['location', 'programs']) + ['location_id' => Location::match($data['location'])->id]
+        );
+        $institution->programs()->createMany($data['programs'] ?? []);
+
+        return $institution;
     }
 
     public static function findByIdOrSlug(int|string $key): ?self

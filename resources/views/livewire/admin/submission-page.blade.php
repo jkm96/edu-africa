@@ -13,6 +13,9 @@
         @endif
     </div>
 
+    @if ($submission->status->value === 'unverified')
+        <x-ui.notice>{{ __('The sender has not confirmed their email address yet. You can review this once they do.') }}</x-ui.notice>
+    @endif
     @if ($submission->last_error)
         <x-ui.notice tone="danger">{{ __('The last attempt failed:') }} {{ $submission->last_error }}</x-ui.notice>
     @endif
