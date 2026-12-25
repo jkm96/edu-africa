@@ -9,9 +9,10 @@
             <x-layouts.nav-link :href="route('admin.institutions')" :active="request()->routeIs('admin.institutions', 'admin.institution', 'admin.institution.create')">{{ __('Institutions') }}</x-layouts.nav-link>
             <x-layouts.nav-link :href="route('admin.tags')" :active="request()->routeIs('admin.tags')">{{ __('Tags') }}</x-layouts.nav-link>
             @can('manage-users')
-                <x-layouts.nav-link :href="route('admin.team')" :active="request()->routeIs('admin.team', 'admin.contributors')">{{ __('Users') }}</x-layouts.nav-link>
+                <x-layouts.nav-link :href="route('admin.team')" :active="request()->routeIs('admin.team', 'admin.contributors', 'admin.senders')">{{ __('Users') }}</x-layouts.nav-link>
             @endcan
         </nav>
+        <x-layouts.nav-link :href="route('admin.profile')" :active="request()->routeIs('admin.profile')">{{ __('Profile') }}</x-layouts.nav-link>
         <form method="post" action="{{ route('logout') }}">
             @csrf
             <button class="cursor-pointer py-2 text-sm text-text-muted hover:text-text-primary">{{ __('Sign out') }}</button>

@@ -67,9 +67,11 @@ Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
             Route::get('import/template', 'template')->name('import.template');
         });
         Route::get('tags', Admin\Tags::class)->name('tags');
+        Route::get('profile', Admin\Profile::class)->name('profile');
         Route::middleware('password.confirm:password.confirm,1800')->group(function () {
             Route::get('users', Admin\Team::class)->name('team');
             Route::get('users/contributors', Admin\Contributors::class)->name('contributors');
+            Route::get('users/senders', Admin\Senders::class)->name('senders');
         });
     });
 });

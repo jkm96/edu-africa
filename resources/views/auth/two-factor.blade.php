@@ -18,6 +18,14 @@
                 </form>
             </div>
         </x-ui.card>
+        <x-ui.card :title="__('New phone')">
+            <p class="mb-3 text-sm">{{ __('This removes the old phone and its recovery codes. Then set up the new one right away.') }}</p>
+            <form method="post" action="{{ route('two-factor.disable') }}" x-data x-on:submit="confirm($el.dataset.question) || $event.preventDefault()" data-question="{{ __('Remove two-factor authentication from the old phone?') }}">
+                @csrf
+                @method('DELETE')
+                <x-ui.button type="submit" variant="danger">{{ __('Move to a new phone') }}</x-ui.button>
+            </form>
+        </x-ui.card>
         <x-ui.button variant="secondary" :href="route('admin.dashboard')">{{ __('Go to the admin panel') }}</x-ui.button>
     @elseif ($user->two_factor_secret)
         <x-ui.card>

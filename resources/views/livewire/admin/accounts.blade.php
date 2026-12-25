@@ -1,8 +1,5 @@
 <div class="space-y-4">
-    <nav aria-label="{{ __('Users') }}" class="flex gap-x-6 border-b border-border-primary">
-        <x-layouts.nav-link :href="route('admin.team')" :active="$isTeam">{{ __('Team') }}</x-layouts.nav-link>
-        <x-layouts.nav-link :href="route('admin.contributors')" :active="! $isTeam">{{ __('Contributors') }}</x-layouts.nav-link>
-    </nav>
+    <x-layouts.user-tabs :current="$isTeam ? 'admin.team' : 'admin.contributors'" />
 
     <x-ui.card>
     <div class="grid items-end gap-4 sm:grid-cols-3">

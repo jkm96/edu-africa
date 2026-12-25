@@ -98,6 +98,8 @@ Moderators and admins review submissions, edit institutions and undo mistakes at
 - Staff add institutions and import files in the panel.
 - **Invite staff** under Users → Team, or with `admin:invite`. They need a password and two-factor authentication. A contributor who becomes a moderator is invited too, and keeps the contributor account.
 - **Make someone a partner** under Users → Contributors, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
+- **See who submitted** under Users → Senders: everyone who sent something, also without an account. Each address opens that person's submissions.
+- **Your own account** is under Profile: name, password, two-factor authentication and signing out elsewhere.
 - **Lost phone:** Users → Team, or `php artisan admin:reset-two-factor someone@example.org`.
 - Changing a role or disabling an account ends that person's sessions and revokes their API tokens.
 
