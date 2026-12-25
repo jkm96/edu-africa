@@ -44,12 +44,15 @@ php artisan queue:work           # checks submissions, sends mail, runs batches
 php artisan schedule:work        # nightly export and cleanup
 ```
 
-Then invite the first admin. The email has a link to set a password; two-factor authentication is set up at first sign-in.
-With `MAIL_MAILER=log`, the link is in `storage/logs/laravel.log`.
+Then create the system admin. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` (at least 12 characters, with letters and numbers) and run:
 
 ```bash
-php artisan admin:invite you@example.org --role=admin
+php artisan db:seed --class=AdminSeeder    # in production, add --force
 ```
+
+Remove `ADMIN_PASSWORD` from `.env` afterwards, then sign in at `/admin` and set up two-factor authentication.
+Running the seeder again never changes an existing moderator or admin. To add more, use the Users page or
+`php artisan admin:invite someone@example.org --role=moderator`.
 
 Submissions are not checked and emails are not sent unless a queue worker runs.
 

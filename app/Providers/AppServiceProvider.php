@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
@@ -53,6 +54,8 @@ class AppServiceProvider extends ServiceProvider
         foreach (UserRole::ADMIN->abilities() as $ability) {
             Gate::define($ability, fn (User $user) => $user->hasAbility($ability));
         }
+
+        Password::defaults(fn () => Password::min(12)->letters()->numbers());
 
         // Livewire repeats these checks on every action, not only when the page opens.
         Livewire::addPersistentMiddleware([EnsureStaff::class, EnsureTwoFactor::class, RequirePassword::class]);
