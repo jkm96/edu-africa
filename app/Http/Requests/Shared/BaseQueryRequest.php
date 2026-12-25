@@ -35,10 +35,10 @@ class BaseQueryRequest extends FormRequest
     public function commonRules()
     {
         return [
-            'page_size' => 'integer|min:1',
+            'page_size' => 'integer|min:1|max:100',
             'page_number' => 'integer|min:1',
             'order_by' => 'nullable|string',
-            'search_term' => 'nullable',
+            'search_term' => 'nullable|string|max:255',
         ];
     }
 

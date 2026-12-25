@@ -9,7 +9,7 @@ class ResponseHelpers
 {
     public static function ConvertToJsonResponseWrapper($data, $message, $statusCode): JsonResponse
     {
-        $succeeded = $statusCode === 200;
+        $succeeded = $statusCode >= 200 && $statusCode < 300;
 
         $response = [
             'data' => $data,
@@ -23,7 +23,7 @@ class ResponseHelpers
 
     public static function ConvertToPagedJsonResponseWrapper($data, $message, $statusCode, $pagination = null): JsonResponse
     {
-        $succeeded = $statusCode === 200;
+        $succeeded = $statusCode >= 200 && $statusCode < 300;
 
         // Check if $pagination is an instance of LengthAwarePaginator
         $paginationData = null;

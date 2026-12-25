@@ -6,6 +6,7 @@ use App\Utils\Enums\ProgramLevel;
 use App\Utils\Enums\ProgramMode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Str;
 
 class Program extends Model
@@ -33,12 +34,6 @@ class Program extends Model
                 $program->slug = Str::slug($program->name.'-'.uniqid());
             }
         });
-
-        static::updating(function ($program) {
-            if ($program->isDirty('name')) {
-                $program->slug = Str::slug($program->name.'-'.uniqid());
-            }
-        });
     }
 
     protected $casts = [
@@ -49,5 +44,18 @@ class Program extends Model
     public function institution()
     {
         return $this->belongsTo(Institution::class);
+    }
+
+    public static function findByIdOrSlug(int|string $key): ?self
+    {
+        return ctype_digit((string) $key)
+            ? static::find((int) $key)
+            : static::where('slug', $key)->first();
+    }
+
+    public static function findByIdOrSlugOrFail(int|string $key): self
+    {
+        return static::findByIdOrSlug($key)
+            ?? throw (new ModelNotFoundException)->setModel(static::class, [$key]);
     }
 }

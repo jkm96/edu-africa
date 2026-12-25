@@ -27,8 +27,6 @@ class InstitutionResource extends JsonResource
             'phone' => $this->phone,
             'logo_url' => $this->logo_url,
             'location_id' => $this->location_id,
-            'latitude' => $this->latitude,
-            'longitude' => $this->longitude,
             'location' => new LocationResource($this->whenLoaded('location')),
         ];
     }

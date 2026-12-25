@@ -3,7 +3,9 @@
 namespace App\Http\Requests\Institution;
 
 use App\Http\Requests\Shared\BaseQueryRequest;
+use App\Utils\Enums\InstitutionType;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Validation\Rule;
 
 class InstitutionQueryRequest extends BaseQueryRequest
 {
@@ -23,8 +25,8 @@ class InstitutionQueryRequest extends BaseQueryRequest
     public function rules(): array
     {
         return $this->commonRules() + [
-            'location' => ['nullable', 'string'],
-            'type' => ['nullable', 'string'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'type' => ['nullable', Rule::enum(InstitutionType::class)],
         ];
     }
 }

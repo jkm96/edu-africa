@@ -7,6 +7,7 @@ use App\Utils\Enums\InstitutionType;
 use App\Utils\Enums\OwnershipType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Str;
 
 class Institution extends Model
@@ -25,20 +26,12 @@ class Institution extends Model
         'phone',
         'logo_url',
         'location_id',
-        'latitude',
-        'longitude',
     ];
 
     protected static function booted()
     {
         static::creating(function ($institution) {
             if (empty($institution->slug)) {
-                $institution->slug = Str::slug($institution->name.'-'.uniqid());
-            }
-        });
-
-        static::updating(function ($institution) {
-            if ($institution->isDirty('name')) {
                 $institution->slug = Str::slug($institution->name.'-'.uniqid());
             }
         });
@@ -68,5 +61,18 @@ class Institution extends Model
     public function tags()
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    public static function findByIdOrSlug(int|string $key): ?self
+    {
+        return ctype_digit((string) $key)
+            ? static::find((int) $key)
+            : static::where('slug', $key)->first();
+    }
+
+    public static function findByIdOrSlugOrFail(int|string $key): self
+    {
+        return static::findByIdOrSlug($key)
+            ?? throw (new ModelNotFoundException)->setModel(static::class, [$key]);
     }
 }

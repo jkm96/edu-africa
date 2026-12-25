@@ -11,7 +11,14 @@ trait RecordFilterTrait
      */
     private function applyInstitutionFilters($query, $params)
     {
-        //        $this->applyDateFilters($query, $params['period_from'] ?? null, $params['period_to'] ?? null);
+        if (! empty($params['type'])) {
+            $query->where('type', $params['type']);
+        }
+
+        if (! empty($params['location'])) {
+            $query->whereHas('location', fn ($q) => $this->applyLocationSearchTermFilter($q, $params['location']));
+        }
+
         $searchTerm = $params['search_term'] ?? null;
 
         if ($searchTerm) {
@@ -49,9 +56,11 @@ trait RecordFilterTrait
 
             $query->whereHas('institution', function ($q) use ($institutionValue) {
                 $q->where('name', 'like', '%'.$institutionValue.'%')
-                    ->orWhere('slug', 'like', '%'.$institutionValue.'%')
-                    ->orWhere('id', $institutionValue)
-                    ->orWhere('slug', $institutionValue);
+                    ->orWhere('slug', 'like', '%'.$institutionValue.'%');
+
+                if (ctype_digit($institutionValue)) {
+                    $q->orWhere('id', (int) $institutionValue);
+                }
             });
         }
 

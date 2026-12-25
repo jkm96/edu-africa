@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, mysql]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, pdo_mysql, intl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Start MySQL
+        if: matrix.database == 'mysql'
+        run: |
+          docker run -d --name mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=edu_test -p 127.0.0.1:33306:3306 mysql:8.4
+          timeout 90 bash -c 'until docker exec mysql mysql -h127.0.0.1 -uroot -e "select 1" edu_test >/dev/null 2>&1; do sleep 2; done'
+          {
+            echo DB_CONNECTION=mysql
+            echo DB_HOST=127.0.0.1
+            echo DB_PORT=33306
+            echo DB_DATABASE=edu_test
+            echo DB_USERNAME=root
+            echo DB_PASSWORD=
+          } >> "$GITHUB_ENV"
+      - run: php artisan test
+
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer audit --locked
+      - run: vendor/bin/pint --test

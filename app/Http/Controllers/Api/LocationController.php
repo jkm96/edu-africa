@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Location\CreateLocationRequest;
 use App\Http\Requests\Location\LocationQueryRequest;
+use App\Http\Requests\Location\UpdateLocationRequest;
 use App\Services\Location\LocationServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Locations
@@ -38,22 +38,22 @@ class LocationController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->locationService->show($id);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateLocationRequest $request, string $id)
     {
-        //
+        return $this->locationService->update($request, $id);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove a location that no institution uses.
      */
     public function destroy(string $id)
     {
-        //
+        return $this->locationService->destroy($id);
     }
 }

@@ -2,8 +2,12 @@
 
 namespace App\Http\Requests\Institution;
 
+use App\Utils\Enums\AccreditationStatus;
+use App\Utils\Enums\InstitutionType;
+use App\Utils\Enums\OwnershipType;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CreateInstitutionRequest extends FormRequest
 {
@@ -23,16 +27,16 @@ class CreateInstitutionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'type' => ['nullable', 'string', 'max:100'],
-            'accreditation_status' => ['nullable', 'string', 'max:100'],
-            'ownership_type' => ['nullable', 'string', 'max:100'],
-            'founded_year' => ['nullable', 'integer', 'min:1000', 'max:'.date('Y')],
-            'website_url' => ['nullable', 'url'],
-            'email' => ['nullable', 'email'],
+            'name' => ['required', 'string', 'max:255', Rule::unique('institutions', 'name')],
+            'type' => ['required', Rule::enum(InstitutionType::class)],
+            'accreditation_status' => ['nullable', Rule::enum(AccreditationStatus::class)],
+            'ownership_type' => ['required', Rule::enum(OwnershipType::class)],
+            'founded_year' => ['nullable', 'integer', 'min:800', 'max:'.date('Y')],
+            'website_url' => ['nullable', 'url:http,https', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
-            'logo_url' => ['nullable', 'url'],
-            'location_id' => ['required', 'exists:locations,id'],
+            'logo_url' => ['nullable', 'url:http,https', 'max:255'],
+            'location_id' => ['required', 'integer', 'exists:locations,id'],
         ];
     }
 }

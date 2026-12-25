@@ -2,8 +2,13 @@
 
 namespace App\Http\Requests\Institution;
 
+use App\Models\Institution;
+use App\Utils\Enums\AccreditationStatus;
+use App\Utils\Enums\InstitutionType;
+use App\Utils\Enums\OwnershipType;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateInstitutionRequest extends FormRequest
 {
@@ -23,16 +28,21 @@ class UpdateInstitutionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['sometimes', 'string', 'max:255'],
-            'type' => ['sometimes', 'string'],
-            'accreditation_status' => ['sometimes', 'string'],
-            'ownership_type' => ['sometimes', 'string'],
-            'founded_year' => ['sometimes', 'integer', 'min:1000', 'max:'.date('Y')],
-            'website_url' => ['sometimes', 'nullable', 'url'],
-            'email' => ['sometimes', 'nullable', 'email'],
-            'phone' => ['sometimes', 'nullable', 'string'],
-            'logo_url' => ['sometimes', 'nullable', 'url'],
-            'location_id' => ['sometimes', 'exists:locations,id'],
+            'name' => ['sometimes', 'required', 'string', 'max:255', Rule::unique('institutions', 'name')->ignore($this->institutionId())],
+            'type' => ['sometimes', 'required', Rule::enum(InstitutionType::class)],
+            'accreditation_status' => ['nullable', Rule::enum(AccreditationStatus::class)],
+            'ownership_type' => ['sometimes', 'required', Rule::enum(OwnershipType::class)],
+            'founded_year' => ['nullable', 'integer', 'min:800', 'max:'.date('Y')],
+            'website_url' => ['nullable', 'url:http,https', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'logo_url' => ['nullable', 'url:http,https', 'max:255'],
+            'location_id' => ['sometimes', 'required', 'integer', 'exists:locations,id'],
         ];
+    }
+
+    private function institutionId(): ?int
+    {
+        return Institution::findByIdOrSlug($this->route('institution'))?->id;
     }
 }
