@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tag\SyncTagsRequest;
 use App\Http\Requests\Tag\UpsertTagRequest;
+use App\Http\Resources\TagResource;
 use App\Models\Tag;
 use App\Services\Tag\TagServiceInterface;
+use App\Support\ServiceResponse;
 
 /**
  * @group Tags
@@ -22,7 +24,7 @@ class TagController extends Controller
      */
     public function index()
     {
-        return $this->tagService->index();
+        return $this->respond($this->tagService->index(), TagResource::class);
     }
 
     /**
@@ -30,7 +32,7 @@ class TagController extends Controller
      */
     public function show(Tag $tag)
     {
-        return $this->tagService->show($tag);
+        return $this->respond(ServiceResponse::success($tag, 'Tag retrieved successfully'), TagResource::class);
     }
 
     /**
@@ -40,7 +42,7 @@ class TagController extends Controller
      */
     public function store(UpsertTagRequest $request)
     {
-        return $this->tagService->store($request);
+        return $this->respond($this->tagService->store($request->validated()), TagResource::class, 201);
     }
 
     /**
@@ -50,7 +52,7 @@ class TagController extends Controller
      */
     public function update(UpsertTagRequest $request, Tag $tag)
     {
-        return $this->tagService->update($request, $tag);
+        return $this->respond($this->tagService->update($request->validated(), $tag), TagResource::class);
     }
 
     /**
@@ -60,7 +62,7 @@ class TagController extends Controller
      */
     public function destroy(Tag $tag)
     {
-        return $this->tagService->destroy($tag);
+        return $this->respond($this->tagService->destroy($tag));
     }
 
     /**
@@ -70,6 +72,6 @@ class TagController extends Controller
      */
     public function sync(SyncTagsRequest $request, string $institution)
     {
-        return $this->tagService->sync($request, $institution);
+        return $this->respond($this->tagService->sync($request->validated('tags'), $institution), TagResource::class);
     }
 }

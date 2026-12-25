@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
+use App\Http\Resources\InstitutionResource;
+use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
 use App\Services\Institution\InstitutionServiceInterface;
 
@@ -25,7 +27,7 @@ class InstitutionController extends Controller
      */
     public function index(InstitutionQueryRequest $queryRequest)
     {
-        return $this->institutionService->index($queryRequest);
+        return $this->respond($this->institutionService->index($queryRequest->validated()), InstitutionResource::class);
     }
 
     /**
@@ -35,7 +37,7 @@ class InstitutionController extends Controller
      */
     public function store(CreateInstitutionRequest $request)
     {
-        return $this->institutionService->store($request);
+        return $this->respond($this->institutionService->store($request->validated()), InstitutionResource::class, 201);
     }
 
     /**
@@ -43,7 +45,7 @@ class InstitutionController extends Controller
      */
     public function show(string $id)
     {
-        return $this->institutionService->show($id);
+        return $this->respond($this->institutionService->show($id), InstitutionResource::class);
     }
 
     /**
@@ -53,7 +55,7 @@ class InstitutionController extends Controller
      */
     public function update(UpdateInstitutionRequest $request, string $id)
     {
-        return $this->institutionService->update($request, $id);
+        return $this->respond($this->institutionService->update($request->validated(), $id), InstitutionResource::class);
     }
 
     /**
@@ -63,7 +65,7 @@ class InstitutionController extends Controller
      */
     public function destroy(string $id)
     {
-        return $this->institutionService->delete($id);
+        return $this->respond($this->institutionService->delete($id));
     }
 
     /**
@@ -71,7 +73,7 @@ class InstitutionController extends Controller
      */
     public function programs(string $id)
     {
-        return $this->institutionService->programs($id);
+        return $this->respond($this->institutionService->programs($id), ProgramResource::class);
     }
 
     /**
@@ -79,8 +81,8 @@ class InstitutionController extends Controller
      *
      * @authenticated
      */
-    public function restore(string $id)
+    public function restore(int $id)
     {
-        return $this->institutionService->restore($id);
+        return $this->respond($this->institutionService->restore($id), InstitutionResource::class);
     }
 }

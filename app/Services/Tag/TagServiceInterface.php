@@ -2,21 +2,22 @@
 
 namespace App\Services\Tag;
 
-use App\Http\Requests\Tag\SyncTagsRequest;
-use App\Http\Requests\Tag\UpsertTagRequest;
 use App\Models\Tag;
+use App\Support\ServiceResponse;
 
 interface TagServiceInterface
 {
-    public function index();
+    /** data: Collection<Tag> */
+    public function index(): ServiceResponse;
 
-    public function show(Tag $tag);
+    /** data: Tag */
+    public function store(array $data): ServiceResponse;
 
-    public function store(UpsertTagRequest $request);
+    /** data: Tag */
+    public function update(array $data, Tag $tag): ServiceResponse;
 
-    public function update(UpsertTagRequest $request, Tag $tag);
+    public function destroy(Tag $tag): ServiceResponse;
 
-    public function destroy(Tag $tag);
-
-    public function sync(SyncTagsRequest $request, string $institutionId);
+    /** data: Collection<Tag>, all tags the institution now has */
+    public function sync(array $slugs, string $institutionId): ServiceResponse;
 }

@@ -30,7 +30,7 @@ class AccessTest extends TestCase
 
             // With and without a JSON Accept header.
             $this->json($method, $uri)->assertUnauthorized();
-            $this->call($method, $uri)->assertUnauthorized()->assertHeader('Content-Type', 'application/problem+json');
+            $this->call($method, $uri)->assertUnauthorized()->assertJsonPath('success', false);
             $checked++;
         }
 
@@ -68,10 +68,10 @@ class AccessTest extends TestCase
         $this->actingAsRole(UserRole::ADMIN);
 
         $this->deleteJson("/api/v1/institutions/{$program->institution_id}")->assertOk();
-        $this->getJson('/api/v1/programs')->assertJsonCount(0, 'data.data');
+        $this->getJson('/api/v1/programs')->assertJsonCount(0, 'data');
 
         $this->postJson("/api/v1/admin/institutions/{$program->institution_id}/restore")->assertOk();
-        $this->getJson('/api/v1/programs')->assertJsonCount(1, 'data.data');
+        $this->getJson('/api/v1/programs')->assertJsonCount(1, 'data');
         $this->assertSame(
             ['created', 'deleted', 'restored'],
             $program->institution->revisions()->orderBy('id')->pluck('action')->all()

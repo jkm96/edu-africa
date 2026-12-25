@@ -2,17 +2,21 @@
 
 namespace App\Services\Contact;
 
-use App\Http\Requests\Contact\UpsertContactRequest;
+use App\Support\ServiceResponse;
 
 interface ContactServiceInterface
 {
-    public function index(string $institutionId);
+    /** data: Collection<Contact> */
+    public function index(string $institutionId): ServiceResponse;
 
-    public function show(string $institutionId, int $contactId);
+    /** data: Contact */
+    public function show(string $institutionId, int $contactId): ServiceResponse;
 
-    public function store(UpsertContactRequest $request, string $institutionId);
+    /** data: Contact */
+    public function store(array $data, string $institutionId): ServiceResponse;
 
-    public function update(UpsertContactRequest $request, string $institutionId, int $contactId);
+    /** data: Contact */
+    public function update(array $data, string $institutionId, int $contactId): ServiceResponse;
 
-    public function destroy(string $institutionId, int $contactId);
+    public function destroy(string $institutionId, int $contactId): ServiceResponse;
 }

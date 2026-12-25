@@ -36,7 +36,7 @@ class InstitutionTest extends TestCase
     {
         $this->postJson('/api/v1/institutions', $this->payload())
             ->assertCreated()
-            ->assertJsonPath('succeeded', true)
+            ->assertJsonPath('success', true)
             ->assertJsonPath('data.name', 'Example University');
     }
 
@@ -113,12 +113,12 @@ class InstitutionTest extends TestCase
         foreach (['getJson', 'patchJson', 'deleteJson'] as $method) {
             $this->{$method}('/api/v1/institutions/999')
                 ->assertNotFound()
-                ->assertJsonPath('detail', 'Institution not found');
+                ->assertJsonPath('message', 'Institution not found');
         }
 
         $this->getJson('/api/v1/institutions/999/programs')
             ->assertNotFound()
-            ->assertJsonPath('detail', 'Institution not found');
+            ->assertJsonPath('message', 'Institution not found');
     }
 
     public function test_it_filters_by_type_and_location(): void
@@ -131,8 +131,8 @@ class InstitutionTest extends TestCase
 
         $this->getJson('/api/v1/institutions?type=college&location=nairobi')
             ->assertOk()
-            ->assertJsonCount(1, 'data.data')
-            ->assertJsonPath('data.data.0.id', $match->id);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $match->id);
     }
 
     public function test_page_size_is_capped(): void

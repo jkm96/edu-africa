@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Contact\UpsertContactRequest;
+use App\Http\Resources\ContactResource;
 use App\Services\Contact\ContactServiceInterface;
 
 /**
@@ -20,7 +21,7 @@ class ContactController extends Controller
      */
     public function index(string $institution)
     {
-        return $this->contactService->index($institution);
+        return $this->respond($this->contactService->index($institution), ContactResource::class);
     }
 
     /**
@@ -28,7 +29,7 @@ class ContactController extends Controller
      */
     public function show(string $institution, int $contact)
     {
-        return $this->contactService->show($institution, $contact);
+        return $this->respond($this->contactService->show($institution, $contact), ContactResource::class);
     }
 
     /**
@@ -38,7 +39,7 @@ class ContactController extends Controller
      */
     public function store(UpsertContactRequest $request, string $institution)
     {
-        return $this->contactService->store($request, $institution);
+        return $this->respond($this->contactService->store($request->validated(), $institution), ContactResource::class, 201);
     }
 
     /**
@@ -48,7 +49,7 @@ class ContactController extends Controller
      */
     public function update(UpsertContactRequest $request, string $institution, int $contact)
     {
-        return $this->contactService->update($request, $institution, $contact);
+        return $this->respond($this->contactService->update($request->validated(), $institution, $contact), ContactResource::class);
     }
 
     /**
@@ -58,6 +59,6 @@ class ContactController extends Controller
      */
     public function destroy(string $institution, int $contact)
     {
-        return $this->contactService->destroy($institution, $contact);
+        return $this->respond($this->contactService->destroy($institution, $contact));
     }
 }

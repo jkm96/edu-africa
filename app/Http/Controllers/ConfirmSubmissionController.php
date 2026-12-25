@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Submission;
-use App\Services\Submission\SubmissionServiceInterface;
+use App\Services\Submission\SubmissionIntake;
 use App\Utils\Enums\SubmissionStatus;
 
 class ConfirmSubmissionController extends Controller
@@ -19,9 +19,9 @@ class ConfirmSubmissionController extends Controller
         ]);
     }
 
-    public function store(Submission $submission, SubmissionServiceInterface $submissionService)
+    public function store(Submission $submission, SubmissionIntake $intake)
     {
-        $submissionService->confirm($submission);
+        abort_if($intake->confirm($submission)->failed(), 500);
 
         return view('submissions.confirm', ['submission' => $submission, 'confirmed' => true]);
     }

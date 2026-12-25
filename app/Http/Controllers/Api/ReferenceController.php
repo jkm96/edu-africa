@@ -10,7 +10,7 @@ use App\Utils\Enums\InstitutionType;
 use App\Utils\Enums\OwnershipType;
 use App\Utils\Enums\ProgramLevel;
 use App\Utils\Enums\ProgramMode;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Utils\Helpers\JsonResponseHelper;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -29,7 +29,7 @@ class ReferenceController extends Controller
             Countries::NAMES
         );
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper($countries, 'Countries retrieved successfully', 200);
+        return JsonResponseHelper::success($countries, 'Countries retrieved successfully');
     }
 
     /**
@@ -37,14 +37,14 @@ class ReferenceController extends Controller
      */
     public function values()
     {
-        return ResponseHelpers::ConvertToJsonResponseWrapper([
+        return JsonResponseHelper::success([
             'institution_type' => InstitutionType::values(),
             'ownership_type' => OwnershipType::values(),
             'accreditation_status' => AccreditationStatus::values(),
             'program_level' => ProgramLevel::values(),
             'program_mode' => ProgramMode::values(),
             'contact_type' => ContactType::values(),
-        ], 'Reference values retrieved successfully', 200);
+        ], 'Reference values retrieved successfully');
     }
 
     /**

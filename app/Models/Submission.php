@@ -20,7 +20,9 @@ class Submission extends Model
         'kind' => SubmissionKind::class,
         'status' => SubmissionStatus::class,
         'payload' => 'array',
+        'original_payload' => 'array',
         'flags' => 'array',
+        'licence_accepted_at' => 'datetime',
         'checked_at' => 'datetime',
         'reviewed_at' => 'datetime',
     ];

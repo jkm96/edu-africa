@@ -32,6 +32,7 @@ class StoreSubmissionRequest extends FormRequest
             'institution' => ['exclude_unless:kind,update', 'required', 'string', 'max:255'],
             'source_url' => ['nullable', 'url:http,https', 'max:255'],
             'email' => [$this->user('sanctum') ? 'exclude' : 'required', 'email', 'max:255'],
+            'accept_licence' => ['accepted'],
             'data' => ['required', 'array'],
         ] + InstitutionRules::nestedSubmission('data', $isUpdate, $isUpdate ? $this->target()?->id : null);
     }
@@ -53,7 +54,7 @@ class StoreSubmissionRequest extends FormRequest
 
     public function target(): ?Institution
     {
-        $key = $this->input('institution');
+        $key = $this->input('kind') === SubmissionKind::UPDATE->value ? $this->input('institution') : null;
 
         return $this->target ??= is_string($key) ? Institution::findByIdOrSlug($key) : null;
     }
@@ -65,6 +66,7 @@ class StoreSubmissionRequest extends FormRequest
             'institution' => ['description' => 'ID or slug of the institution to correct. Only for updates.'],
             'source_url' => ['description' => 'A page that confirms the data. Submissions without one are reviewed last.'],
             'email' => ['description' => 'Required without a token. The submission waits until this address is confirmed.'],
+            'accept_licence' => ['description' => 'Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so.', 'example' => true],
             'data' => ['description' => 'The institution, or only the changed fields for an update.'],
         ];
     }

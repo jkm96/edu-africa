@@ -2,23 +2,28 @@
 
 namespace App\Services\Institution;
 
-use App\Http\Requests\Institution\CreateInstitutionRequest;
-use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\UpdateInstitutionRequest;
+use App\Support\ServiceResponse;
 
 interface InstitutionServiceInterface
 {
-    public function index(InstitutionQueryRequest $queryRequest);
+    /** data: LengthAwarePaginator<Institution> with locations loaded */
+    public function index(array $filters): ServiceResponse;
 
-    public function store(CreateInstitutionRequest $request);
+    /** data: Institution */
+    public function store(array $data): ServiceResponse;
 
-    public function restore(string $id);
+    /** data: Institution with location, programs, contacts and tags loaded */
+    public function show(string $idOrSlug): ServiceResponse;
 
-    public function show(string $idOrSlug);
+    /** data: Institution */
+    public function update(array $data, string $idOrSlug): ServiceResponse;
 
-    public function update(UpdateInstitutionRequest $request, string $id);
+    /** data: array{name: string} */
+    public function delete(string $idOrSlug): ServiceResponse;
 
-    public function delete(string $id);
+    /** data: Institution */
+    public function restore(int $id): ServiceResponse;
 
-    public function programs(string $id);
+    /** data: Collection<Program> */
+    public function programs(string $idOrSlug): ServiceResponse;
 }

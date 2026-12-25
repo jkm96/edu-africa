@@ -13,6 +13,7 @@ class ImportSubmissionsRequest extends FormRequest
     {
         return [
             'file' => ['required', 'file', 'extensions:csv', 'mimes:csv,txt', 'max:2048'],
+            'accept_licence' => ['accepted'],
         ];
     }
 }

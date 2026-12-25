@@ -2,101 +2,81 @@
 
 namespace App\Services\Institution;
 
-use App\Http\Requests\Institution\CreateInstitutionRequest;
-use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\UpdateInstitutionRequest;
-use App\Http\Resources\InstitutionResource;
-use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
 
-class InstitutionService implements InstitutionServiceInterface
+class InstitutionService extends BaseService implements InstitutionServiceInterface
 {
     use RecordFilterTrait;
 
-    public function index(InstitutionQueryRequest $queryRequest)
+    public function index(array $filters): ServiceResponse
     {
-        $filters = $queryRequest->validated();
-        $query = Institution::with(['location', ...$this->includes($filters)]);
+        return $this->execute(function () use ($filters) {
+            $query = Institution::with(['location', ...$this->includes($filters)]);
 
-        $this->applyInstitutionFilters($query, $filters);
-        $this->applySort($query, $filters);
+            $this->applyInstitutionFilters($query, $filters);
+            $this->applySort($query, $filters);
 
-        $institutions = $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
+            return $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
+        }, 'Unable to retrieve institutions', 'Institutions retrieved successfully');
+    }
 
-        return ResponseHelpers::ConvertToPagedJsonResponseWrapper(
-            InstitutionResource::collection($institutions->items()),
-            'Institutions retrieved successfully',
-            200,
-            $institutions
+    public function store(array $data): ServiceResponse
+    {
+        return $this->execute(
+            fn () => Institution::create($data),
+            'Unable to create the institution',
+            'Institution created successfully'
         );
     }
 
-    public function store(CreateInstitutionRequest $request)
+    public function show(string $idOrSlug): ServiceResponse
     {
-        $institution = Institution::create($request->validated());
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new InstitutionResource($institution),
-            'Institution created successfully',
-            201
+        return $this->execute(
+            fn () => Institution::findByIdOrSlugOrFail($idOrSlug)->load('location', 'programs', 'contacts', 'tags'),
+            'Unable to retrieve the institution',
+            'Institution retrieved successfully'
         );
     }
 
-    public function show(string $idOrSlug)
+    public function update(array $data, string $idOrSlug): ServiceResponse
     {
-        $institution = Institution::findByIdOrSlugOrFail($idOrSlug)->load('location', 'programs', 'contacts', 'tags');
+        return $this->execute(function () use ($data, $idOrSlug) {
+            $institution = Institution::findByIdOrSlugOrFail($idOrSlug);
+            $institution->update($data);
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new InstitutionResource($institution),
-            'Institution retrieved successfully',
-            200
-        );
+            return $institution;
+        }, 'Unable to update the institution', 'Institution updated successfully');
     }
 
-    public function update(UpdateInstitutionRequest $request, string $id)
+    public function delete(string $idOrSlug): ServiceResponse
     {
-        $institution = Institution::findByIdOrSlugOrFail($id);
-        $institution->update($request->validated());
+        return $this->execute(function () use ($idOrSlug) {
+            $institution = Institution::findByIdOrSlugOrFail($idOrSlug);
+            $institution->delete();
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new InstitutionResource($institution),
-            'Institution updated successfully',
-            200
-        );
+            return ['name' => $institution->name];
+        }, 'Unable to delete the institution', 'Institution deleted successfully');
     }
 
-    public function delete(string $id)
+    public function restore(int $id): ServiceResponse
     {
-        $institution = Institution::findByIdOrSlugOrFail($id);
-        $institution->delete();
+        return $this->execute(function () use ($id) {
+            $institution = Institution::onlyTrashed()->findOrFail($id);
+            $institution->restore();
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            ['name' => $institution->name],
-            'Institution deleted successfully',
-            200
-        );
+            return $institution;
+        }, 'Unable to restore the institution', 'Institution restored successfully');
     }
 
-    public function restore(string $id)
+    public function programs(string $idOrSlug): ServiceResponse
     {
-        $institution = Institution::onlyTrashed()->findOrFail($id);
-        $institution->restore();
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new InstitutionResource($institution),
-            'Institution restored successfully',
-            200
-        );
-    }
-
-    public function programs(string $id)
-    {
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            ProgramResource::collection(Institution::findByIdOrSlugOrFail($id)->programs),
-            'Programs retrieved successfully',
-            200
+        return $this->execute(
+            fn () => Institution::findByIdOrSlugOrFail($idOrSlug)->programs,
+            'Unable to retrieve programs',
+            'Programs retrieved successfully'
         );
     }
 }

@@ -2,19 +2,21 @@
 
 namespace App\Services\Location;
 
-use App\Http\Requests\Location\CreateLocationRequest;
-use App\Http\Requests\Location\LocationQueryRequest;
-use App\Http\Requests\Location\UpdateLocationRequest;
+use App\Support\ServiceResponse;
 
 interface LocationServiceInterface
 {
-    public function store(CreateLocationRequest $createLocationRequest);
+    /** data: LengthAwarePaginator<Location> */
+    public function index(array $filters): ServiceResponse;
 
-    public function retrieveLocations(LocationQueryRequest $queryRequest);
+    /** data: Location */
+    public function store(array $data): ServiceResponse;
 
-    public function show(string $id);
+    /** data: Location */
+    public function show(string $id): ServiceResponse;
 
-    public function update(UpdateLocationRequest $request, string $id);
+    /** data: Location */
+    public function update(array $data, string $id): ServiceResponse;
 
-    public function destroy(string $id);
+    public function destroy(string $id): ServiceResponse;
 }

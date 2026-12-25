@@ -33,7 +33,7 @@ class CatalogueTest extends TestCase
         foreach ([...$filters, implode('&', $filters)] as $query) {
             $this->getJson("/api/v1/institutions?{$query}")
                 ->assertOk()
-                ->assertJsonPath('data.data.*.id', [$match->id]);
+                ->assertJsonPath('data.*.id', [$match->id]);
         }
 
         foreach (['country=Rwanda', 'type=nonsense', 'sort=email', 'include=revisions', 'updated_since=never'] as $query) {
@@ -45,7 +45,7 @@ class CatalogueTest extends TestCase
     {
         $old = Institution::factory()->create(['name' => 'B', 'updated_at' => now()->subDays(10)]);
         $new = Institution::factory()->create(['name' => 'A']);
-        $ids = fn (string $query) => $this->getJson("/api/v1/institutions?{$query}")->assertOk()->json('data.data.*.id');
+        $ids = fn (string $query) => $this->getJson("/api/v1/institutions?{$query}")->assertOk()->json('data.*.id');
 
         $this->assertSame([$new->id, $old->id], $ids('sort=name'));
         $this->assertSame([$old->id, $new->id], $ids('sort=-name'));
@@ -57,8 +57,8 @@ class CatalogueTest extends TestCase
         Contact::factory()->create(['institution_id' => $old->id]);
         $this->assertCount(2, $ids($since));
 
-        $this->getJson('/api/v1/institutions')->assertJsonMissingPath('data.data.0.tags');
-        $this->getJson('/api/v1/institutions?include=tags,contacts')->assertJsonPath('data.data.0.tags', []);
+        $this->getJson('/api/v1/institutions')->assertJsonMissingPath('data.0.tags');
+        $this->getJson('/api/v1/institutions?include=tags,contacts')->assertJsonPath('data.0.tags', []);
     }
 
     public function test_the_detail_page_has_programs_contacts_and_tags(): void

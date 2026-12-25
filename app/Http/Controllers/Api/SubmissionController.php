@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Submission\ImportSubmissionsRequest;
 use App\Http\Requests\Submission\StoreSubmissionRequest;
+use App\Http\Resources\SubmissionStatusResource;
 use App\Models\Submission;
-use App\Services\Submission\SubmissionServiceInterface;
+use App\Services\Submission\SubmissionIntake;
+use App\Support\ServiceResponse;
 
 /**
  * @group Submissions
@@ -15,7 +17,7 @@ use App\Services\Submission\SubmissionServiceInterface;
  */
 class SubmissionController extends Controller
 {
-    public function __construct(private SubmissionServiceInterface $submissionService) {}
+    public function __construct(private SubmissionIntake $intake) {}
 
     /**
      * Send a submission.
@@ -24,7 +26,16 @@ class SubmissionController extends Controller
      */
     public function store(StoreSubmissionRequest $request)
     {
-        return $this->submissionService->store($request);
+        $data = $request->validated();
+
+        return $this->respond($this->intake->submit(
+            payload: $data['data'],
+            target: $request->target(),
+            sourceUrl: $data['source_url'] ?? null,
+            user: $request->user('sanctum'),
+            email: $data['email'] ?? null,
+            ip: $request->ip(),
+        ), SubmissionStatusResource::class, 202);
     }
 
     /**
@@ -32,7 +43,10 @@ class SubmissionController extends Controller
      */
     public function status(Submission $submission)
     {
-        return $this->submissionService->status($submission);
+        return $this->respond(
+            ServiceResponse::success($submission, 'Submission retrieved successfully'),
+            SubmissionStatusResource::class
+        );
     }
 
     /**
@@ -45,6 +59,6 @@ class SubmissionController extends Controller
      */
     public function import(ImportSubmissionsRequest $request)
     {
-        return $this->submissionService->import($request);
+        return $this->respond($this->intake->import($request->file('file')->getRealPath(), $request->user()), successCode: 202);
     }
 }

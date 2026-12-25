@@ -23,6 +23,7 @@ class SubmissionTest extends TestCase
     {
         return array_replace_recursive([
             'kind' => 'create',
+            'accept_licence' => true,
             'source_url' => 'https://regulator.example.org/list',
             'data' => [
                 'name' => $name,
@@ -129,7 +130,7 @@ class SubmissionTest extends TestCase
 
         $moderator = $this->actingAsRole(UserRole::MODERATOR);
         $this->postJson($url)->assertOk()->assertJsonPath('data.status', 'approved');
-        $this->postJson($url)->assertStatus(409)->assertJsonPath('detail', 'Submission is approved, not pending');
+        $this->postJson($url)->assertStatus(409)->assertJsonPath('message', 'Submission is approved, not pending');
 
         $this->assertDatabaseCount('institutions', 1);
         $institution = Institution::with('programs', 'location')->sole();
@@ -158,7 +159,7 @@ class SubmissionTest extends TestCase
     {
         $institution = Institution::factory()->create(['phone' => '111', 'website_url' => null]);
         $submission = $this->submitAs(UserRole::CONTRIBUTOR, [
-            'kind' => 'update',
+            'kind' => 'update', 'accept_licence' => true,
             'institution' => $institution->slug,
             'source_url' => 'https://example.org',
             'data' => ['phone' => '222', 'location' => ['country' => 'GH']],
@@ -194,10 +195,10 @@ class SubmissionTest extends TestCase
         $institution = Institution::factory()->create();
 
         $this->postJson('/api/v1/submissions', [
-            'kind' => 'update', 'institution' => $institution->slug, 'data' => ['id' => 7, 'slug' => 'taken'],
+            'kind' => 'update', 'accept_licence' => true, 'institution' => $institution->slug, 'data' => ['id' => 7, 'slug' => 'taken'],
         ])->assertStatus(422);
         $this->postJson('/api/v1/submissions', [
-            'kind' => 'update', 'institution' => 'missing', 'data' => ['phone' => '1'],
+            'kind' => 'update', 'accept_licence' => true, 'institution' => 'missing', 'data' => ['phone' => '1'],
         ])->assertStatus(422)->assertJsonStructure(['errors' => ['institution']]);
     }
 
@@ -217,7 +218,7 @@ class SubmissionTest extends TestCase
         $this->assertSame(['missing_source'], $flags($this->body('Second College', ['source_url' => null])));
         $this->assertSame(['suspicious_content'], $flags($this->body('Third College <b>')));
         $this->assertSame(['accreditation_change'], $flags([
-            'kind' => 'update', 'institution' => (string) Institution::first()->id, 'source_url' => 'https://example.org',
+            'kind' => 'update', 'accept_licence' => true, 'institution' => (string) Institution::first()->id, 'source_url' => 'https://example.org',
             'data' => ['accreditation_status' => 'accredited'],
         ]));
     }
@@ -227,7 +228,7 @@ class SubmissionTest extends TestCase
         $clean = $this->submitAs(UserRole::PARTNER, $this->body());
         $flagged = $this->submitAs(UserRole::PARTNER, $this->body('No Source College', ['source_url' => null]));
         $edit = $this->submitAs(UserRole::PARTNER, [
-            'kind' => 'update', 'institution' => Institution::sole()->slug, 'source_url' => 'https://example.org', 'data' => ['phone' => '1'],
+            'kind' => 'update', 'accept_licence' => true, 'institution' => Institution::sole()->slug, 'source_url' => 'https://example.org', 'data' => ['phone' => '1'],
         ]);
 
         $this->assertSame(SubmissionStatus::APPROVED, $clean->status);
@@ -268,7 +269,7 @@ class SubmissionTest extends TestCase
     public function test_a_partner_import_is_published_reviewed_and_reverted_as_a_batch(): void
     {
         $this->actingAsRole(UserRole::PARTNER);
-        $response = $this->post('/api/v1/submissions/import', ['file' => $this->csv(
+        $response = $this->post('/api/v1/submissions/import', ['accept_licence' => '1', 'file' => $this->csv(
             'Alpha College,college,public,KE,Nakuru,https://example.org/a',
             'Beta College,college,public,KE,Eldoret,',
             'Gamma College,nonsense,public,KE,Thika,https://example.org/c',
@@ -294,7 +295,7 @@ class SubmissionTest extends TestCase
 
         // The names are free again for a corrected import.
         $this->actingAsRole(UserRole::PARTNER);
-        $this->post('/api/v1/submissions/import', ['file' => $this->csv(
+        $this->post('/api/v1/submissions/import', ['accept_licence' => '1', 'file' => $this->csv(
             'Alpha College,college,public,KE,Nakuru,https://example.org/a',
         )])->assertJsonPath('data.accepted', 1);
         $this->assertDatabaseCount('institutions', 1);
@@ -304,7 +305,7 @@ class SubmissionTest extends TestCase
     {
         $moderator = $this->actingAsRole(UserRole::MODERATOR);
         $rows = array_map(fn ($i) => "College Number {$i},college,public,KE,Nakuru,", range(1, 130));
-        $batch = $this->post('/api/v1/submissions/import', ['file' => $this->csv(...$rows)])->json('data.batch_id');
+        $batch = $this->post('/api/v1/submissions/import', ['accept_licence' => '1', 'file' => $this->csv(...$rows)])->json('data.batch_id');
 
         $this->postJson('/api/v1/admin/submissions/bulk-review', [
             'action' => 'reject', 'batch_id' => $batch, 'reason' => 'No sources',

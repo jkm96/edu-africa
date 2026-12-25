@@ -13,7 +13,7 @@ class BulkReviewRequest extends FormRequest
     {
         return [
             'action' => ['required', 'in:approve,reject'],
-            'references' => ['required_without:batch_id', 'prohibits:batch_id', 'array', 'min:1', 'max:100'],
+            'references' => ['required_without:batch_id', 'prohibits:batch_id', 'list', 'min:1', 'max:100'],
             'references.*' => ['required', 'ulid', 'distinct'],
             'batch_id' => ['required_without:references', 'ulid'],
             'reason' => ['required_if:action,reject', 'nullable', 'string', 'max:500'],

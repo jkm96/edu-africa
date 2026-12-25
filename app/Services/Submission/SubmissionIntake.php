@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Services\Submission;
+
+use App\Jobs\CheckSubmission;
+use App\Mail\ConfirmSubmission;
+use App\Models\Institution;
+use App\Models\Submission;
+use App\Models\User;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
+use App\Utils\Enums\SubmissionKind;
+use App\Utils\Enums\SubmissionStatus;
+use App\Utils\Rules\InstitutionRules;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use SplFileObject;
+
+/**
+ * Takes in new submissions, from the API and from the submission panel.
+ */
+class SubmissionIntake extends BaseService
+{
+    public const MAX_IMPORT_ROWS = 1000;
+
+    /**
+     * Store one submission. The caller has validated $payload and the licence consent.
+     *
+     * data: Submission
+     *
+     * @param  Institution|null  $target  the institution to correct, or null for a new one
+     * @param  User|null  $user  without a user, $email must be confirmed first
+     */
+    public function submit(
+        array $payload,
+        ?Institution $target,
+        ?string $sourceUrl,
+        ?User $user,
+        ?string $email,
+        ?string $ip,
+    ): ServiceResponse {
+        return $this->execute(function () use ($payload, $target, $sourceUrl, $user, $email, $ip) {
+            $submission = Submission::create([
+                'kind' => $target ? SubmissionKind::UPDATE : SubmissionKind::CREATE,
+                'status' => $user ? SubmissionStatus::PENDING : SubmissionStatus::UNVERIFIED,
+                'institution_id' => $target?->id,
+                'payload' => $payload,
+                'dedupe_key' => SubmissionChecker::dedupeKey($payload),
+                'source_url' => $sourceUrl,
+                'user_id' => $user?->id,
+                'submitter_email' => $user || $email === null ? null : Str::lower($email),
+                'ip_hash' => hash_hmac('sha256', (string) $ip, config('app.key')),
+                'licence_accepted_at' => now(),
+            ]);
+
+            if ($user) {
+                CheckSubmission::dispatch($submission);
+
+                return $this->success($submission, __('Submission received'));
+            }
+
+            Mail::to($submission->submitter_email)->queue(new ConfirmSubmission($submission));
+
+            return $this->success($submission, __('Submission received. Confirm it using the link sent to your email'));
+        }, __('Unable to save the submission'));
+    }
+
+    /**
+     * Mark the submitter's address as confirmed. data: bool, false if it already was
+     */
+    public function confirm(Submission $submission): ServiceResponse
+    {
+        return $this->execute(function () use ($submission) {
+            // The condition makes a repeated click harmless.
+            $confirmed = Submission::whereKey($submission->id)
+                ->where('status', SubmissionStatus::UNVERIFIED)
+                ->update(['status' => SubmissionStatus::PENDING]);
+
+            if ($confirmed) {
+                CheckSubmission::dispatch($submission->refresh());
+            }
+
+            return (bool) $confirmed;
+        }, __('Unable to confirm the submission'));
+    }
+
+    /**
+     * Queue every valid row of a CSV file; the others are reported by line number.
+     *
+     * data: array{batch_id: string, accepted: int, rejected: list<array{line: int, errors: array}>}
+     */
+    public function import(string $path, User $user): ServiceResponse
+    {
+        return $this->execute(function () use ($path, $user) {
+            [$header, $rows] = $this->readCsv($path);
+            $batchId = (string) Str::ulid();
+            $errors = [];
+            $accepted = 0;
+
+            foreach ($rows as $line => $cells) {
+                if (count($cells) !== count($header)) {
+                    $errors[] = ['line' => $line, 'errors' => ['row' => [__('The number of columns does not match the first row.')]]];
+
+                    continue;
+                }
+
+                $row = array_filter(array_combine($header, array_map('trim', $cells)), fn ($cell) => $cell !== '');
+                $validator = Validator::make(
+                    Arr::undot($row),
+                    Arr::except(InstitutionRules::submission(), ['programs']) + ['source_url' => ['nullable', 'url:http,https', 'max:255']]
+                );
+
+                if ($validator->fails()) {
+                    $errors[] = ['line' => $line, 'errors' => $validator->errors()->toArray()];
+
+                    continue;
+                }
+
+                $payload = Arr::except($validator->validated(), ['source_url']);
+
+                CheckSubmission::dispatch(Submission::create([
+                    'kind' => SubmissionKind::CREATE,
+                    'status' => SubmissionStatus::PENDING,
+                    'payload' => $payload,
+                    'dedupe_key' => SubmissionChecker::dedupeKey($payload),
+                    'source_url' => $row['source_url'] ?? null,
+                    'user_id' => $user->id,
+                    'batch_id' => $batchId,
+                    'licence_accepted_at' => now(),
+                ]));
+                $accepted++;
+            }
+
+            if ($accepted === 0) {
+                throw ValidationException::withMessages(['file' => array_map(
+                    fn ($error) => __('Line :line', ['line' => $error['line']]).': '.implode(' ', array_merge(...array_values($error['errors']))),
+                    array_slice($errors, 0, 100)
+                ) ?: [__('The file has no rows.')]]);
+            }
+
+            return $this->success(
+                ['batch_id' => $batchId, 'accepted' => $accepted, 'rejected' => $errors],
+                trans_choice(':count row accepted|:count rows accepted', $accepted)
+            );
+        }, __('Unable to import the file'));
+    }
+
+    /**
+     * @return array{list<string>, array<int, list<string|null>>} the header, and the rows by line number
+     */
+    private function readCsv(string $path): array
+    {
+        $file = new SplFileObject($path);
+        $file->setFlags(SplFileObject::READ_CSV | SplFileObject::READ_AHEAD | SplFileObject::SKIP_EMPTY | SplFileObject::DROP_NEW_LINE);
+        $file->setCsvControl(',', '"', '');
+
+        $header = null;
+        $rows = [];
+
+        foreach ($file as $line => $cells) {
+            if ($header === null) {
+                $header = array_map(fn ($cell) => trim((string) $cell, " \t\u{FEFF}"), $cells);
+
+                continue;
+            }
+
+            $rows[$line + 1] = $cells;
+
+            if (count($rows) > self::MAX_IMPORT_ROWS) {
+                throw ValidationException::withMessages([
+                    'file' => __('The file may have at most :max rows.', ['max' => self::MAX_IMPORT_ROWS]),
+                ]);
+            }
+        }
+
+        if ($header === null || array_diff(['name', 'location.country'], $header) !== []) {
+            throw ValidationException::withMessages([
+                'file' => __('The first row must name the columns, including name and location.country.'),
+            ]);
+        }
+
+        return [$header, $rows];
+    }
+}

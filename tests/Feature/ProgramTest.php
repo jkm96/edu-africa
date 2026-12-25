@@ -27,7 +27,7 @@ class ProgramTest extends TestCase
             'institution_id' => $institution->slug,
             'name' => 'BSc Physics',
             'level' => 'degree',
-        ])->assertCreated()->assertJsonPath('succeeded', true);
+        ])->assertCreated()->assertJsonPath('success', true);
     }
 
     public function test_it_rejects_unknown_level_and_mode(): void
@@ -67,12 +67,12 @@ class ProgramTest extends TestCase
 
         $this->deleteJson("/api/v1/programs/{$program->id}")
             ->assertOk()
-            ->assertJsonPath('succeeded', true);
+            ->assertJsonPath('success', true);
     }
 
     public function test_a_missing_program_is_a_404(): void
     {
-        $this->getJson('/api/v1/programs/999')->assertNotFound()->assertJsonPath('detail', 'Program not found');
+        $this->getJson('/api/v1/programs/999')->assertNotFound()->assertJsonPath('message', 'Program not found');
     }
 
     public function test_it_filters_programs(): void
@@ -82,7 +82,7 @@ class ProgramTest extends TestCase
 
         $this->getJson('/api/v1/programs?level=masters&institution='.$program->institution->slug)
             ->assertOk()
-            ->assertJsonCount(1, 'data.data')
-            ->assertJsonPath('data.data.0.id', $program->id);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $program->id);
     }
 }

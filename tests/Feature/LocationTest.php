@@ -25,7 +25,7 @@ class LocationTest extends TestCase
     {
         $this->postJson('/api/v1/locations', ['country' => 'KE'])
             ->assertCreated()
-            ->assertJsonPath('succeeded', true);
+            ->assertJsonPath('success', true);
     }
 
     public function test_it_shows_and_updates_a_location(): void
@@ -36,7 +36,7 @@ class LocationTest extends TestCase
         $this->patchJson("/api/v1/locations/{$location->id}", ['city' => 'Kisumu'])
             ->assertOk()
             ->assertJsonPath('data.city', 'Kisumu');
-        $this->getJson('/api/v1/locations/999')->assertNotFound()->assertJsonPath('detail', 'Location not found');
+        $this->getJson('/api/v1/locations/999')->assertNotFound()->assertJsonPath('message', 'Location not found');
     }
 
     public function test_it_only_deletes_unused_locations(): void
@@ -57,8 +57,8 @@ class LocationTest extends TestCase
 
         $this->getJson('/api/v1/locations')
             ->assertOk()
-            ->assertJsonCount(10, 'data.data')
-            ->assertJsonPath('data.paging_meta_data.total_count', 12);
+            ->assertJsonCount(10, 'data')
+            ->assertJsonPath('meta.pagination.total_count', 12);
     }
 
     public function test_server_errors_do_not_leak_details(): void

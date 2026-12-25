@@ -3,79 +3,67 @@
 namespace App\Services\Location;
 
 use App\Exceptions\ApiException;
-use App\Http\Requests\Location\CreateLocationRequest;
-use App\Http\Requests\Location\LocationQueryRequest;
-use App\Http\Requests\Location\UpdateLocationRequest;
-use App\Http\Resources\LocationResource;
 use App\Models\Location;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
 
-class LocationService implements LocationServiceInterface
+class LocationService extends BaseService implements LocationServiceInterface
 {
     use RecordFilterTrait;
 
-    public function store(CreateLocationRequest $createLocationRequest)
+    public function index(array $filters): ServiceResponse
     {
-        $location = Location::create($createLocationRequest->validated());
+        return $this->execute(function () use ($filters) {
+            $query = Location::query();
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new LocationResource($location),
-            'Location added successfully',
-            201
+            $this->applyLocationSearchTermFilter($query, $filters['search_term'] ?? null);
+            $this->applySort($query, $filters);
+
+            return $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
+        }, 'Unable to retrieve locations', 'Locations retrieved successfully');
+    }
+
+    public function store(array $data): ServiceResponse
+    {
+        return $this->execute(
+            fn () => Location::create($data),
+            'Unable to create the location',
+            'Location added successfully'
         );
     }
 
-    public function retrieveLocations(LocationQueryRequest $queryRequest)
+    public function show(string $id): ServiceResponse
     {
-        $filters = $queryRequest->validated();
-        $query = Location::query();
-
-        $this->applyLocationSearchTermFilter($query, $filters['search_term'] ?? null);
-        $this->applySort($query, $filters);
-
-        $locations = $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
-
-        return ResponseHelpers::ConvertToPagedJsonResponseWrapper(
-            LocationResource::collection($locations->items()),
-            'Locations retrieved successfully',
-            200,
-            $locations
+        return $this->execute(
+            fn () => Location::findOrFail($id),
+            'Unable to retrieve the location',
+            'Location retrieved successfully'
         );
     }
 
-    public function show(string $id)
+    public function update(array $data, string $id): ServiceResponse
     {
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new LocationResource(Location::findOrFail($id)),
-            'Location retrieved successfully',
-            200
-        );
+        return $this->execute(function () use ($data, $id) {
+            $location = Location::findOrFail($id);
+            $location->update($data);
+
+            return $location;
+        }, 'Unable to update the location', 'Location updated successfully');
     }
 
-    public function update(UpdateLocationRequest $request, string $id)
+    public function destroy(string $id): ServiceResponse
     {
-        $location = Location::findOrFail($id);
-        $location->update($request->validated());
+        return $this->execute(function () use ($id) {
+            $location = Location::findOrFail($id);
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new LocationResource($location),
-            'Location updated successfully',
-            200
-        );
-    }
+            // The foreign key cascades, so deleting a used location would delete its institutions,
+            // including soft-deleted ones that could still be restored.
+            if ($location->institutions()->withTrashed()->exists()) {
+                throw ApiException::conflict('Location is used by one or more institutions');
+            }
 
-    public function destroy(string $id)
-    {
-        $location = Location::findOrFail($id);
-
-        // The foreign key cascades, so deleting a used location would delete its institutions.
-        if ($location->institutions()->exists()) {
-            throw ApiException::conflict('Location is used by one or more institutions');
-        }
-
-        $location->delete();
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(null, 'Location deleted successfully', 200);
+            $location->delete();
+        }, 'Unable to delete the location', 'Location deleted successfully');
     }
 }

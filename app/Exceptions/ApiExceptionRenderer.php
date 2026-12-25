@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Utils\Helpers\JsonResponseHelper;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -13,7 +14,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
- * Renders every API error as RFC 9457 problem details. The original exception
+ * Renders every API error in the same JSON format as successful responses. The original exception
  * is still logged, but its details never reach the client.
  */
 class ApiExceptionRenderer
@@ -25,7 +26,7 @@ class ApiExceptionRenderer
         }
 
         if ($e instanceof ValidationException) {
-            return $this->problem($e->status, 'Some fields are not valid.', ['errors' => $e->errors()]);
+            return $this->problem($e->status, 'Some fields are not valid.', $e->errors());
         }
 
         if ($e instanceof AuthenticationException) {
@@ -46,15 +47,12 @@ class ApiExceptionRenderer
             : $this->problem(500, 'Something went wrong. Please try again later.');
     }
 
-    private function problem(int $status, ?string $detail = null, array $extra = [], array $headers = []): JsonResponse
+    private function problem(int $status, ?string $message = null, array $errors = [], array $headers = []): JsonResponse
     {
-        $title = Response::$statusTexts[$status] ?? 'Error';
-
-        return new JsonResponse([
-            'type' => 'about:blank',
-            'title' => $title,
-            'status' => $status,
-            'detail' => $detail ?? $title,
-        ] + $extra, $status, ['Content-Type' => 'application/problem+json'] + $headers);
+        return JsonResponseHelper::error(
+            $errors,
+            $message ?? Response::$statusTexts[$status] ?? 'Error',
+            $status
+        )->withHeaders($headers);
     }
 }

@@ -2,69 +2,60 @@
 
 namespace App\Services\Tag;
 
-use App\Http\Requests\Tag\SyncTagsRequest;
-use App\Http\Requests\Tag\UpsertTagRequest;
-use App\Http\Resources\TagResource;
 use App\Models\Institution;
 use App\Models\Tag;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
 use Illuminate\Support\Facades\DB;
 
-class TagService implements TagServiceInterface
+class TagService extends BaseService implements TagServiceInterface
 {
-    public function index()
+    public function index(): ServiceResponse
     {
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            TagResource::collection(Tag::orderBy('name')->get()),
-            'Tags retrieved successfully',
-            200
+        return $this->execute(
+            fn () => Tag::orderBy('name')->get(),
+            'Unable to retrieve tags',
+            'Tags retrieved successfully'
         );
     }
 
-    public function show(Tag $tag)
+    public function store(array $data): ServiceResponse
     {
-        return ResponseHelpers::ConvertToJsonResponseWrapper(new TagResource($tag), 'Tag retrieved successfully', 200);
+        return $this->execute(fn () => Tag::create($data), 'Unable to create the tag', 'Tag created successfully');
     }
 
-    public function store(UpsertTagRequest $request)
+    public function update(array $data, Tag $tag): ServiceResponse
     {
-        $tag = Tag::create($request->validated());
+        return $this->execute(function () use ($data, $tag) {
+            $tag->update($data);
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(new TagResource($tag), 'Tag created successfully', 201);
+            return $tag;
+        }, 'Unable to update the tag', 'Tag updated successfully');
     }
 
-    public function update(UpsertTagRequest $request, Tag $tag)
+    public function destroy(Tag $tag): ServiceResponse
     {
-        $tag->update($request->validated());
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(new TagResource($tag), 'Tag updated successfully', 200);
+        return $this->execute(function () use ($tag) {
+            $tag->delete();
+        }, 'Unable to delete the tag', 'Tag deleted successfully');
     }
 
-    public function destroy(Tag $tag)
+    public function sync(array $slugs, string $institutionId): ServiceResponse
     {
-        $tag->delete();
+        return $this->execute(function () use ($slugs, $institutionId) {
+            $institution = Institution::findByIdOrSlugOrFail($institutionId);
+            $ids = Tag::whereIn('slug', $slugs)->pluck('id');
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(null, 'Tag deleted successfully', 200);
-    }
+            DB::transaction(function () use ($institution, $ids) {
+                $changes = $institution->tags()->sync($ids);
 
-    public function sync(SyncTagsRequest $request, string $institutionId)
-    {
-        $institution = Institution::findByIdOrSlugOrFail($institutionId);
-        $ids = Tag::whereIn('slug', $request->validated('tags'))->pluck('id');
+                // Clients that use updated_since must see tag changes too.
+                if (array_filter($changes)) {
+                    $institution->touch();
+                }
+            });
 
-        DB::transaction(function () use ($institution, $ids) {
-            $changes = $institution->tags()->sync($ids);
-
-            // Clients that use updated_since must see tag changes too.
-            if (array_filter($changes)) {
-                $institution->touch();
-            }
-        });
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            TagResource::collection($institution->tags()->orderBy('name')->get()),
-            'Tags updated successfully',
-            200
-        );
+            return $institution->tags()->orderBy('name')->get();
+        }, 'Unable to update the tags', 'Tags updated successfully');
     }
 }
