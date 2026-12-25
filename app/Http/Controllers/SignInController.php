@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin;
 use App\Services\SignIn\SignInService;
+use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
@@ -75,8 +76,11 @@ class SignInController extends Controller
     {
         abort_unless(! $admin->isDisabled() && $admin->password_set_at === null, 403);
 
+        /** @var PasswordBroker $broker */
+        $broker = Password::broker('admins');
+
         return redirect()->route('password.reset', [
-            'token' => Password::broker('admins')->createToken($admin),
+            'token' => $broker->createToken($admin),
             'email' => $admin->email,
         ]);
     }
