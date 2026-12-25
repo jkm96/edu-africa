@@ -14,6 +14,11 @@
             @else
                 <h1>Confirm your submission</h1>
                 <p>Press the button to send your submission for review.</p>
+                <p>
+                    By confirming, you agree to publish it under
+                    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    and confirm that you have the right to do so.
+                </p>
                 <form method="post" action="{{ request()->fullUrl() }}">
                     @csrf
                     <button type="submit">Confirm</button>

@@ -265,7 +265,7 @@
     <div class="dark-box"></div>
     <div class="content">
         <h1 id="introduction">Introduction</h1>
-<p>Open data on educational institutions across Africa.</p>
+<p>Open data on educational institutions across Africa. The data is licensed under CC BY 4.0.</p>
 <aside>
     <strong>Base URL</strong>: <code>http://localhost</code>
 </aside>

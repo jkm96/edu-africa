@@ -14,7 +14,7 @@ return [
     'title' => 'EduAfrika API Documentation',
 
     // A short description of your API. Will be included in the docs webpage, Postman collection and OpenAPI spec.
-    'description' => 'Open data on educational institutions across Africa.',
+    'description' => 'Open data on educational institutions across Africa. The data is licensed under CC BY 4.0.',
 
     // The base URL displayed in the docs.
     // If you're using `laravel` type, you can set this to a dynamic string, like '{{ config("app.tenant_url") }}' to get a dynamic base URL.

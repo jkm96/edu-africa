@@ -63,7 +63,7 @@ class SubmissionTest extends TestCase
         $url = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $reference]);
 
         // Opening the link is not enough, and it cannot be forged.
-        $this->get($url)->assertOk()->assertSee('Confirm');
+        $this->get($url)->assertOk()->assertSee('Confirm')->assertSee('CC BY 4.0');
         $this->assertSame(SubmissionStatus::UNVERIFIED, $submission->refresh()->status);
         $this->post("/submissions/{$reference}/confirm")->assertForbidden();
 

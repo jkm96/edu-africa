@@ -63,6 +63,7 @@ curl 'http://localhost:8000/api/v1/institutions?country=KE&type=university&sort=
 ## 🤝 Contributing data
 
 Anyone can send a new institution or a correction to `POST /api/v1/submissions`. Nothing is published before review.
+By submitting, you agree to publish the data under [CC BY 4.0](LICENSE-DATA.md).
 
 1. Without a token, the sender confirms their email address first.
 2. Automatic checks flag likely duplicates, missing sources, suspicious text and accreditation changes.
@@ -101,7 +102,7 @@ composer docs                    # after changing an endpoint; use a database wi
 
 ## 📘 License
 
-The code is under the [MIT License](LICENSE). The licence for the data has not been chosen yet.
+The code is under the [MIT License](LICENSE). The data is under [CC BY 4.0](LICENSE-DATA.md): use it freely, with credit.
 
 ---
 

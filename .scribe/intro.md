@@ -1,6 +1,6 @@
 # Introduction
 
-Open data on educational institutions across Africa.
+Open data on educational institutions across Africa. The data is licensed under CC BY 4.0.
 
 <aside>
     <strong>Base URL</strong>: <code>http://localhost</code>
