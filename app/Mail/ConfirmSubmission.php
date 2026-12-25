@@ -33,10 +33,12 @@ class ConfirmSubmission extends Mailable implements ShouldQueue
 
     public function url(): string
     {
-        return URL::temporarySignedRoute(
+        // Only the path is signed: the address the app sees may differ from APP_URL.
+        return url(URL::temporarySignedRoute(
             'submissions.confirm',
             now()->addHours(48),
-            ['submission' => $this->submission->reference]
-        );
+            ['submission' => $this->submission->reference],
+            absolute: false
+        ));
     }
 }

@@ -81,7 +81,7 @@ class SubmissionTest extends TestCase
 
         Mail::assertQueued(ConfirmSubmission::class, 'someone@example.org');
         $submission = Submission::where('reference', $reference)->sole();
-        $url = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $reference]);
+        $url = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $reference], absolute: false);
 
         // Opening the link is not enough, and it cannot be forged.
         $this->get($url)->assertOk()->assertSee('Confirm')->assertSee('CC BY 4.0');
@@ -112,6 +112,32 @@ class SubmissionTest extends TestCase
         $mail->assertDontSeeInText('Buy pills');
         preg_match('~https?://\S+~', $mail->render(), $match);
         $this->get($match[0])->assertOk();
+    }
+
+    public function test_the_confirmation_link_works_on_any_host_but_cannot_be_changed(): void
+    {
+        Mail::fake();
+        $this->postJson('/api/v1/submissions', $this->body() + ['email' => 'a@example.org'])->assertStatus(202);
+        $submission = Submission::sole();
+        $other = $this->postJson('/api/v1/submissions', $this->body('Other College') + ['email' => 'b@example.org'])->json('data.reference');
+
+        // The queue worker signs with APP_URL, which may not be the address in the browser.
+        $link = (new ConfirmSubmission($submission))->url();
+        $this->assertStringStartsWith(config('app.url').'/submissions/', $link);
+        $url = str_replace(config('app.url'), 'http://127.0.0.1:8005', $link);
+
+        $this->get(str_replace($submission->reference, $other, $url))->assertForbidden()
+            ->assertSee('This link does not work')
+            ->assertSee('href="'.route('contribute.home').'"', false)
+            ->assertDontSee('Invalid signature');
+        $this->get((string) preg_replace('/expires=\d+/', 'expires=9999999999', $url))->assertForbidden();
+
+        $this->get($url)->assertOk();
+        $this->post($url)->assertOk();
+        $this->assertSame(SubmissionStatus::PENDING, $submission->refresh()->status);
+
+        $this->travel(49)->hours();
+        $this->get($url)->assertForbidden();
     }
 
     public function test_anonymous_submissions_need_an_email_and_valid_data(): void

@@ -368,7 +368,7 @@ class AdminPanelTest extends TestCase
 
         $this->post('/contribute/sign-in/abc')->assertRedirect(route('admin.dashboard'));
         $submission = $this->submit();
-        $link = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $submission->reference]);
+        $link = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $submission->reference], absolute: false);
         foreach (['/', '/docs', '/docs.openapi', '/docs.postman', $link] as $page) {
             $this->get($page)->assertRedirect(route('admin.dashboard'));
         }

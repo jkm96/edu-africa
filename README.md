@@ -55,7 +55,9 @@ Running the seeder again never changes an existing staff account. To add more, u
 `php artisan admin:invite someone@example.org --role=moderator`.
 
 Submissions are not checked and emails are not sent unless a queue worker runs.
-With `APP_ENV=local`, the link that confirms a submission is also written to `storage/logs/laravel.log` right away.
+With `APP_ENV=local`, the link that confirms a submission is also written to the log in `storage/logs` right away.
+Set `APP_URL` to the address you open in the browser, port included: links in emails point to it.
+Restart the queue worker after changing `.env`, because it keeps the old values.
 
 In production, also set `APP_ENV=production`, `APP_DEBUG=false`, a real `MAIL_MAILER`, and
 `TRUSTED_PROXIES` if the app is behind a CDN or load balancer. Without `TRUSTED_PROXIES`, everyone

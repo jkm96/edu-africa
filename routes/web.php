@@ -12,7 +12,7 @@ Route::get('/', function () {
     return view('welcome');
 })->middleware(['panel', 'not-staff'])->name('home');
 
-Route::middleware(['panel', 'not-staff', 'signed', 'throttle:30,1'])->group(function () {
+Route::middleware(['panel', 'not-staff', 'signed:relative', 'throttle:30,1'])->group(function () {
     Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');
     Route::post('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'store']);
 });
@@ -44,7 +44,7 @@ Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(fun
 
 // Admin panel. Fortify adds the sign-in pages.
 Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('invitation/{admin}', [SignInController::class, 'invitation'])->middleware(['signed', 'throttle:10,1'])->name('invitation');
+    Route::get('invitation/{admin}', [SignInController::class, 'invitation'])->middleware(['signed:relative', 'throttle:10,1'])->name('invitation');
     Route::middleware(['auth:admin', 'password.confirm'])->group(function () {
         Route::view('two-factor', 'auth.two-factor')->name('two-factor');
         Route::get('two-factor/recovery-codes', [SignInController::class, 'recoveryCodes'])->name('two-factor.codes');
