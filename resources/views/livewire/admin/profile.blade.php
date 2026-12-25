@@ -27,7 +27,9 @@
         <p class="mb-4 text-sm">{{ __('See your recovery codes or move two-factor authentication to a new phone.') }}</p>
         <div class="flex flex-wrap gap-3">
             <x-ui.button variant="secondary" :href="route('admin.two-factor')">{{ __('Two-factor authentication') }}</x-ui.button>
-            <x-ui.button variant="danger" wire:click="signOutElsewhere" wire:confirm="{{ __('Sign out everywhere else? This also revokes your API tokens.') }}">{{ __('Sign out everywhere else') }}</x-ui.button>
+            <x-ui.button variant="danger" wire:click="ask('signOutElsewhere')">{{ __('Sign out everywhere else') }}</x-ui.button>
         </div>
     </x-ui.card>
+
+    <x-ui.confirm :question="$this->question" />
 </div>

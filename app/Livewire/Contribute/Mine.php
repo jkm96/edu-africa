@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Contribute;
 
+use App\Livewire\Concerns\ConfirmsActions;
 use App\Livewire\Concerns\HandlesServiceResponse;
 use App\Models\Submission;
 use App\Models\User;
@@ -15,7 +16,7 @@ use Livewire\WithPagination;
 #[Layout('components.layouts.contribute')]
 class Mine extends Component
 {
-    use HandlesServiceResponse, WithPagination;
+    use ConfirmsActions, HandlesServiceResponse, WithPagination;
 
     #[Url]
     public string $batch = '';
@@ -47,6 +48,16 @@ class Mine extends Component
     {
         /** @var User */
         return Auth::user();
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'withdraw' => ['title' => __('Withdraw submission'), 'message' => __('Withdraw this submission?')],
+        ];
     }
 
     public function render()

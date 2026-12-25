@@ -83,7 +83,9 @@ class ProfileTest extends TestCase
     {
         $admin = $this->signIn(AdminRole::MODERATOR);
         $this->withSession(['auth.password_confirmed_at' => time()]);
-        $this->get('/admin/two-factor')->assertOk()->assertSee('Move to a new phone');
+        $this->get('/admin/two-factor')->assertOk()->assertSee('Move to a new phone')
+            ->assertSeeLivewire(Admin\MoveTwoFactor::class)->assertSee('Remove two-factor authentication from the old phone?')
+            ->assertSee('action="'.route('two-factor.disable').'"', false);
 
         $this->delete(route('two-factor.disable'))->assertRedirect('/admin/two-factor');
         $this->assertNull($admin->refresh()->two_factor_secret);

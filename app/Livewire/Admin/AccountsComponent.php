@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ConfirmsActions;
 use App\Models\Admin;
 use App\Models\User;
 use App\Services\Account\AccountService;
@@ -16,7 +17,7 @@ use Livewire\WithPagination;
  */
 abstract class AccountsComponent extends AdminComponent
 {
-    use WithPagination;
+    use ConfirmsActions, WithPagination;
 
     protected string $ability = 'manage-users';
 
@@ -101,6 +102,17 @@ abstract class AccountsComponent extends AdminComponent
     {
         $this->toastResponse($this->accounts()->revokeTokens($this->target()));
         $this->reset('token');
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'revokeTokens' => ['title' => __('Revoke all tokens'), 'message' => __('Revoke all API tokens of this person?')],
+            'setDisabled' => ['title' => __('Disable account'), 'message' => __('Disable this account? The person is signed out at once.')],
+        ];
     }
 
     public function render()

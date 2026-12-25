@@ -70,7 +70,7 @@
                 <div class="flex flex-wrap gap-3">
                     <x-ui.button type="submit" variant="secondary">{{ __('Issue token') }}</x-ui.button>
                     @if ($target->tokens_count)
-                        <x-ui.button variant="danger" wire:click="revokeTokens" wire:confirm="{{ __('Revoke all API tokens of this person?') }}">{{ __('Revoke all') }}</x-ui.button>
+                        <x-ui.button variant="danger" wire:click="ask('revokeTokens')">{{ __('Revoke all') }}</x-ui.button>
                     @endif
                 </div>
             </form>
@@ -78,14 +78,16 @@
             <hr class="border-border-primary">
             <div class="flex flex-wrap gap-3">
                 @if ($isTeam && $target->two_factor_secret)
-                    <x-ui.button variant="danger" wire:click="resetTwoFactor" wire:confirm="{{ __('Remove two-factor authentication? Only do this if you are sure who is asking.') }}">{{ __('Reset two-factor') }}</x-ui.button>
+                    <x-ui.button variant="danger" wire:click="ask('resetTwoFactor')">{{ __('Reset two-factor') }}</x-ui.button>
                 @endif
                 @if ($target->isDisabled())
                     <x-ui.button variant="secondary" wire:click="setDisabled(false)">{{ __('Enable account') }}</x-ui.button>
                 @else
-                    <x-ui.button variant="danger" wire:click="setDisabled(true)" wire:confirm="{{ __('Disable this account? The person is signed out at once.') }}">{{ __('Disable account') }}</x-ui.button>
+                    <x-ui.button variant="danger" wire:click="ask('setDisabled', { disabled: true })">{{ __('Disable account') }}</x-ui.button>
                 @endif
             </div>
         @endif
     </x-ui.modal>
+
+    <x-ui.confirm :question="$this->question" />
 </div>

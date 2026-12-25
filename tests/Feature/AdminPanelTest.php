@@ -295,6 +295,55 @@ class AdminPanelTest extends TestCase
         $this->assertNotSoftDeleted($institution);
     }
 
+    public function test_deleting_asks_first(): void
+    {
+        $institution = $this->institution();
+        $law = $institution->programs()->create(['name' => 'Law', 'level' => 'degree']);
+        $art = $institution->programs()->create(['name' => 'Art', 'level' => 'degree']);
+
+        $this->signIn(AdminRole::MODERATOR);
+        Livewire::test(Admin\InstitutionPage::class, ['institution' => $institution])
+            ->call('ask', 'deleteProgram', ['id' => $law->id])->call('proceed')->assertForbidden();
+        $this->assertNotSoftDeleted($law);
+
+        $this->signIn(AdminRole::ADMIN);
+        $page = Livewire::test(Admin\InstitutionPage::class, ['institution' => $institution])
+            ->call('ask', 'deleteProgram', ['id' => $law->id])->assertSet('asking', true)->assertSee('Delete this program?');
+        $this->assertNotSoftDeleted($law);
+        $page->call('proceed')->assertSet('asking', false);
+        $this->assertSoftDeleted($law);
+        $this->assertNotSoftDeleted($art);
+
+        // Closing the modal cancels.
+        $page->call('ask', 'delete')->assertSee('Delete this institution? You can restore it later.')->set('asking', false)->call('proceed');
+        $this->assertNotSoftDeleted($institution);
+        $page->call('ask', 'delete')->call('proceed')->assertRedirect(route('admin.institutions'));
+        $this->assertSoftDeleted($institution);
+    }
+
+    public function test_only_listed_actions_run_through_the_modal(): void
+    {
+        $this->signIn(AdminRole::ADMIN);
+        Livewire::test(Admin\Tags::class)->call('ask', 'save')->assertNotFound();
+        Livewire::test(Admin\Tags::class)->set('asking', true)->call('proceed')->assertNotFound();
+        // Contributors have no two-factor authentication to reset.
+        Livewire::test(Admin\Contributors::class)->call('ask', 'resetTwoFactor')->assertNotFound();
+    }
+
+    public function test_disabling_an_account_asks_first(): void
+    {
+        $this->signIn(AdminRole::ADMIN);
+        $user = $this->accountWithRole(UserRole::CONTRIBUTOR);
+
+        $page = Livewire::test(Admin\Contributors::class)->call('manage', $user->id)
+            ->call('ask', 'setDisabled', ['disabled' => true])->assertSee('The person is signed out at once.');
+        $this->assertFalse($user->refresh()->isDisabled());
+        $page->call('proceed')->assertSet('managing', true)->assertSet('asking', false);
+        $this->assertTrue($user->refresh()->isDisabled());
+
+        Livewire::test(Admin\Team::class)->call('ask', 'resetTwoFactor')->assertSee('Only do this if you are sure who is asking.');
+    }
+
     public function test_tags(): void
     {
         $this->signIn(AdminRole::ADMIN);
