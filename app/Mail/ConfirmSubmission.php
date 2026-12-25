@@ -28,6 +28,8 @@ class ConfirmSubmission extends Mailable implements ShouldQueue
     {
         return new Content(text: 'mail.confirm-submission', with: [
             'url' => $this->url(),
+            'reference' => $this->submission->reference,
+            'trackUrl' => route('contribute.track', ['reference' => $this->submission->reference]),
         ]);
     }
 

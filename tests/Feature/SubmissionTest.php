@@ -88,7 +88,7 @@ class SubmissionTest extends TestCase
         $this->assertSame(SubmissionStatus::UNVERIFIED, $submission->refresh()->status);
         $this->post("/submissions/{$reference}/confirm")->assertForbidden();
 
-        $this->post($url)->assertOk();
+        $this->post($url)->assertOk()->assertSee('Your reference:')->assertSee($reference);
         $this->assertSame(SubmissionStatus::PENDING, $submission->refresh()->status);
         $this->assertNotNull($submission->checked_at);
 
@@ -109,6 +109,8 @@ class SubmissionTest extends TestCase
 
         $mail = new ConfirmSubmission(Submission::sole());
         $mail->assertSeeInText('/confirm?expires=');
+        $mail->assertSeeInText('Your reference is '.Submission::sole()->reference);
+        $mail->assertSeeInText(route('contribute.track', ['reference' => Submission::sole()->reference]));
         $mail->assertDontSeeInText('Buy pills');
         preg_match('~https?://\S+~', $mail->render(), $match);
         $this->get($match[0])->assertOk();
