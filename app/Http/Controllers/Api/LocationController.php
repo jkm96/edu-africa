@@ -18,7 +18,7 @@ class LocationController extends Controller
     public function __construct(protected LocationServiceInterface $locationService) {}
 
     /**
-     * Display a listing of the resource.
+     * List locations.
      */
     public function index(LocationQueryRequest $queryRequest)
     {
@@ -26,7 +26,9 @@ class LocationController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create a location.
+     *
+     * @authenticated
      */
     public function store(CreateLocationRequest $request)
     {
@@ -34,7 +36,7 @@ class LocationController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show a location.
      */
     public function show(string $id)
     {
@@ -42,7 +44,9 @@ class LocationController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a location.
+     *
+     * @authenticated
      */
     public function update(UpdateLocationRequest $request, string $id)
     {
@@ -51,6 +55,8 @@ class LocationController extends Controller
 
     /**
      * Remove a location that no institution uses.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {

@@ -30,7 +30,7 @@ class AccessTest extends TestCase
 
             // With and without a JSON Accept header.
             $this->json($method, $uri)->assertUnauthorized();
-            $this->call($method, $uri)->assertUnauthorized()->assertJsonPath('succeeded', false);
+            $this->call($method, $uri)->assertUnauthorized()->assertHeader('Content-Type', 'application/problem+json');
             $checked++;
         }
 
@@ -93,7 +93,7 @@ class AccessTest extends TestCase
     {
         $token = $this->userWithRole(UserRole::ADMIN)->createToken('test', ['*'], now()->subMinute())->plainTextToken;
 
-        $this->withToken($token)->postJson('/api/v1/locations', ['country' => 'Kenya'])->assertUnauthorized();
+        $this->withToken($token)->postJson('/api/v1/locations', ['country' => 'KE'])->assertUnauthorized();
     }
 
     public function test_anonymous_reads_are_limited(): void

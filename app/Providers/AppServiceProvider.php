@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\Contact\ContactService;
+use App\Services\Contact\ContactServiceInterface;
 use App\Services\Institution\InstitutionService;
 use App\Services\Institution\InstitutionServiceInterface;
 use App\Services\Location\LocationService;
@@ -11,6 +13,8 @@ use App\Services\Program\ProgramService;
 use App\Services\Program\ProgramServiceInterface;
 use App\Services\Submission\SubmissionService;
 use App\Services\Submission\SubmissionServiceInterface;
+use App\Services\Tag\TagService;
+use App\Services\Tag\TagServiceInterface;
 use App\Utils\Enums\UserRole;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -30,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(InstitutionServiceInterface::class, InstitutionService::class);
         $this->app->bind(LocationServiceInterface::class, LocationService::class);
         $this->app->bind(ProgramServiceInterface::class, ProgramService::class);
+        $this->app->bind(TagServiceInterface::class, TagService::class);
+        $this->app->bind(ContactServiceInterface::class, ContactService::class);
         $this->app->bind(SubmissionServiceInterface::class, SubmissionService::class);
     }
 
@@ -46,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
             $user = $request->user('sanctum');
 
             return $user
-                ? Limit::perMinute(600)->by('token:'.($user->currentAccessToken()?->id ?? $user->id))
+                ? Limit::perMinute(600)->by('user:'.$user->id)
                 : Limit::perMinute(60)->by('ip:'.$request->ip());
         });
 

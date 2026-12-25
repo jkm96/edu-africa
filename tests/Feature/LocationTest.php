@@ -23,7 +23,7 @@ class LocationTest extends TestCase
 
     public function test_region_and_city_are_optional(): void
     {
-        $this->postJson('/api/v1/locations', ['country' => 'Kenya'])
+        $this->postJson('/api/v1/locations', ['country' => 'KE'])
             ->assertCreated()
             ->assertJsonPath('succeeded', true);
     }
@@ -36,7 +36,7 @@ class LocationTest extends TestCase
         $this->patchJson("/api/v1/locations/{$location->id}", ['city' => 'Kisumu'])
             ->assertOk()
             ->assertJsonPath('data.city', 'Kisumu');
-        $this->getJson('/api/v1/locations/999')->assertNotFound()->assertJsonPath('message', 'Location not found');
+        $this->getJson('/api/v1/locations/999')->assertNotFound()->assertJsonPath('detail', 'Location not found');
     }
 
     public function test_it_only_deletes_unused_locations(): void

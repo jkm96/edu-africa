@@ -2,7 +2,6 @@
 
 namespace App\Exceptions;
 
-use App\Utils\Helpers\ResponseHelpers;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -14,8 +13,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
- * Renders every API error in the standard envelope. The original exception is
- * still logged, but its details never reach the client.
+ * Renders every API error as RFC 9457 problem details. The original exception
+ * is still logged, but its details never reach the client.
  */
 class ApiExceptionRenderer
 {
@@ -26,28 +25,36 @@ class ApiExceptionRenderer
         }
 
         if ($e instanceof ValidationException) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                ['errors' => $e->errors()],
-                'Validation failed',
-                422
-            );
+            return $this->problem($e->status, 'Some fields are not valid.', ['errors' => $e->errors()]);
         }
 
-        [$status, $message, $headers] = match (true) {
-            $e instanceof AuthenticationException => [401, 'You are not authenticated', []],
-            // Laravel wraps ModelNotFoundException before render callbacks run.
-            $e->getPrevious() instanceof ModelNotFoundException => [
-                404, class_basename($e->getPrevious()->getModel()).' not found', [],
-            ],
-            $e instanceof ApiException => [$e->getStatusCode(), $e->getMessage(), []],
-            $e instanceof HttpExceptionInterface => [
-                $e->getStatusCode(),
-                Response::$statusTexts[$e->getStatusCode()] ?? 'Request failed',
-                $e->getHeaders(),
-            ],
-            default => [500, 'Something went wrong. Please try again later.', []],
-        };
+        if ($e instanceof AuthenticationException) {
+            return $this->problem(401, 'A valid API token is required.', headers: ['WWW-Authenticate' => 'Bearer']);
+        }
 
-        return ResponseHelpers::ConvertToJsonResponseWrapper(null, $message, $status)->withHeaders($headers);
+        // Laravel wraps ModelNotFoundException before render callbacks run.
+        if ($e->getPrevious() instanceof ModelNotFoundException) {
+            return $this->problem(404, class_basename($e->getPrevious()->getModel()).' not found');
+        }
+
+        if ($e instanceof ApiException) {
+            return $this->problem($e->getStatusCode(), $e->getMessage());
+        }
+
+        return $e instanceof HttpExceptionInterface
+            ? $this->problem($e->getStatusCode(), headers: $e->getHeaders())
+            : $this->problem(500, 'Something went wrong. Please try again later.');
+    }
+
+    private function problem(int $status, ?string $detail = null, array $extra = [], array $headers = []): JsonResponse
+    {
+        $title = Response::$statusTexts[$status] ?? 'Error';
+
+        return new JsonResponse([
+            'type' => 'about:blank',
+            'title' => $title,
+            'status' => $status,
+            'detail' => $detail ?? $title,
+        ] + $extra, $status, ['Content-Type' => 'application/problem+json'] + $headers);
     }
 }

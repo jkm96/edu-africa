@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Location;
 
+use App\Utils\Countries;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CreateLocationRequest extends FormRequest
 {
@@ -23,7 +25,7 @@ class CreateLocationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'country' => ['required', 'string', 'max:255'],
+            'country' => ['required', Rule::in(Countries::codes())],
             'region' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'postal_code' => ['nullable', 'string', 'max:50'],

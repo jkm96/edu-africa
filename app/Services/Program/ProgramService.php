@@ -9,7 +9,7 @@ use App\Models\Institution;
 use App\Models\Program;
 use App\Utils\Helpers\ResponseHelpers;
 use App\Utils\Traits\RecordFilterTrait;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Validation\ValidationException;
 
 class ProgramService implements ProgramServiceInterface
 {
@@ -18,9 +18,10 @@ class ProgramService implements ProgramServiceInterface
     public function index(ProgramQueryRequest $queryRequest)
     {
         $filters = $queryRequest->validated();
-        $query = Program::visible()->orderBy('created_at', 'desc')->orderBy('id', 'desc');
+        $query = Program::visible()->with($this->includes($filters));
 
         $this->applyProgramFilters($query, $filters);
+        $this->applySort($query, $filters);
 
         $programs = $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
 
@@ -38,9 +39,7 @@ class ProgramService implements ProgramServiceInterface
         $institution = Institution::findByIdOrSlugOrFail($data['institution_id']);
         $data['institution_id'] = $institution->id;
 
-        if ($this->nameIsTaken($institution, $data['name'])) {
-            return $this->duplicateNameResponse($institution);
-        }
+        $this->ensureNameIsFree($institution, $data['name']);
 
         return ResponseHelpers::ConvertToJsonResponseWrapper(
             new ProgramResource(Program::create($data)),
@@ -66,9 +65,7 @@ class ProgramService implements ProgramServiceInterface
         $institution = Institution::findByIdOrSlugOrFail($data['institution_id'] ?? $program->institution_id);
         $data['institution_id'] = $institution->id;
 
-        if ($this->nameIsTaken($institution, $data['name'] ?? $program->name, $program)) {
-            return $this->duplicateNameResponse($institution);
-        }
+        $this->ensureNameIsFree($institution, $data['name'] ?? $program->name, $program);
 
         $program->update($data);
 
@@ -86,23 +83,17 @@ class ProgramService implements ProgramServiceInterface
         return ResponseHelpers::ConvertToJsonResponseWrapper(null, 'Program deleted successfully', 200);
     }
 
-    private function nameIsTaken(Institution $institution, string $name, ?Program $except = null): bool
+    private function ensureNameIsFree(Institution $institution, string $name, ?Program $except = null): void
     {
-        return $institution->programs()
+        $taken = $institution->programs()
             ->whereRaw('LOWER(name) = ?', [mb_strtolower($name)])
             ->when($except, fn ($query) => $query->whereKeyNot($except->id))
             ->exists();
-    }
 
-    private function duplicateNameResponse(Institution $institution): JsonResponse
-    {
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            [
-                'error' => 'The program name already exists in this institution.',
-                'institution_name' => $institution->name,
-            ],
-            'Validation failed',
-            422
-        );
+        if ($taken) {
+            throw ValidationException::withMessages([
+                'name' => 'The program name already exists in this institution.',
+            ]);
+        }
     }
 }

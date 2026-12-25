@@ -25,7 +25,7 @@ class SubmissionChecker
             'missing_source' => empty($submission->source_url),
             'suspicious_content' => $this->looksSuspicious($payload),
             'accreditation_change' => $submission->kind === SubmissionKind::UPDATE
-                && array_key_exists('accreditation_status', $payload),
+                && array_intersect_key($payload, array_flip(['accreditation_status', 'accreditation_body', 'accreditation_expires_on'])) !== [],
             'possible_duplicate' => $submission->kind === SubmissionKind::CREATE && $this->looksDuplicate($submission),
         ]));
     }
@@ -41,8 +41,8 @@ class SubmissionChecker
 
     private static function normalise(string $value): string
     {
-        $words = preg_split('/[^\p{L}\p{N}]+/u', Str::lower(Str::ascii($value)), -1, PREG_SPLIT_NO_EMPTY);
-        $words = array_diff($words, ['the', 'of', 'and', 'for']);
+        $words = (array) preg_split('/[^\p{L}\p{N}]+/u', Str::lower(Str::ascii($value)), -1, PREG_SPLIT_NO_EMPTY);
+        $words = array_values(array_diff($words, ['the', 'of', 'and', 'for']));
         sort($words);
 
         // Names in scripts that cannot be transliterated still need a usable key.

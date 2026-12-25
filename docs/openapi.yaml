@@ -1,0 +1,3924 @@
+openapi: 3.0.3
+info:
+  title: 'EduAfrika API Documentation'
+  description: 'Open data on educational institutions across Africa.'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+tags:
+  -
+    name: Contacts
+    description: "\nContact channels of an institution"
+  -
+    name: Institutions
+    description: "\nAPIs for managing institutions"
+  -
+    name: Locations
+    description: "\nAPIs for managing locations"
+  -
+    name: Programs
+    description: "\nAPIs for managing an institution programs"
+  -
+    name: 'Reference data'
+    description: ''
+  -
+    name: 'Submission review'
+    description: "\nFor moderators."
+  -
+    name: Submissions
+    description: "\nSuggest new institutions and corrections. Nothing is published before review."
+  -
+    name: Tags
+    description: "\nThemes used to group institutions"
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Reading and submitting need no token. To write directly, ask the maintainers for a token.'
+security:
+  -
+    default: []
+paths:
+  '/api/v1/institutions/{institution_id}/contacts':
+    get:
+      summary: "List an institution's contacts."
+      operationId: listAnInstitutionsContacts
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data: []
+                  status_code: 200
+                  message: 'Contacts retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: array
+                    example: []
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Contacts retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Contacts
+      security: []
+    post:
+      summary: 'Add a contact.'
+      operationId: addAContact
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Contacts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: ''
+                  example: email
+                  enum:
+                    - email
+                    - phone
+                    - whatsapp
+                    - telegram
+                label:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                value:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+              required:
+                - type
+                - label
+                - value
+    parameters:
+      -
+        in: path
+        name: institution_id
+        description: 'The ID of the institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/institutions/{institution_id}/contacts/{id}':
+    get:
+      summary: 'Show a contact.'
+      operationId: showAContact
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                example:
+                  type: 'about:blank'
+                  title: 'Not Found'
+                  status: 404
+                  detail: 'Contact not found'
+                properties:
+                  type:
+                    type: string
+                    example: 'about:blank'
+                  title:
+                    type: string
+                    example: 'Not Found'
+                  status:
+                    type: integer
+                    example: 404
+                  detail:
+                    type: string
+                    example: 'Contact not found'
+      tags:
+        - Contacts
+      security: []
+    put:
+      summary: 'Update a contact.'
+      operationId: updateAContact
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Contacts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: ''
+                  example: telegram
+                  enum:
+                    - email
+                    - phone
+                    - whatsapp
+                    - telegram
+                label:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                value:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+              required:
+                - type
+                - label
+                - value
+    delete:
+      summary: 'Delete a contact.'
+      operationId: deleteAContact
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Contacts
+    parameters:
+      -
+        in: path
+        name: institution_id
+        description: 'The ID of the institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the contact.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/institutions:
+    get:
+      summary: 'List institutions.'
+      operationId: listInstitutions
+      description: ''
+      parameters:
+        -
+          in: query
+          name: page_size
+          description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+            example: 10
+        -
+          in: query
+          name: page_number
+          description: 'Page to return. Must be at least 1.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page to return. Must be at least 1.'
+            example: 1
+        -
+          in: query
+          name: sort
+          description: 'Field to sort by. Put a minus in front for descending order.'
+          example: '-updated_at'
+          required: false
+          schema:
+            type: string
+            description: 'Field to sort by. Put a minus in front for descending order.'
+            example: '-updated_at'
+            enum:
+              - name
+              - founded_year
+              - created_at
+              - updated_at
+              - '-name'
+              - '-founded_year'
+              - '-created_at'
+              - '-updated_at'
+            nullable: true
+        -
+          in: query
+          name: updated_since
+          description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+          example: '2025-01-01T00:00:00Z'
+          required: false
+          schema:
+            type: string
+            description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+            example: '2025-01-01T00:00:00Z'
+            nullable: true
+        -
+          in: query
+          name: include
+          description: 'Related data to add, separated by commas. Must match the regex /^(programs|contacts|tags)(,(programs|contacts|tags))*$/.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Related data to add, separated by commas. Must match the regex /^(programs|contacts|tags)(,(programs|contacts|tags))*$/.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: search_term
+          description: 'Text to search for. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Text to search for. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: location
+          description: 'Text to find in the country, region or city. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Text to find in the country, region or city. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: country
+          description: 'ISO 3166-1 alpha-2 code. See /api/v1/countries.'
+          example: KE
+          required: false
+          schema:
+            type: string
+            description: 'ISO 3166-1 alpha-2 code. See /api/v1/countries.'
+            example: KE
+            enum:
+              - DZ
+              - AO
+              - BJ
+              - BW
+              - BF
+              - BI
+              - CV
+              - CM
+              - CF
+              - TD
+              - KM
+              - CG
+              - CD
+              - CI
+              - DJ
+              - EG
+              - GQ
+              - ER
+              - SZ
+              - ET
+              - GA
+              - GM
+              - GH
+              - GN
+              - GW
+              - KE
+              - LS
+              - LR
+              - LY
+              - MG
+              - MW
+              - ML
+              - MR
+              - MU
+              - MA
+              - MZ
+              - NA
+              - NE
+              - NG
+              - RW
+              - ST
+              - SN
+              - SC
+              - SL
+              - SO
+              - ZA
+              - SS
+              - SD
+              - TZ
+              - TG
+              - TN
+              - UG
+              - EH
+              - ZM
+              - ZW
+            nullable: true
+        -
+          in: query
+          name: region
+          description: 'Exact region. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Exact region. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: city
+          description: 'Exact city. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Exact city. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: type
+          description: 'See /api/v1/reference.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'See /api/v1/reference.'
+            example: null
+            enum:
+              - university
+              - college
+              - high_school
+              - vocational
+            nullable: true
+        -
+          in: query
+          name: ownership_type
+          description: 'See /api/v1/reference.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'See /api/v1/reference.'
+            example: null
+            enum:
+              - public
+              - private
+              - religious
+              - ngo
+            nullable: true
+        -
+          in: query
+          name: accreditation_status
+          description: 'See /api/v1/reference.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'See /api/v1/reference.'
+            example: null
+            enum:
+              - accredited
+              - unaccredited
+              - unknown
+            nullable: true
+        -
+          in: query
+          name: tag
+          description: 'Slug of a tag. Must not be greater than 100 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Slug of a tag. Must not be greater than 100 characters.'
+            example: null
+            nullable: true
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    paging_meta_data:
+                      current_page: 1
+                      total_pages: 1
+                      page_size: 10
+                      total_count: 1
+                      last_page: 1
+                      from: 1
+                      to: 1
+                    data:
+                      -
+                        id: 1
+                        name: 'Sample University of Nairobi (fictional)'
+                        slug: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                        type: university
+                        accreditation_status: unknown
+                        accreditation_body: null
+                        accreditation_expires_on: null
+                        ownership_type: public
+                        founded_year: null
+                        website_url: null
+                        email: null
+                        phone: null
+                        logo_url: null
+                        location_id: 1
+                        source_url: null
+                        last_verified_on: null
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                        location:
+                          id: 1
+                          country: KE
+                          country_name: Kenya
+                          region: null
+                          city: Nairobi
+                          postal_code: null
+                          latitude: null
+                          longitude: null
+                          timezone: null
+                  status_code: 200
+                  message: 'Institutions retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      paging_meta_data:
+                        type: object
+                        properties:
+                          current_page:
+                            type: integer
+                            example: 1
+                          total_pages:
+                            type: integer
+                            example: 1
+                          page_size:
+                            type: integer
+                            example: 10
+                          total_count:
+                            type: integer
+                            example: 1
+                          last_page:
+                            type: integer
+                            example: 1
+                          from:
+                            type: integer
+                            example: 1
+                          to:
+                            type: integer
+                            example: 1
+                      data:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            name: 'Sample University of Nairobi (fictional)'
+                            slug: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                            type: university
+                            accreditation_status: unknown
+                            accreditation_body: null
+                            accreditation_expires_on: null
+                            ownership_type: public
+                            founded_year: null
+                            website_url: null
+                            email: null
+                            phone: null
+                            logo_url: null
+                            location_id: 1
+                            source_url: null
+                            last_verified_on: null
+                            updated_at: '2026-12-25T03:49:04.000000Z'
+                            location:
+                              id: 1
+                              country: KE
+                              country_name: Kenya
+                              region: null
+                              city: Nairobi
+                              postal_code: null
+                              latitude: null
+                              longitude: null
+                              timezone: null
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 'Sample University of Nairobi (fictional)'
+                            slug:
+                              type: string
+                              example: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                            type:
+                              type: string
+                              example: university
+                            accreditation_status:
+                              type: string
+                              example: unknown
+                            accreditation_body:
+                              type: string
+                              example: null
+                              nullable: true
+                            accreditation_expires_on:
+                              type: string
+                              example: null
+                              nullable: true
+                            ownership_type:
+                              type: string
+                              example: public
+                            founded_year:
+                              type: string
+                              example: null
+                              nullable: true
+                            website_url:
+                              type: string
+                              example: null
+                              nullable: true
+                            email:
+                              type: string
+                              example: null
+                              nullable: true
+                            phone:
+                              type: string
+                              example: null
+                              nullable: true
+                            logo_url:
+                              type: string
+                              example: null
+                              nullable: true
+                            location_id:
+                              type: integer
+                              example: 1
+                            source_url:
+                              type: string
+                              example: null
+                              nullable: true
+                            last_verified_on:
+                              type: string
+                              example: null
+                              nullable: true
+                            updated_at:
+                              type: string
+                              example: '2026-12-25T03:49:04.000000Z'
+                            location:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  example: 1
+                                country:
+                                  type: string
+                                  example: KE
+                                country_name:
+                                  type: string
+                                  example: Kenya
+                                region:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                city:
+                                  type: string
+                                  example: Nairobi
+                                postal_code:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                latitude:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                longitude:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                                timezone:
+                                  type: string
+                                  example: null
+                                  nullable: true
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Institutions retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Institutions
+      security: []
+    post:
+      summary: 'Create an institution.'
+      operationId: createAnInstitution
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Institutions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: college
+                  enum:
+                    - university
+                    - college
+                    - high_school
+                    - vocational
+                accreditation_status:
+                  type: string
+                  description: ''
+                  example: unknown
+                  enum:
+                    - accredited
+                    - unaccredited
+                    - unknown
+                  nullable: true
+                ownership_type:
+                  type: string
+                  description: ''
+                  example: ngo
+                  enum:
+                    - public
+                    - private
+                    - religious
+                    - ngo
+                accreditation_body:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                accreditation_expires_on:
+                  type: string
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+                  example: '2026-12-25'
+                  nullable: true
+                founded_year:
+                  type: integer
+                  description: 'Must be at least 800. Must not be greater than 2026.'
+                  example: 7
+                  nullable: true
+                website_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: mya96@example.com
+                  nullable: true
+                phone:
+                  type: string
+                  description: 'Must not be greater than 20 characters.'
+                  example: kcmyuwpwlvqwrsit
+                  nullable: true
+                logo_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+                  nullable: true
+                location_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                source_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://bailey.com/'
+                  nullable: true
+                last_verified_on:
+                  type: string
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
+                  example: '2023-01-18'
+                  nullable: true
+              required:
+                - name
+                - type
+                - ownership_type
+                - location_id
+  '/api/v1/institutions/{id}':
+    get:
+      summary: 'Show an institution.'
+      operationId: showAnInstitution
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 'Sample University of Nairobi (fictional)'
+                    slug: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                    type: university
+                    accreditation_status: unknown
+                    accreditation_body: null
+                    accreditation_expires_on: null
+                    ownership_type: public
+                    founded_year: null
+                    website_url: null
+                    email: null
+                    phone: null
+                    logo_url: null
+                    location_id: 1
+                    source_url: null
+                    last_verified_on: null
+                    updated_at: '2026-12-25T03:49:04.000000Z'
+                    location:
+                      id: 1
+                      country: KE
+                      country_name: Kenya
+                      region: null
+                      city: Nairobi
+                      postal_code: null
+                      latitude: null
+                      longitude: null
+                      timezone: null
+                    programs:
+                      -
+                        id: 1
+                        name: 'BSc Computer Science'
+                        slug: bsc-computer-science-6b2de7b00a9b5
+                        level: degree
+                        mode: null
+                        duration: null
+                        faculty_or_school: null
+                        entry_requirements: null
+                        tuition_fee: null
+                        currency: null
+                        language_of_instruction: null
+                        institution_id: 1
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                    contacts: []
+                    tags:
+                      -
+                        id: 1
+                        name: Stem
+                        slug: stem
+                  status_code: 200
+                  message: 'Institution retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Sample University of Nairobi (fictional)'
+                      slug:
+                        type: string
+                        example: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                      type:
+                        type: string
+                        example: university
+                      accreditation_status:
+                        type: string
+                        example: unknown
+                      accreditation_body:
+                        type: string
+                        example: null
+                        nullable: true
+                      accreditation_expires_on:
+                        type: string
+                        example: null
+                        nullable: true
+                      ownership_type:
+                        type: string
+                        example: public
+                      founded_year:
+                        type: string
+                        example: null
+                        nullable: true
+                      website_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      email:
+                        type: string
+                        example: null
+                        nullable: true
+                      phone:
+                        type: string
+                        example: null
+                        nullable: true
+                      logo_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      location_id:
+                        type: integer
+                        example: 1
+                      source_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      last_verified_on:
+                        type: string
+                        example: null
+                        nullable: true
+                      updated_at:
+                        type: string
+                        example: '2026-12-25T03:49:04.000000Z'
+                      location:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          country:
+                            type: string
+                            example: KE
+                          country_name:
+                            type: string
+                            example: Kenya
+                          region:
+                            type: string
+                            example: null
+                            nullable: true
+                          city:
+                            type: string
+                            example: Nairobi
+                          postal_code:
+                            type: string
+                            example: null
+                            nullable: true
+                          latitude:
+                            type: string
+                            example: null
+                            nullable: true
+                          longitude:
+                            type: string
+                            example: null
+                            nullable: true
+                          timezone:
+                            type: string
+                            example: null
+                            nullable: true
+                      programs:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            name: 'BSc Computer Science'
+                            slug: bsc-computer-science-6b2de7b00a9b5
+                            level: degree
+                            mode: null
+                            duration: null
+                            faculty_or_school: null
+                            entry_requirements: null
+                            tuition_fee: null
+                            currency: null
+                            language_of_instruction: null
+                            institution_id: 1
+                            updated_at: '2026-12-25T03:49:04.000000Z'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 'BSc Computer Science'
+                            slug:
+                              type: string
+                              example: bsc-computer-science-6b2de7b00a9b5
+                            level:
+                              type: string
+                              example: degree
+                            mode:
+                              type: string
+                              example: null
+                              nullable: true
+                            duration:
+                              type: string
+                              example: null
+                              nullable: true
+                            faculty_or_school:
+                              type: string
+                              example: null
+                              nullable: true
+                            entry_requirements:
+                              type: string
+                              example: null
+                              nullable: true
+                            tuition_fee:
+                              type: string
+                              example: null
+                              nullable: true
+                            currency:
+                              type: string
+                              example: null
+                              nullable: true
+                            language_of_instruction:
+                              type: string
+                              example: null
+                              nullable: true
+                            institution_id:
+                              type: integer
+                              example: 1
+                            updated_at:
+                              type: string
+                              example: '2026-12-25T03:49:04.000000Z'
+                      contacts:
+                        type: array
+                        example: []
+                      tags:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            name: Stem
+                            slug: stem
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Stem
+                            slug:
+                              type: string
+                              example: stem
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Institution retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Institutions
+      security: []
+    put:
+      summary: 'Update an institution.'
+      operationId: updateAnInstitution
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Institutions
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: university
+                  enum:
+                    - university
+                    - college
+                    - high_school
+                    - vocational
+                accreditation_status:
+                  type: string
+                  description: ''
+                  example: unknown
+                  enum:
+                    - accredited
+                    - unaccredited
+                    - unknown
+                  nullable: true
+                ownership_type:
+                  type: string
+                  description: ''
+                  example: private
+                  enum:
+                    - public
+                    - private
+                    - religious
+                    - ngo
+                accreditation_body:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                accreditation_expires_on:
+                  type: string
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+                  example: '2026-12-25'
+                  nullable: true
+                founded_year:
+                  type: integer
+                  description: 'Must be at least 800. Must not be greater than 2026.'
+                  example: 7
+                  nullable: true
+                website_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: mya96@example.com
+                  nullable: true
+                phone:
+                  type: string
+                  description: 'Must not be greater than 20 characters.'
+                  example: kcmyuwpwlvqwrsit
+                  nullable: true
+                logo_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+                  nullable: true
+                location_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                source_url:
+                  type: string
+                  description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://bailey.com/'
+                  nullable: true
+                last_verified_on:
+                  type: string
+                  description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
+                  example: '2023-01-18'
+                  nullable: true
+    delete:
+      summary: 'Delete an institution.'
+      operationId: deleteAnInstitution
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Institutions
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/institutions/{institution}/programs':
+    get:
+      summary: "List an institution's programs."
+      operationId: listAnInstitutionsPrograms
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: 'BSc Computer Science'
+                      slug: bsc-computer-science-6b2de7b00a9b5
+                      level: degree
+                      mode: null
+                      duration: null
+                      faculty_or_school: null
+                      entry_requirements: null
+                      tuition_fee: null
+                      currency: null
+                      language_of_instruction: null
+                      institution_id: 1
+                      updated_at: '2026-12-25T03:49:04.000000Z'
+                  status_code: 200
+                  message: 'Programs retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: 'BSc Computer Science'
+                        slug: bsc-computer-science-6b2de7b00a9b5
+                        level: degree
+                        mode: null
+                        duration: null
+                        faculty_or_school: null
+                        entry_requirements: null
+                        tuition_fee: null
+                        currency: null
+                        language_of_instruction: null
+                        institution_id: 1
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: 'BSc Computer Science'
+                        slug:
+                          type: string
+                          example: bsc-computer-science-6b2de7b00a9b5
+                        level:
+                          type: string
+                          example: degree
+                        mode:
+                          type: string
+                          example: null
+                          nullable: true
+                        duration:
+                          type: string
+                          example: null
+                          nullable: true
+                        faculty_or_school:
+                          type: string
+                          example: null
+                          nullable: true
+                        entry_requirements:
+                          type: string
+                          example: null
+                          nullable: true
+                        tuition_fee:
+                          type: string
+                          example: null
+                          nullable: true
+                        currency:
+                          type: string
+                          example: null
+                          nullable: true
+                        language_of_instruction:
+                          type: string
+                          example: null
+                          nullable: true
+                        institution_id:
+                          type: integer
+                          example: 1
+                        updated_at:
+                          type: string
+                          example: '2026-12-25T03:49:04.000000Z'
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Programs retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Institutions
+      security: []
+    parameters:
+      -
+        in: path
+        name: institution
+        description: 'The institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/institutions/{id}/restore':
+    post:
+      summary: 'Restore a deleted institution and its programs.'
+      operationId: restoreADeletedInstitutionAndItsPrograms
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Institutions
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/locations:
+    get:
+      summary: 'List locations.'
+      operationId: listLocations
+      description: ''
+      parameters:
+        -
+          in: query
+          name: page_size
+          description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+            example: 10
+        -
+          in: query
+          name: page_number
+          description: 'Page to return. Must be at least 1.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page to return. Must be at least 1.'
+            example: 1
+        -
+          in: query
+          name: sort
+          description: 'Field to sort by. Put a minus in front for descending order.'
+          example: '-updated_at'
+          required: false
+          schema:
+            type: string
+            description: 'Field to sort by. Put a minus in front for descending order.'
+            example: '-updated_at'
+            enum:
+              - created_at
+              - updated_at
+              - '-created_at'
+              - '-updated_at'
+            nullable: true
+        -
+          in: query
+          name: updated_since
+          description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+          example: '2025-01-01T00:00:00Z'
+          required: false
+          schema:
+            type: string
+            description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+            example: '2025-01-01T00:00:00Z'
+            nullable: true
+        -
+          in: query
+          name: include
+          description: 'Related data to add, separated by commas.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Related data to add, separated by commas.'
+            example: null
+        -
+          in: query
+          name: search_term
+          description: 'Text to search for. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Text to search for. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    paging_meta_data:
+                      current_page: 1
+                      total_pages: 1
+                      page_size: 10
+                      total_count: 3
+                      last_page: 1
+                      from: 1
+                      to: 3
+                    data:
+                      -
+                        id: 3
+                        country: RW
+                        country_name: Rwanda
+                        region: null
+                        city: Kigali
+                        postal_code: null
+                        latitude: null
+                        longitude: null
+                        timezone: null
+                      -
+                        id: 2
+                        country: GH
+                        country_name: Ghana
+                        region: null
+                        city: Accra
+                        postal_code: null
+                        latitude: null
+                        longitude: null
+                        timezone: null
+                      -
+                        id: 1
+                        country: KE
+                        country_name: Kenya
+                        region: null
+                        city: Nairobi
+                        postal_code: null
+                        latitude: null
+                        longitude: null
+                        timezone: null
+                  status_code: 200
+                  message: 'Locations retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      paging_meta_data:
+                        type: object
+                        properties:
+                          current_page:
+                            type: integer
+                            example: 1
+                          total_pages:
+                            type: integer
+                            example: 1
+                          page_size:
+                            type: integer
+                            example: 10
+                          total_count:
+                            type: integer
+                            example: 3
+                          last_page:
+                            type: integer
+                            example: 1
+                          from:
+                            type: integer
+                            example: 1
+                          to:
+                            type: integer
+                            example: 3
+                      data:
+                        type: array
+                        example:
+                          -
+                            id: 3
+                            country: RW
+                            country_name: Rwanda
+                            region: null
+                            city: Kigali
+                            postal_code: null
+                            latitude: null
+                            longitude: null
+                            timezone: null
+                          -
+                            id: 2
+                            country: GH
+                            country_name: Ghana
+                            region: null
+                            city: Accra
+                            postal_code: null
+                            latitude: null
+                            longitude: null
+                            timezone: null
+                          -
+                            id: 1
+                            country: KE
+                            country_name: Kenya
+                            region: null
+                            city: Nairobi
+                            postal_code: null
+                            latitude: null
+                            longitude: null
+                            timezone: null
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 3
+                            country:
+                              type: string
+                              example: RW
+                            country_name:
+                              type: string
+                              example: Rwanda
+                            region:
+                              type: string
+                              example: null
+                              nullable: true
+                            city:
+                              type: string
+                              example: Kigali
+                            postal_code:
+                              type: string
+                              example: null
+                              nullable: true
+                            latitude:
+                              type: string
+                              example: null
+                              nullable: true
+                            longitude:
+                              type: string
+                              example: null
+                              nullable: true
+                            timezone:
+                              type: string
+                              example: null
+                              nullable: true
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Locations retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Locations
+      security: []
+    post:
+      summary: 'Create a location.'
+      operationId: createALocation
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Locations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                country:
+                  type: string
+                  description: ''
+                  example: BJ
+                  enum:
+                    - DZ
+                    - AO
+                    - BJ
+                    - BW
+                    - BF
+                    - BI
+                    - CV
+                    - CM
+                    - CF
+                    - TD
+                    - KM
+                    - CG
+                    - CD
+                    - CI
+                    - DJ
+                    - EG
+                    - GQ
+                    - ER
+                    - SZ
+                    - ET
+                    - GA
+                    - GM
+                    - GH
+                    - GN
+                    - GW
+                    - KE
+                    - LS
+                    - LR
+                    - LY
+                    - MG
+                    - MW
+                    - ML
+                    - MR
+                    - MU
+                    - MA
+                    - MZ
+                    - NA
+                    - NE
+                    - NG
+                    - RW
+                    - ST
+                    - SN
+                    - SC
+                    - SL
+                    - SO
+                    - ZA
+                    - SS
+                    - SD
+                    - TZ
+                    - TG
+                    - TN
+                    - UG
+                    - EH
+                    - ZM
+                    - ZW
+                region:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                  nullable: true
+                city:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                postal_code:
+                  type: string
+                  description: 'Must not be greater than 50 characters.'
+                  example: g
+                  nullable: true
+                latitude:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                  nullable: true
+                longitude:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -180
+                  nullable: true
+                timezone:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: America/Moncton
+                  nullable: true
+              required:
+                - country
+  '/api/v1/locations/{id}':
+    get:
+      summary: 'Show a location.'
+      operationId: showALocation
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    country: KE
+                    country_name: Kenya
+                    region: null
+                    city: Nairobi
+                    postal_code: null
+                    latitude: null
+                    longitude: null
+                    timezone: null
+                  status_code: 200
+                  message: 'Location retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      country:
+                        type: string
+                        example: KE
+                      country_name:
+                        type: string
+                        example: Kenya
+                      region:
+                        type: string
+                        example: null
+                        nullable: true
+                      city:
+                        type: string
+                        example: Nairobi
+                      postal_code:
+                        type: string
+                        example: null
+                        nullable: true
+                      latitude:
+                        type: string
+                        example: null
+                        nullable: true
+                      longitude:
+                        type: string
+                        example: null
+                        nullable: true
+                      timezone:
+                        type: string
+                        example: null
+                        nullable: true
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Location retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Locations
+      security: []
+    put:
+      summary: 'Update a location.'
+      operationId: updateALocation
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Locations
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                country:
+                  type: string
+                  description: ''
+                  example: BF
+                  enum:
+                    - DZ
+                    - AO
+                    - BJ
+                    - BW
+                    - BF
+                    - BI
+                    - CV
+                    - CM
+                    - CF
+                    - TD
+                    - KM
+                    - CG
+                    - CD
+                    - CI
+                    - DJ
+                    - EG
+                    - GQ
+                    - ER
+                    - SZ
+                    - ET
+                    - GA
+                    - GM
+                    - GH
+                    - GN
+                    - GW
+                    - KE
+                    - LS
+                    - LR
+                    - LY
+                    - MG
+                    - MW
+                    - ML
+                    - MR
+                    - MU
+                    - MA
+                    - MZ
+                    - NA
+                    - NE
+                    - NG
+                    - RW
+                    - ST
+                    - SN
+                    - SC
+                    - SL
+                    - SO
+                    - ZA
+                    - SS
+                    - SD
+                    - TZ
+                    - TG
+                    - TN
+                    - UG
+                    - EH
+                    - ZM
+                    - ZW
+                region:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                  nullable: true
+                city:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                postal_code:
+                  type: string
+                  description: 'Must not be greater than 50 characters.'
+                  example: g
+                  nullable: true
+                latitude:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                  nullable: true
+                longitude:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -180
+                  nullable: true
+                timezone:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: America/Moncton
+                  nullable: true
+    delete:
+      summary: 'Remove a location that no institution uses.'
+      operationId: removeALocationThatNoInstitutionUses
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Locations
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the location.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/programs:
+    get:
+      summary: 'List programs.'
+      operationId: listPrograms
+      description: ''
+      parameters:
+        -
+          in: query
+          name: page_size
+          description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+            example: 10
+        -
+          in: query
+          name: page_number
+          description: 'Page to return. Must be at least 1.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page to return. Must be at least 1.'
+            example: 1
+        -
+          in: query
+          name: sort
+          description: 'Field to sort by. Put a minus in front for descending order.'
+          example: '-updated_at'
+          required: false
+          schema:
+            type: string
+            description: 'Field to sort by. Put a minus in front for descending order.'
+            example: '-updated_at'
+            enum:
+              - name
+              - tuition_fee
+              - created_at
+              - updated_at
+              - '-name'
+              - '-tuition_fee'
+              - '-created_at'
+              - '-updated_at'
+            nullable: true
+        -
+          in: query
+          name: updated_since
+          description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+          example: '2025-01-01T00:00:00Z'
+          required: false
+          schema:
+            type: string
+            description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+            example: '2025-01-01T00:00:00Z'
+            nullable: true
+        -
+          in: query
+          name: include
+          description: 'Related data to add, separated by commas. Must match the regex /^(institution)(,(institution))*$/.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Related data to add, separated by commas. Must match the regex /^(institution)(,(institution))*$/.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: search_term
+          description: 'Text to search for. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Text to search for. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: institution
+          description: 'ID, or text to find in the name or slug. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'ID, or text to find in the name or slug. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: level
+          description: 'See /api/v1/reference.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'See /api/v1/reference.'
+            example: null
+            enum:
+              - certificate
+              - diploma
+              - degree
+              - masters
+              - phd
+            nullable: true
+        -
+          in: query
+          name: mode
+          description: 'See /api/v1/reference.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'See /api/v1/reference.'
+            example: null
+            enum:
+              - full_time
+              - part_time
+              - online
+            nullable: true
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    paging_meta_data:
+                      current_page: 1
+                      total_pages: 1
+                      page_size: 10
+                      total_count: 3
+                      last_page: 1
+                      from: 1
+                      to: 3
+                    data:
+                      -
+                        id: 3
+                        name: 'Certificate in Carpentry'
+                        slug: certificate-in-carpentry-6b2de7b00dd15
+                        level: certificate
+                        mode: null
+                        duration: null
+                        faculty_or_school: null
+                        entry_requirements: null
+                        tuition_fee: null
+                        currency: null
+                        language_of_instruction: null
+                        institution_id: 3
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                      -
+                        id: 2
+                        name: 'Diploma in Accounting'
+                        slug: diploma-in-accounting-6b2de7b00c5b2
+                        level: diploma
+                        mode: null
+                        duration: null
+                        faculty_or_school: null
+                        entry_requirements: null
+                        tuition_fee: null
+                        currency: null
+                        language_of_instruction: null
+                        institution_id: 2
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                      -
+                        id: 1
+                        name: 'BSc Computer Science'
+                        slug: bsc-computer-science-6b2de7b00a9b5
+                        level: degree
+                        mode: null
+                        duration: null
+                        faculty_or_school: null
+                        entry_requirements: null
+                        tuition_fee: null
+                        currency: null
+                        language_of_instruction: null
+                        institution_id: 1
+                        updated_at: '2026-12-25T03:49:04.000000Z'
+                  status_code: 200
+                  message: 'Programs retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      paging_meta_data:
+                        type: object
+                        properties:
+                          current_page:
+                            type: integer
+                            example: 1
+                          total_pages:
+                            type: integer
+                            example: 1
+                          page_size:
+                            type: integer
+                            example: 10
+                          total_count:
+                            type: integer
+                            example: 3
+                          last_page:
+                            type: integer
+                            example: 1
+                          from:
+                            type: integer
+                            example: 1
+                          to:
+                            type: integer
+                            example: 3
+                      data:
+                        type: array
+                        example:
+                          -
+                            id: 3
+                            name: 'Certificate in Carpentry'
+                            slug: certificate-in-carpentry-6b2de7b00dd15
+                            level: certificate
+                            mode: null
+                            duration: null
+                            faculty_or_school: null
+                            entry_requirements: null
+                            tuition_fee: null
+                            currency: null
+                            language_of_instruction: null
+                            institution_id: 3
+                            updated_at: '2026-12-25T03:49:04.000000Z'
+                          -
+                            id: 2
+                            name: 'Diploma in Accounting'
+                            slug: diploma-in-accounting-6b2de7b00c5b2
+                            level: diploma
+                            mode: null
+                            duration: null
+                            faculty_or_school: null
+                            entry_requirements: null
+                            tuition_fee: null
+                            currency: null
+                            language_of_instruction: null
+                            institution_id: 2
+                            updated_at: '2026-12-25T03:49:04.000000Z'
+                          -
+                            id: 1
+                            name: 'BSc Computer Science'
+                            slug: bsc-computer-science-6b2de7b00a9b5
+                            level: degree
+                            mode: null
+                            duration: null
+                            faculty_or_school: null
+                            entry_requirements: null
+                            tuition_fee: null
+                            currency: null
+                            language_of_instruction: null
+                            institution_id: 1
+                            updated_at: '2026-12-25T03:49:04.000000Z'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 3
+                            name:
+                              type: string
+                              example: 'Certificate in Carpentry'
+                            slug:
+                              type: string
+                              example: certificate-in-carpentry-6b2de7b00dd15
+                            level:
+                              type: string
+                              example: certificate
+                            mode:
+                              type: string
+                              example: null
+                              nullable: true
+                            duration:
+                              type: string
+                              example: null
+                              nullable: true
+                            faculty_or_school:
+                              type: string
+                              example: null
+                              nullable: true
+                            entry_requirements:
+                              type: string
+                              example: null
+                              nullable: true
+                            tuition_fee:
+                              type: string
+                              example: null
+                              nullable: true
+                            currency:
+                              type: string
+                              example: null
+                              nullable: true
+                            language_of_instruction:
+                              type: string
+                              example: null
+                              nullable: true
+                            institution_id:
+                              type: integer
+                              example: 3
+                            updated_at:
+                              type: string
+                              example: '2026-12-25T03:49:04.000000Z'
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Programs retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Programs
+      security: []
+    post:
+      summary: 'Create a program.'
+      operationId: createAProgram
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Programs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                institution_id:
+                  type: string
+                  description: ''
+                  example: architecto
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                level:
+                  type: string
+                  description: ''
+                  example: diploma
+                  enum:
+                    - certificate
+                    - diploma
+                    - degree
+                    - masters
+                    - phd
+                mode:
+                  type: string
+                  description: ''
+                  example: full_time
+                  enum:
+                    - full_time
+                    - part_time
+                    - online
+                  nullable: true
+                duration:
+                  type: string
+                  description: 'Must not be greater than 50 characters.'
+                  example: g
+                  nullable: true
+                faculty_or_school:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: z
+                  nullable: true
+                entry_requirements:
+                  type: string
+                  description: 'Must not be greater than 5000 characters.'
+                  example: m
+                  nullable: true
+                tuition_fee:
+                  type: number
+                  description: 'Must be at least 0. Must not be greater than 99999999.99.'
+                  example: 15
+                  nullable: true
+                currency:
+                  type: string
+                  description: 'Must not be greater than 10 characters.'
+                  example: yvdljn
+                  nullable: true
+                language_of_instruction:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: i
+                  nullable: true
+              required:
+                - institution_id
+                - name
+                - level
+  '/api/v1/programs/{id}':
+    get:
+      summary: 'Show a program.'
+      operationId: showAProgram
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 'BSc Computer Science'
+                    slug: bsc-computer-science-6b2de7b00a9b5
+                    level: degree
+                    mode: null
+                    duration: null
+                    faculty_or_school: null
+                    entry_requirements: null
+                    tuition_fee: null
+                    currency: null
+                    language_of_instruction: null
+                    institution_id: 1
+                    updated_at: '2026-12-25T03:49:04.000000Z'
+                    institution:
+                      id: 1
+                      name: 'Sample University of Nairobi (fictional)'
+                      slug: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                      type: university
+                      accreditation_status: unknown
+                      accreditation_body: null
+                      accreditation_expires_on: null
+                      ownership_type: public
+                      founded_year: null
+                      website_url: null
+                      email: null
+                      phone: null
+                      logo_url: null
+                      location_id: 1
+                      source_url: null
+                      last_verified_on: null
+                      updated_at: '2026-12-25T03:49:04.000000Z'
+                  status_code: 200
+                  message: 'Program retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'BSc Computer Science'
+                      slug:
+                        type: string
+                        example: bsc-computer-science-6b2de7b00a9b5
+                      level:
+                        type: string
+                        example: degree
+                      mode:
+                        type: string
+                        example: null
+                        nullable: true
+                      duration:
+                        type: string
+                        example: null
+                        nullable: true
+                      faculty_or_school:
+                        type: string
+                        example: null
+                        nullable: true
+                      entry_requirements:
+                        type: string
+                        example: null
+                        nullable: true
+                      tuition_fee:
+                        type: string
+                        example: null
+                        nullable: true
+                      currency:
+                        type: string
+                        example: null
+                        nullable: true
+                      language_of_instruction:
+                        type: string
+                        example: null
+                        nullable: true
+                      institution_id:
+                        type: integer
+                        example: 1
+                      updated_at:
+                        type: string
+                        example: '2026-12-25T03:49:04.000000Z'
+                      institution:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: 'Sample University of Nairobi (fictional)'
+                          slug:
+                            type: string
+                            example: sample-university-of-nairobi-fictional-6b2de7b007cc0
+                          type:
+                            type: string
+                            example: university
+                          accreditation_status:
+                            type: string
+                            example: unknown
+                          accreditation_body:
+                            type: string
+                            example: null
+                            nullable: true
+                          accreditation_expires_on:
+                            type: string
+                            example: null
+                            nullable: true
+                          ownership_type:
+                            type: string
+                            example: public
+                          founded_year:
+                            type: string
+                            example: null
+                            nullable: true
+                          website_url:
+                            type: string
+                            example: null
+                            nullable: true
+                          email:
+                            type: string
+                            example: null
+                            nullable: true
+                          phone:
+                            type: string
+                            example: null
+                            nullable: true
+                          logo_url:
+                            type: string
+                            example: null
+                            nullable: true
+                          location_id:
+                            type: integer
+                            example: 1
+                          source_url:
+                            type: string
+                            example: null
+                            nullable: true
+                          last_verified_on:
+                            type: string
+                            example: null
+                            nullable: true
+                          updated_at:
+                            type: string
+                            example: '2026-12-25T03:49:04.000000Z'
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Program retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Programs
+      security: []
+    put:
+      summary: 'Update a program.'
+      operationId: updateAProgram
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Programs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                institution_id:
+                  type: string
+                  description: ''
+                  example: architecto
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                level:
+                  type: string
+                  description: ''
+                  example: masters
+                  enum:
+                    - certificate
+                    - diploma
+                    - degree
+                    - masters
+                    - phd
+                mode:
+                  type: string
+                  description: ''
+                  example: full_time
+                  enum:
+                    - full_time
+                    - part_time
+                    - online
+                  nullable: true
+                duration:
+                  type: string
+                  description: 'Must not be greater than 50 characters.'
+                  example: g
+                  nullable: true
+                faculty_or_school:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: z
+                  nullable: true
+                entry_requirements:
+                  type: string
+                  description: 'Must not be greater than 5000 characters.'
+                  example: m
+                  nullable: true
+                tuition_fee:
+                  type: number
+                  description: 'Must be at least 0. Must not be greater than 99999999.99.'
+                  example: 15
+                  nullable: true
+                currency:
+                  type: string
+                  description: 'Must not be greater than 10 characters.'
+                  example: yvdljn
+                  nullable: true
+                language_of_instruction:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: i
+                  nullable: true
+              required:
+                - institution_id
+                - name
+                - level
+    delete:
+      summary: 'Delete a program.'
+      operationId: deleteAProgram
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Programs
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the program.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/countries:
+    get:
+      summary: 'List countries and their codes.'
+      operationId: listCountriesAndTheirCodes
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      code: DZ
+                      name: Algeria
+                    -
+                      code: AO
+                      name: Angola
+                    -
+                      code: BJ
+                      name: Benin
+                    -
+                      code: BW
+                      name: Botswana
+                    -
+                      code: BF
+                      name: 'Burkina Faso'
+                    -
+                      code: BI
+                      name: Burundi
+                    -
+                      code: CV
+                      name: 'Cabo Verde'
+                    -
+                      code: CM
+                      name: Cameroon
+                    -
+                      code: CF
+                      name: 'Central African Republic'
+                    -
+                      code: TD
+                      name: Chad
+                    -
+                      code: KM
+                      name: Comoros
+                    -
+                      code: CG
+                      name: Congo
+                    -
+                      code: CD
+                      name: 'Democratic Republic of the Congo'
+                    -
+                      code: CI
+                      name: "Côte d'Ivoire"
+                    -
+                      code: DJ
+                      name: Djibouti
+                    -
+                      code: EG
+                      name: Egypt
+                    -
+                      code: GQ
+                      name: 'Equatorial Guinea'
+                    -
+                      code: ER
+                      name: Eritrea
+                    -
+                      code: SZ
+                      name: Eswatini
+                    -
+                      code: ET
+                      name: Ethiopia
+                    -
+                      code: GA
+                      name: Gabon
+                    -
+                      code: GM
+                      name: Gambia
+                    -
+                      code: GH
+                      name: Ghana
+                    -
+                      code: GN
+                      name: Guinea
+                    -
+                      code: GW
+                      name: Guinea-Bissau
+                    -
+                      code: KE
+                      name: Kenya
+                    -
+                      code: LS
+                      name: Lesotho
+                    -
+                      code: LR
+                      name: Liberia
+                    -
+                      code: LY
+                      name: Libya
+                    -
+                      code: MG
+                      name: Madagascar
+                    -
+                      code: MW
+                      name: Malawi
+                    -
+                      code: ML
+                      name: Mali
+                    -
+                      code: MR
+                      name: Mauritania
+                    -
+                      code: MU
+                      name: Mauritius
+                    -
+                      code: MA
+                      name: Morocco
+                    -
+                      code: MZ
+                      name: Mozambique
+                    -
+                      code: NA
+                      name: Namibia
+                    -
+                      code: NE
+                      name: Niger
+                    -
+                      code: NG
+                      name: Nigeria
+                    -
+                      code: RW
+                      name: Rwanda
+                    -
+                      code: ST
+                      name: 'Sao Tome and Principe'
+                    -
+                      code: SN
+                      name: Senegal
+                    -
+                      code: SC
+                      name: Seychelles
+                    -
+                      code: SL
+                      name: 'Sierra Leone'
+                    -
+                      code: SO
+                      name: Somalia
+                    -
+                      code: ZA
+                      name: 'South Africa'
+                    -
+                      code: SS
+                      name: 'South Sudan'
+                    -
+                      code: SD
+                      name: Sudan
+                    -
+                      code: TZ
+                      name: Tanzania
+                    -
+                      code: TG
+                      name: Togo
+                    -
+                      code: TN
+                      name: Tunisia
+                    -
+                      code: UG
+                      name: Uganda
+                    -
+                      code: EH
+                      name: 'Western Sahara'
+                    -
+                      code: ZM
+                      name: Zambia
+                    -
+                      code: ZW
+                      name: Zimbabwe
+                  status_code: 200
+                  message: 'Countries retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        code: DZ
+                        name: Algeria
+                      -
+                        code: AO
+                        name: Angola
+                      -
+                        code: BJ
+                        name: Benin
+                      -
+                        code: BW
+                        name: Botswana
+                      -
+                        code: BF
+                        name: 'Burkina Faso'
+                      -
+                        code: BI
+                        name: Burundi
+                      -
+                        code: CV
+                        name: 'Cabo Verde'
+                      -
+                        code: CM
+                        name: Cameroon
+                      -
+                        code: CF
+                        name: 'Central African Republic'
+                      -
+                        code: TD
+                        name: Chad
+                      -
+                        code: KM
+                        name: Comoros
+                      -
+                        code: CG
+                        name: Congo
+                      -
+                        code: CD
+                        name: 'Democratic Republic of the Congo'
+                      -
+                        code: CI
+                        name: "Côte d'Ivoire"
+                      -
+                        code: DJ
+                        name: Djibouti
+                      -
+                        code: EG
+                        name: Egypt
+                      -
+                        code: GQ
+                        name: 'Equatorial Guinea'
+                      -
+                        code: ER
+                        name: Eritrea
+                      -
+                        code: SZ
+                        name: Eswatini
+                      -
+                        code: ET
+                        name: Ethiopia
+                      -
+                        code: GA
+                        name: Gabon
+                      -
+                        code: GM
+                        name: Gambia
+                      -
+                        code: GH
+                        name: Ghana
+                      -
+                        code: GN
+                        name: Guinea
+                      -
+                        code: GW
+                        name: Guinea-Bissau
+                      -
+                        code: KE
+                        name: Kenya
+                      -
+                        code: LS
+                        name: Lesotho
+                      -
+                        code: LR
+                        name: Liberia
+                      -
+                        code: LY
+                        name: Libya
+                      -
+                        code: MG
+                        name: Madagascar
+                      -
+                        code: MW
+                        name: Malawi
+                      -
+                        code: ML
+                        name: Mali
+                      -
+                        code: MR
+                        name: Mauritania
+                      -
+                        code: MU
+                        name: Mauritius
+                      -
+                        code: MA
+                        name: Morocco
+                      -
+                        code: MZ
+                        name: Mozambique
+                      -
+                        code: NA
+                        name: Namibia
+                      -
+                        code: NE
+                        name: Niger
+                      -
+                        code: NG
+                        name: Nigeria
+                      -
+                        code: RW
+                        name: Rwanda
+                      -
+                        code: ST
+                        name: 'Sao Tome and Principe'
+                      -
+                        code: SN
+                        name: Senegal
+                      -
+                        code: SC
+                        name: Seychelles
+                      -
+                        code: SL
+                        name: 'Sierra Leone'
+                      -
+                        code: SO
+                        name: Somalia
+                      -
+                        code: ZA
+                        name: 'South Africa'
+                      -
+                        code: SS
+                        name: 'South Sudan'
+                      -
+                        code: SD
+                        name: Sudan
+                      -
+                        code: TZ
+                        name: Tanzania
+                      -
+                        code: TG
+                        name: Togo
+                      -
+                        code: TN
+                        name: Tunisia
+                      -
+                        code: UG
+                        name: Uganda
+                      -
+                        code: EH
+                        name: 'Western Sahara'
+                      -
+                        code: ZM
+                        name: Zambia
+                      -
+                        code: ZW
+                        name: Zimbabwe
+                    items:
+                      type: object
+                      properties:
+                        code:
+                          type: string
+                          example: DZ
+                        name:
+                          type: string
+                          example: Algeria
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Countries retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - 'Reference data'
+      security: []
+  /api/v1/reference:
+    get:
+      summary: 'List the values that fields with fixed choices accept.'
+      operationId: listTheValuesThatFieldsWithFixedChoicesAccept
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    institution_type:
+                      - university
+                      - college
+                      - high_school
+                      - vocational
+                    ownership_type:
+                      - public
+                      - private
+                      - religious
+                      - ngo
+                    accreditation_status:
+                      - accredited
+                      - unaccredited
+                      - unknown
+                    program_level:
+                      - certificate
+                      - diploma
+                      - degree
+                      - masters
+                      - phd
+                    program_mode:
+                      - full_time
+                      - part_time
+                      - online
+                    contact_type:
+                      - email
+                      - phone
+                      - whatsapp
+                      - telegram
+                  status_code: 200
+                  message: 'Reference values retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      institution_type:
+                        type: array
+                        example:
+                          - university
+                          - college
+                          - high_school
+                          - vocational
+                        items:
+                          type: string
+                      ownership_type:
+                        type: array
+                        example:
+                          - public
+                          - private
+                          - religious
+                          - ngo
+                        items:
+                          type: string
+                      accreditation_status:
+                        type: array
+                        example:
+                          - accredited
+                          - unaccredited
+                          - unknown
+                        items:
+                          type: string
+                      program_level:
+                        type: array
+                        example:
+                          - certificate
+                          - diploma
+                          - degree
+                          - masters
+                          - phd
+                        items:
+                          type: string
+                      program_mode:
+                        type: array
+                        example:
+                          - full_time
+                          - part_time
+                          - online
+                        items:
+                          type: string
+                      contact_type:
+                        type: array
+                        example:
+                          - email
+                          - phone
+                          - whatsapp
+                          - telegram
+                        items:
+                          type: string
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Reference values retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - 'Reference data'
+      security: []
+  '/api/v1/exports/{file}':
+    get:
+      summary: 'Download the whole dataset.'
+      operationId: downloadTheWholeDataset
+      description: 'Rebuilt every night. Use this instead of reading every page.'
+      parameters: []
+      responses:
+        200:
+          description: 'File download'
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {}
+                properties: {}
+      tags:
+        - 'Reference data'
+      security: []
+    parameters:
+      -
+        in: path
+        name: file
+        description: 'One of institutions.csv, institutions.json, programs.csv, programs.json.'
+        example: institutions.csv
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/submissions:
+    get:
+      summary: 'List submissions.'
+      operationId: listSubmissions
+      description: ''
+      parameters:
+        -
+          in: query
+          name: page_size
+          description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
+            example: 10
+        -
+          in: query
+          name: page_number
+          description: 'Page to return. Must be at least 1.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page to return. Must be at least 1.'
+            example: 1
+        -
+          in: query
+          name: sort
+          description: 'Field to sort by. Put a minus in front for descending order.'
+          example: '-updated_at'
+          required: false
+          schema:
+            type: string
+            description: 'Field to sort by. Put a minus in front for descending order.'
+            example: '-updated_at'
+            enum:
+              - created_at
+              - updated_at
+              - '-created_at'
+              - '-updated_at'
+            nullable: true
+        -
+          in: query
+          name: updated_since
+          description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+          example: '2025-01-01T00:00:00Z'
+          required: false
+          schema:
+            type: string
+            description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+            example: '2025-01-01T00:00:00Z'
+            nullable: true
+        -
+          in: query
+          name: include
+          description: 'Related data to add, separated by commas.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Related data to add, separated by commas.'
+            example: null
+        -
+          in: query
+          name: search_term
+          description: 'Text to search for. Must not be greater than 255 characters.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Text to search for. Must not be greater than 255 characters.'
+            example: null
+            nullable: true
+        -
+          in: query
+          name: status
+          description: ''
+          example: reverted
+          required: false
+          schema:
+            type: string
+            description: ''
+            example: reverted
+            enum:
+              - unverified
+              - pending
+              - approved
+              - rejected
+              - reverted
+            nullable: true
+        -
+          in: query
+          name: batch_id
+          description: ''
+          example: null
+          required: false
+          schema:
+            type: string
+            description: ''
+            example: null
+            nullable: true
+        -
+          in: query
+          name: flagged
+          description: ''
+          example: false
+          required: false
+          schema:
+            type: boolean
+            description: ''
+            example: false
+            nullable: true
+      responses:
+        401:
+          description: ''
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                example:
+                  type: 'about:blank'
+                  title: Unauthorized
+                  status: 401
+                  detail: 'A valid API token is required.'
+                properties:
+                  type:
+                    type: string
+                    example: 'about:blank'
+                  title:
+                    type: string
+                    example: Unauthorized
+                  status:
+                    type: integer
+                    example: 401
+                  detail:
+                    type: string
+                    example: 'A valid API token is required.'
+      tags:
+        - 'Submission review'
+  /api/v1/admin/submissions/bulk-review:
+    post:
+      summary: 'Approve or reject many submissions.'
+      operationId: approveOrRejectManySubmissions
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - 'Submission review'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  description: ''
+                  example: reject
+                  enum:
+                    - approve
+                    - reject
+                references:
+                  type: array
+                  description: ''
+                  example:
+                    - architecto
+                  items:
+                    type: string
+                batch_id:
+                  type: string
+                  description: 'Review a whole import in the background. Flagged submissions are left out when approving. This field is required when <code>references</code> is not present.'
+                  example: null
+                reason:
+                  type: string
+                  description: 'Shown to the submitter. Required when rejecting. This field is required when <code>action</code> is <code>reject</code>. Must not be greater than 500 characters.'
+                  example: 'n'
+                  nullable: true
+                include_flagged:
+                  type: boolean
+                  description: 'Also approve flagged submissions. Only with references.'
+                  example: false
+                dry_run:
+                  type: boolean
+                  description: 'Show what would happen without changing anything.'
+                  example: false
+              required:
+                - action
+                - references
+  '/api/v1/admin/submissions/batches/{batch}':
+    get:
+      summary: 'Show the progress of a batch.'
+      operationId: showTheProgressOfABatch
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                example:
+                  type: 'about:blank'
+                  title: Unauthorized
+                  status: 401
+                  detail: 'A valid API token is required.'
+                properties:
+                  type:
+                    type: string
+                    example: 'about:blank'
+                  title:
+                    type: string
+                    example: Unauthorized
+                  status:
+                    type: integer
+                    example: 401
+                  detail:
+                    type: string
+                    example: 'A valid API token is required.'
+      tags:
+        - 'Submission review'
+    parameters:
+      -
+        in: path
+        name: batch
+        description: 'The batch.'
+        example: 58C6f7nnFCJ9M6rjyc6rTKMzn6
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/submissions/batches/{batch}/revert':
+    post:
+      summary: 'Undo every approval in a batch.'
+      operationId: undoEveryApprovalInABatch
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - 'Submission review'
+    parameters:
+      -
+        in: path
+        name: batch
+        description: 'The batch.'
+        example: 58C6f7nnFCJ9M6rjyc6rTKMzn6
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/submissions/{submission_reference}':
+    get:
+      summary: 'Show a submission in full.'
+      operationId: showASubmissionInFull
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                example:
+                  type: 'about:blank'
+                  title: Unauthorized
+                  status: 401
+                  detail: 'A valid API token is required.'
+                properties:
+                  type:
+                    type: string
+                    example: 'about:blank'
+                  title:
+                    type: string
+                    example: Unauthorized
+                  status:
+                    type: integer
+                    example: 401
+                  detail:
+                    type: string
+                    example: 'A valid API token is required.'
+      tags:
+        - 'Submission review'
+    parameters:
+      -
+        in: path
+        name: submission_reference
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/submissions/{submission_reference}/approve':
+    post:
+      summary: 'Approve a submission and publish it.'
+      operationId: approveASubmissionAndPublishIt
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - 'Submission review'
+    parameters:
+      -
+        in: path
+        name: submission_reference
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/submissions/{submission_reference}/reject':
+    post:
+      summary: 'Reject a submission.'
+      operationId: rejectASubmission
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - 'Submission review'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: b
+              required:
+                - reason
+    parameters:
+      -
+        in: path
+        name: submission_reference
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/submissions/{submission_reference}/revert':
+    post:
+      summary: 'Undo an approval.'
+      operationId: undoAnApproval
+      description: 'Refused if the institution was changed again afterwards.'
+      parameters: []
+      responses: {}
+      tags:
+        - 'Submission review'
+    parameters:
+      -
+        in: path
+        name: submission_reference
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/submissions:
+    post:
+      summary: 'Send a submission.'
+      operationId: sendASubmission
+      description: 'Works without a token, but the email address must then be confirmed.'
+      parameters: []
+      responses: {}
+      tags:
+        - Submissions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kind:
+                  type: string
+                  description: 'Use create for a new institution, update for a correction.'
+                  example: create
+                  enum:
+                    - create
+                    - update
+                institution:
+                  type: string
+                  description: 'ID or slug of the institution to correct. Only for updates. Must not be greater than 255 characters.'
+                  example: b
+                source_url:
+                  type: string
+                  description: 'A page that confirms the data. Submissions without one are reviewed last. Must be a valid URL. Must not be greater than 255 characters.'
+                  example: 'http://bailey.com/'
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Required without a token. The submission waits until this address is confirmed. Must be a valid email address. Must not be greater than 255 characters.'
+                  example: rempel.chadrick@example.org
+                data:
+                  type: object
+                  description: 'The institution, or only the changed fields for an update.'
+                  example: []
+                  properties:
+                    name:
+                      type: string
+                      description: 'Must not be greater than 255 characters.'
+                      example: b
+                    type:
+                      type: string
+                      description: ''
+                      example: university
+                      enum:
+                        - university
+                        - college
+                        - high_school
+                        - vocational
+                    accreditation_status:
+                      type: string
+                      description: ''
+                      example: unknown
+                      enum:
+                        - accredited
+                        - unaccredited
+                        - unknown
+                      nullable: true
+                    ownership_type:
+                      type: string
+                      description: ''
+                      example: private
+                      enum:
+                        - public
+                        - private
+                        - religious
+                        - ngo
+                    accreditation_body:
+                      type: string
+                      description: 'Must not be greater than 255 characters.'
+                      example: 'n'
+                      nullable: true
+                    accreditation_expires_on:
+                      type: string
+                      description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+                      example: '2026-12-25'
+                      nullable: true
+                    founded_year:
+                      type: integer
+                      description: 'Must be at least 800. Must not be greater than 2026.'
+                      example: 7
+                      nullable: true
+                    website_url:
+                      type: string
+                      description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                      example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+                      nullable: true
+                    email:
+                      type: string
+                      description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                      example: mya96@example.com
+                      nullable: true
+                    phone:
+                      type: string
+                      description: 'Must not be greater than 20 characters.'
+                      example: kcmyuwpwlvqwrsit
+                      nullable: true
+                    logo_url:
+                      type: string
+                      description: 'Must be a valid URL. Must not be greater than 255 characters.'
+                      example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+                      nullable: true
+                    location:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        country:
+                          type: string
+                          description: ''
+                          example: AO
+                          enum:
+                            - DZ
+                            - AO
+                            - BJ
+                            - BW
+                            - BF
+                            - BI
+                            - CV
+                            - CM
+                            - CF
+                            - TD
+                            - KM
+                            - CG
+                            - CD
+                            - CI
+                            - DJ
+                            - EG
+                            - GQ
+                            - ER
+                            - SZ
+                            - ET
+                            - GA
+                            - GM
+                            - GH
+                            - GN
+                            - GW
+                            - KE
+                            - LS
+                            - LR
+                            - LY
+                            - MG
+                            - MW
+                            - ML
+                            - MR
+                            - MU
+                            - MA
+                            - MZ
+                            - NA
+                            - NE
+                            - NG
+                            - RW
+                            - ST
+                            - SN
+                            - SC
+                            - SL
+                            - SO
+                            - ZA
+                            - SS
+                            - SD
+                            - TZ
+                            - TG
+                            - TN
+                            - UG
+                            - EH
+                            - ZM
+                            - ZW
+                        region:
+                          type: string
+                          description: 'Must not be greater than 255 characters.'
+                          example: b
+                          nullable: true
+                        city:
+                          type: string
+                          description: 'Must not be greater than 255 characters.'
+                          example: 'n'
+                          nullable: true
+                        postal_code:
+                          type: string
+                          description: 'Must not be greater than 50 characters.'
+                          example: g
+                          nullable: true
+                        latitude:
+                          type: number
+                          description: 'Must be between -90 and 90.'
+                          example: -89
+                          nullable: true
+                        longitude:
+                          type: number
+                          description: 'Must be between -180 and 180.'
+                          example: -180
+                          nullable: true
+                        timezone:
+                          type: string
+                          description: 'Must not be greater than 255 characters.'
+                          example: America/Moncton
+                          nullable: true
+                      required:
+                        - country
+                    programs:
+                      type: array
+                      description: 'Must not have more than 50 items.'
+                      example: null
+                      items:
+                        type: object
+                        nullable: true
+                        properties:
+                          name:
+                            type: string
+                            description: 'Must not be greater than 255 characters.'
+                            example: 'y'
+                          level:
+                            type: string
+                            description: ''
+                            example: degree
+                            enum:
+                              - certificate
+                              - diploma
+                              - degree
+                              - masters
+                              - phd
+                          mode:
+                            type: string
+                            description: ''
+                            example: full_time
+                            enum:
+                              - full_time
+                              - part_time
+                              - online
+                            nullable: true
+                          duration:
+                            type: string
+                            description: 'Must not be greater than 50 characters.'
+                            example: v
+                            nullable: true
+                          faculty_or_school:
+                            type: string
+                            description: 'Must not be greater than 255 characters.'
+                            example: d
+                            nullable: true
+                          entry_requirements:
+                            type: string
+                            description: 'Must not be greater than 5000 characters.'
+                            example: l
+                            nullable: true
+                          tuition_fee:
+                            type: number
+                            description: 'Must be at least 0. Must not be greater than 99999999.99.'
+                            example: 19
+                            nullable: true
+                          currency:
+                            type: string
+                            description: 'Must not be greater than 10 characters.'
+                            example: nikhwa
+                            nullable: true
+                          language_of_instruction:
+                            type: string
+                            description: 'Must not be greater than 100 characters.'
+                            example: 'y'
+                            nullable: true
+                        required:
+                          - name
+                          - level
+                  required:
+                    - name
+                    - type
+                    - ownership_type
+                    - location
+              required:
+                - kind
+                - institution
+                - email
+                - data
+      security: []
+  '/api/v1/submissions/{submission_reference}':
+    get:
+      summary: 'Check the status of a submission.'
+      operationId: checkTheStatusOfASubmission
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                example:
+                  type: 'about:blank'
+                  title: 'Not Found'
+                  status: 404
+                  detail: 'Submission not found'
+                properties:
+                  type:
+                    type: string
+                    example: 'about:blank'
+                  title:
+                    type: string
+                    example: 'Not Found'
+                  status:
+                    type: integer
+                    example: 404
+                  detail:
+                    type: string
+                    example: 'Submission not found'
+      tags:
+        - Submissions
+      security: []
+    parameters:
+      -
+        in: path
+        name: submission_reference
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/submissions/import:
+    post:
+      summary: 'Import new institutions from a CSV file.'
+      operationId: importNewInstitutionsFromACSVFile
+      description: "For partners. The first row names the columns, such as name, type, ownership_type,\nlocation.country, location.city and source_url. At most 1000 rows."
+      parameters: []
+      responses: {}
+      tags:
+        - Submissions
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: 'Must be a file. Must not be greater than 2048 kilobytes.'
+              required:
+                - file
+  /api/v1/tags:
+    get:
+      summary: 'List all tags.'
+      operationId: listAllTags
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 2
+                      name: Business
+                      slug: business
+                    -
+                      id: 1
+                      name: Stem
+                      slug: stem
+                    -
+                      id: 3
+                      name: Trades
+                      slug: trades
+                  status_code: 200
+                  message: 'Tags retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 2
+                        name: Business
+                        slug: business
+                      -
+                        id: 1
+                        name: Stem
+                        slug: stem
+                      -
+                        id: 3
+                        name: Trades
+                        slug: trades
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 2
+                        name:
+                          type: string
+                          example: Business
+                        slug:
+                          type: string
+                          example: business
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Tags retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Tags
+      security: []
+    post:
+      summary: 'Create a tag.'
+      operationId: createATag
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Tags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                slug:
+                  type: string
+                  description: 'Must match the regex /^[a-z0-9]+(-[a-z0-9]+)*$/. Must not be greater than 100 characters.'
+                  example: 'n'
+              required:
+                - name
+                - slug
+  '/api/v1/tags/{id}':
+    get:
+      summary: 'Show a tag.'
+      operationId: showATag
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: Stem
+                    slug: stem
+                  status_code: 200
+                  message: 'Tag retrieved successfully'
+                  succeeded: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: Stem
+                      slug:
+                        type: string
+                        example: stem
+                  status_code:
+                    type: integer
+                    example: 200
+                  message:
+                    type: string
+                    example: 'Tag retrieved successfully'
+                  succeeded:
+                    type: boolean
+                    example: true
+      tags:
+        - Tags
+      security: []
+    put:
+      summary: 'Update a tag.'
+      operationId: updateATag
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Tags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                slug:
+                  type: string
+                  description: 'Must match the regex /^[a-z0-9]+(-[a-z0-9]+)*$/. Must not be greater than 100 characters.'
+                  example: 'n'
+              required:
+                - name
+                - slug
+    delete:
+      summary: 'Delete a tag.'
+      operationId: deleteATag
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Tags
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the tag.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/institutions/{institution}/tags':
+    put:
+      summary: 'Set the tags of an institution.'
+      operationId: setTheTagsOfAnInstitution
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Tags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - architecto
+                  items:
+                    type: string
+              required:
+                - tags
+    parameters:
+      -
+        in: path
+        name: institution
+        description: 'The institution.'
+        example: 1
+        required: true
+        schema:
+          type: integer

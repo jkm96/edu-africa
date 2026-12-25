@@ -26,11 +26,16 @@ class UpdateInstitutionRequest extends FormRequest
     {
         return InstitutionRules::fields(partial: true, ignoreId: $this->institutionId()) + [
             'location_id' => ['sometimes', 'required', 'integer', 'exists:locations,id'],
+            'source_url' => ['nullable', 'url:http,https', 'max:255'],
+            'last_verified_on' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ];
     }
 
     private function institutionId(): ?int
     {
-        return Institution::findByIdOrSlug($this->route('institution'))?->id;
+        // The documentation generator reads the rules without a route.
+        $key = $this->route('institution');
+
+        return $key === null ? null : Institution::findByIdOrSlug($key)?->id;
     }
 }

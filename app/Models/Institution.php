@@ -9,6 +9,9 @@ use App\Utils\Traits\RecordsRevisions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -22,6 +25,10 @@ class Institution extends Model
         'type',
         'accreditation_status',
         'ownership_type',
+        'accreditation_body',
+        'accreditation_expires_on',
+        'source_url',
+        'last_verified_on',
         'founded_year',
         'website_url',
         'email',
@@ -45,22 +52,34 @@ class Institution extends Model
         'ownership_type' => OwnershipType::class,
     ];
 
-    public function location()
+    /**
+     * @return BelongsTo<Location, $this>
+     */
+    public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
     }
 
-    public function programs()
+    /**
+     * @return HasMany<Program, $this>
+     */
+    public function programs(): HasMany
     {
         return $this->hasMany(Program::class);
     }
 
-    public function contacts()
+    /**
+     * @return HasMany<Contact, $this>
+     */
+    public function contacts(): HasMany
     {
         return $this->hasMany(Contact::class);
     }
 
-    public function tags()
+    /**
+     * @return BelongsToMany<Tag, $this>
+     */
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
     }

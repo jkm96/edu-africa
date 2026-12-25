@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Laravel\Sanctum\PersonalAccessToken;
 
+/**
+ * @property UserRole $role
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -55,7 +59,10 @@ class User extends Authenticatable
      */
     public function hasAbility(string $ability): bool
     {
+        /** @var PersonalAccessToken|null $token */
+        $token = $this->currentAccessToken();
+
         return in_array($ability, $this->role->abilities(), true)
-            && ($this->currentAccessToken() === null || $this->tokenCan($ability));
+            && ($token === null || $token->can($ability));
     }
 }

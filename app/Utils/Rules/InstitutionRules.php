@@ -2,6 +2,7 @@
 
 namespace App\Utils\Rules;
 
+use App\Utils\Countries;
 use App\Utils\Enums\AccreditationStatus;
 use App\Utils\Enums\InstitutionType;
 use App\Utils\Enums\OwnershipType;
@@ -26,6 +27,8 @@ class InstitutionRules
             'type' => [...$required, Rule::enum(InstitutionType::class)],
             'accreditation_status' => ['nullable', Rule::enum(AccreditationStatus::class)],
             'ownership_type' => [...$required, Rule::enum(OwnershipType::class)],
+            'accreditation_body' => ['nullable', 'string', 'max:255'],
+            'accreditation_expires_on' => ['nullable', 'date_format:Y-m-d'],
             'founded_year' => ['nullable', 'integer', 'min:800', 'max:'.date('Y')],
             'website_url' => ['nullable', 'url:http,https', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
@@ -55,7 +58,7 @@ class InstitutionRules
     {
         $rules = self::fields($partial, $ignoreId) + [
             'location' => ['required', 'array'],
-            'location.country' => ['required', 'string', 'max:255'],
+            'location.country' => ['required', Rule::in(Countries::codes())],
             'location.region' => ['nullable', 'string', 'max:255'],
             'location.city' => ['nullable', 'string', 'max:255'],
             'location.postal_code' => ['nullable', 'string', 'max:50'],
@@ -66,7 +69,7 @@ class InstitutionRules
 
         if ($partial) {
             $rules['location'] = ['sometimes', 'required', 'array'];
-            $rules['location.country'] = ['required_with:location', 'string', 'max:255'];
+            $rules['location.country'] = ['required_with:location', Rule::in(Countries::codes())];
 
             return $rules;
         }

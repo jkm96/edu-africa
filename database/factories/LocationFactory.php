@@ -16,7 +16,7 @@ class LocationFactory extends Factory
     public function definition(): array
     {
         return [
-            'country' => fake()->randomElement(['Kenya', 'Ghana', 'Nigeria', 'Uganda', 'Morocco']),
+            'country' => fake()->randomElement(['KE', 'GH', 'NG', 'UG', 'MA']),
             'region' => fake()->city(),
             'city' => fake()->city(),
             'postal_code' => fake()->postcode(),

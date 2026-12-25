@@ -21,7 +21,7 @@ class InstitutionController extends Controller
     ) {}
 
     /**
-     * Display a listing of the resource.
+     * List institutions.
      */
     public function index(InstitutionQueryRequest $queryRequest)
     {
@@ -29,7 +29,9 @@ class InstitutionController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create an institution.
+     *
+     * @authenticated
      */
     public function store(CreateInstitutionRequest $request)
     {
@@ -37,7 +39,7 @@ class InstitutionController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show an institution.
      */
     public function show(string $id)
     {
@@ -45,7 +47,9 @@ class InstitutionController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update an institution.
+     *
+     * @authenticated
      */
     public function update(UpdateInstitutionRequest $request, string $id)
     {
@@ -53,7 +57,9 @@ class InstitutionController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete an institution.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {
@@ -70,6 +76,8 @@ class InstitutionController extends Controller
 
     /**
      * Restore a deleted institution and its programs.
+     *
+     * @authenticated
      */
     public function restore(string $id)
     {

@@ -37,7 +37,7 @@ class ProgramTest extends TestCase
             'name' => 'BSc Physics',
             'level' => 'nonsense',
             'mode' => 'nonsense',
-        ])->assertStatus(422)->assertJsonStructure(['data' => ['errors' => ['level', 'mode']]]);
+        ])->assertStatus(422)->assertJsonStructure(['errors' => ['level', 'mode']]);
     }
 
     public function test_it_rejects_a_duplicate_name_in_the_same_institution(): void
@@ -72,7 +72,7 @@ class ProgramTest extends TestCase
 
     public function test_a_missing_program_is_a_404(): void
     {
-        $this->getJson('/api/v1/programs/999')->assertNotFound()->assertJsonPath('message', 'Program not found');
+        $this->getJson('/api/v1/programs/999')->assertNotFound()->assertJsonPath('detail', 'Program not found');
     }
 
     public function test_it_filters_programs(): void

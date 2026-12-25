@@ -19,6 +19,9 @@ class ProcessSubmissionBatch implements ShouldQueue
 
     public int $tries = 3;
 
+    /**
+     * @param  'approve'|'reject'|'revert'  $action
+     */
     public function __construct(
         public string $batchId,
         public string $action,

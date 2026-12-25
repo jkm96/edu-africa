@@ -23,6 +23,9 @@ interface SubmissionServiceInterface
 
     public function import(ImportSubmissionsRequest $request);
 
+    /**
+     * @param  'approve'|'reject'|'revert'  $action
+     */
     public function review(Submission $submission, string $action, User $reviewer, ?string $reason = null);
 
     public function bulkReview(BulkReviewRequest $request);

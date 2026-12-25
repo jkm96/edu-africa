@@ -175,10 +175,17 @@ class SubmissionService implements SubmissionServiceInterface
             $accepted++;
         }
 
+        if ($accepted === 0) {
+            throw ValidationException::withMessages(['file' => array_map(
+                fn ($error) => "Line {$error['line']}: ".implode(' ', array_merge(...array_values($error['errors']))),
+                array_slice($errors, 0, 100)
+            ) ?: ['The file has no rows.']]);
+        }
+
         return ResponseHelpers::ConvertToJsonResponseWrapper(
-            ['batch_id' => $accepted ? $batchId : null, 'accepted' => $accepted, 'rejected' => $errors],
+            ['batch_id' => $batchId, 'accepted' => $accepted, 'rejected' => $errors],
             "{$accepted} rows accepted",
-            $accepted ? 202 : 422
+            202
         );
     }
 

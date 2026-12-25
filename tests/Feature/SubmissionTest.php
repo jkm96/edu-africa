@@ -28,7 +28,7 @@ class SubmissionTest extends TestCase
                 'name' => $name,
                 'type' => 'university',
                 'ownership_type' => 'public',
-                'location' => ['country' => 'Kenya', 'city' => 'Nairobi'],
+                'location' => ['country' => 'KE', 'city' => 'Nairobi'],
                 'programs' => [['name' => 'BSc Physics', 'level' => 'degree']],
             ],
         ], $overrides);
@@ -97,12 +97,12 @@ class SubmissionTest extends TestCase
     {
         $this->postJson('/api/v1/submissions', $this->body('X', ['data' => ['type' => 'nonsense']]))
             ->assertStatus(422)
-            ->assertJsonStructure(['data' => ['errors' => ['email', 'data.type']]]);
+            ->assertJsonStructure(['errors' => ['email', 'data.type']]);
 
         $programs = array_map(fn ($i) => ['name' => "P{$i}", 'level' => 'degree'], range(1, 51));
         $this->postJson('/api/v1/submissions', $this->body('X', ['data' => ['programs' => $programs]]))
             ->assertStatus(422)
-            ->assertJsonStructure(['data' => ['errors' => ['data.programs']]]);
+            ->assertJsonStructure(['errors' => ['data.programs']]);
     }
 
     public function test_the_submission_limit_counts_only_accepted_submissions(): void
@@ -129,7 +129,7 @@ class SubmissionTest extends TestCase
 
         $moderator = $this->actingAsRole(UserRole::MODERATOR);
         $this->postJson($url)->assertOk()->assertJsonPath('data.status', 'approved');
-        $this->postJson($url)->assertStatus(409)->assertJsonPath('message', 'Submission is approved, not pending');
+        $this->postJson($url)->assertStatus(409)->assertJsonPath('detail', 'Submission is approved, not pending');
 
         $this->assertDatabaseCount('institutions', 1);
         $institution = Institution::with('programs', 'location')->sole();
@@ -145,7 +145,7 @@ class SubmissionTest extends TestCase
     public function test_approval_reuses_a_matching_location(): void
     {
         Location::factory()->create([
-            'country' => 'Kenya', 'region' => null, 'city' => 'Nairobi', 'postal_code' => null, 'latitude' => null, 'longitude' => null,
+            'country' => 'KE', 'region' => null, 'city' => 'Nairobi', 'postal_code' => null, 'latitude' => null, 'longitude' => null,
         ]);
         $submission = $this->submitAs(UserRole::CONTRIBUTOR, $this->body());
         $this->actingAsRole(UserRole::MODERATOR);
@@ -161,7 +161,7 @@ class SubmissionTest extends TestCase
             'kind' => 'update',
             'institution' => $institution->slug,
             'source_url' => 'https://example.org',
-            'data' => ['phone' => '222', 'location' => ['country' => 'Ghana']],
+            'data' => ['phone' => '222', 'location' => ['country' => 'GH']],
         ]);
         $oldLocation = $institution->location_id;
         $this->assertSame('111', $institution->refresh()->phone);
@@ -169,7 +169,7 @@ class SubmissionTest extends TestCase
         $this->actingAsRole(UserRole::MODERATOR);
         $this->postJson("/api/v1/admin/submissions/{$submission->reference}/approve")->assertOk();
         $this->assertSame('222', $institution->refresh()->phone);
-        $this->assertSame('Ghana', $institution->location->country);
+        $this->assertSame('GH', $institution->location->country);
 
         $this->postJson("/api/v1/admin/submissions/{$submission->reference}/revert")->assertOk();
         $this->assertSame('111', $institution->refresh()->phone);
@@ -198,14 +198,14 @@ class SubmissionTest extends TestCase
         ])->assertStatus(422);
         $this->postJson('/api/v1/submissions', [
             'kind' => 'update', 'institution' => 'missing', 'data' => ['phone' => '1'],
-        ])->assertStatus(422)->assertJsonStructure(['data' => ['errors' => ['institution']]]);
+        ])->assertStatus(422)->assertJsonStructure(['errors' => ['institution']]);
     }
 
     public function test_checks_flag_what_needs_attention(): void
     {
         Institution::factory()->create([
             'name' => 'The University of Example', 'website_url' => 'https://www.known.example/',
-            'location_id' => Location::factory()->create(['country' => 'Kenya'])->id,
+            'location_id' => Location::factory()->create(['country' => 'KE'])->id,
         ]);
 
         $flags = fn (array $body) => $this->submitAs(UserRole::CONTRIBUTOR, $body)->flags;
@@ -269,9 +269,9 @@ class SubmissionTest extends TestCase
     {
         $this->actingAsRole(UserRole::PARTNER);
         $response = $this->post('/api/v1/submissions/import', ['file' => $this->csv(
-            'Alpha College,college,public,Kenya,Nakuru,https://example.org/a',
-            'Beta College,college,public,Kenya,Eldoret,',
-            'Gamma College,nonsense,public,Kenya,Thika,https://example.org/c',
+            'Alpha College,college,public,KE,Nakuru,https://example.org/a',
+            'Beta College,college,public,KE,Eldoret,',
+            'Gamma College,nonsense,public,KE,Thika,https://example.org/c',
             'too,few',
         )])->assertStatus(202)
             ->assertJsonPath('data.accepted', 2)
@@ -295,7 +295,7 @@ class SubmissionTest extends TestCase
         // The names are free again for a corrected import.
         $this->actingAsRole(UserRole::PARTNER);
         $this->post('/api/v1/submissions/import', ['file' => $this->csv(
-            'Alpha College,college,public,Kenya,Nakuru,https://example.org/a',
+            'Alpha College,college,public,KE,Nakuru,https://example.org/a',
         )])->assertJsonPath('data.accepted', 1);
         $this->assertDatabaseCount('institutions', 1);
     }
@@ -303,7 +303,7 @@ class SubmissionTest extends TestCase
     public function test_a_batch_larger_than_one_chunk_is_finished(): void
     {
         $moderator = $this->actingAsRole(UserRole::MODERATOR);
-        $rows = array_map(fn ($i) => "College Number {$i},college,public,Kenya,Nakuru,", range(1, 130));
+        $rows = array_map(fn ($i) => "College Number {$i},college,public,KE,Nakuru,", range(1, 130));
         $batch = $this->post('/api/v1/submissions/import', ['file' => $this->csv(...$rows)])->json('data.batch_id');
 
         $this->postJson('/api/v1/admin/submissions/bulk-review', [

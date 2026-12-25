@@ -1,6 +1,6 @@
 # Introduction
 
-
+Open data on educational institutions across Africa.
 
 <aside>
     <strong>Base URL</strong>: <code>http://localhost</code>

@@ -50,3 +50,4 @@ jobs:
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: composer audit --locked
       - run: vendor/bin/pint --test
+      - run: php vendor/bin/phpstan analyse --no-progress --memory-limit=1G

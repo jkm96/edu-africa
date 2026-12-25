@@ -17,7 +17,7 @@ class ProgramController extends Controller
     public function __construct(private ProgramServiceInterface $programService) {}
 
     /**
-     * Display a listing of the resource.
+     * List programs.
      */
     public function index(ProgramQueryRequest $queryRequest)
     {
@@ -25,7 +25,9 @@ class ProgramController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create a program.
+     *
+     * @authenticated
      */
     public function store(UpsertProgramRequest $request)
     {
@@ -33,7 +35,7 @@ class ProgramController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show a program.
      */
     public function show(string $id)
     {
@@ -41,7 +43,9 @@ class ProgramController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a program.
+     *
+     * @authenticated
      */
     public function update(UpsertProgramRequest $request, string $id)
     {
@@ -49,7 +53,9 @@ class ProgramController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a program.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {

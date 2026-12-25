@@ -18,9 +18,10 @@ class InstitutionService implements InstitutionServiceInterface
     public function index(InstitutionQueryRequest $queryRequest)
     {
         $filters = $queryRequest->validated();
-        $query = Institution::with('location')->orderBy('created_at', 'desc')->orderBy('id', 'desc');
+        $query = Institution::with(['location', ...$this->includes($filters)]);
 
         $this->applyInstitutionFilters($query, $filters);
+        $this->applySort($query, $filters);
 
         $institutions = $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
 
@@ -45,7 +46,7 @@ class InstitutionService implements InstitutionServiceInterface
 
     public function show(string $idOrSlug)
     {
-        $institution = Institution::findByIdOrSlugOrFail($idOrSlug)->load('location');
+        $institution = Institution::findByIdOrSlugOrFail($idOrSlug)->load('location', 'programs', 'contacts', 'tags');
 
         return ResponseHelpers::ConvertToJsonResponseWrapper(
             new InstitutionResource($institution),

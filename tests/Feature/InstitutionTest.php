@@ -45,7 +45,7 @@ class InstitutionTest extends TestCase
     {
         $this->postJson('/api/v1/institutions', $this->payload([$field => $value]))
             ->assertStatus(422)
-            ->assertJsonStructure(['data' => ['errors' => [$field]]]);
+            ->assertJsonStructure(['errors' => [$field]]);
     }
 
     public static function invalidFields(): array
@@ -67,7 +67,7 @@ class InstitutionTest extends TestCase
 
         $this->postJson('/api/v1/institutions', $this->payload())
             ->assertStatus(422)
-            ->assertJsonStructure(['data' => ['errors' => ['name']]]);
+            ->assertJsonStructure(['errors' => ['name']]);
     }
 
     public function test_it_stores_institutions_founded_before_1901(): void
@@ -113,18 +113,18 @@ class InstitutionTest extends TestCase
         foreach (['getJson', 'patchJson', 'deleteJson'] as $method) {
             $this->{$method}('/api/v1/institutions/999')
                 ->assertNotFound()
-                ->assertJsonPath('message', 'Institution not found');
+                ->assertJsonPath('detail', 'Institution not found');
         }
 
         $this->getJson('/api/v1/institutions/999/programs')
             ->assertNotFound()
-            ->assertJsonPath('message', 'Institution not found');
+            ->assertJsonPath('detail', 'Institution not found');
     }
 
     public function test_it_filters_by_type_and_location(): void
     {
-        $kenya = Location::factory()->create(['country' => 'Kenya', 'region' => 'X', 'city' => 'Nairobi']);
-        $ghana = Location::factory()->create(['country' => 'Ghana', 'region' => 'Y', 'city' => 'Accra']);
+        $kenya = Location::factory()->create(['country' => 'KE', 'region' => 'X', 'city' => 'Nairobi']);
+        $ghana = Location::factory()->create(['country' => 'GH', 'region' => 'Y', 'city' => 'Accra']);
         $match = Institution::factory()->create(['type' => 'college', 'location_id' => $kenya->id]);
         Institution::factory()->create(['type' => 'university', 'location_id' => $kenya->id]);
         Institution::factory()->create(['type' => 'college', 'location_id' => $ghana->id]);

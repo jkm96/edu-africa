@@ -2,6 +2,7 @@
 
 namespace App\Services\Location;
 
+use App\Exceptions\ApiException;
 use App\Http\Requests\Location\CreateLocationRequest;
 use App\Http\Requests\Location\LocationQueryRequest;
 use App\Http\Requests\Location\UpdateLocationRequest;
@@ -28,9 +29,10 @@ class LocationService implements LocationServiceInterface
     public function retrieveLocations(LocationQueryRequest $queryRequest)
     {
         $filters = $queryRequest->validated();
-        $query = Location::orderBy('created_at', 'desc')->orderBy('id', 'desc');
+        $query = Location::query();
 
         $this->applyLocationSearchTermFilter($query, $filters['search_term'] ?? null);
+        $this->applySort($query, $filters);
 
         $locations = $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
 
@@ -69,11 +71,7 @@ class LocationService implements LocationServiceInterface
 
         // The foreign key cascades, so deleting a used location would delete its institutions.
         if ($location->institutions()->exists()) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                null,
-                'Location is used by one or more institutions',
-                409
-            );
+            throw ApiException::conflict('Location is used by one or more institutions');
         }
 
         $location->delete();

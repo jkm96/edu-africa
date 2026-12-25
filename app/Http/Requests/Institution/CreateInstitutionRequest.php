@@ -25,6 +25,8 @@ class CreateInstitutionRequest extends FormRequest
     {
         return InstitutionRules::fields() + [
             'location_id' => ['required', 'integer', 'exists:locations,id'],
+            'source_url' => ['nullable', 'url:http,https', 'max:255'],
+            'last_verified_on' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ];
     }
 }
