@@ -184,6 +184,15 @@ class AdminPanelTest extends TestCase
             && str_contains($mail->render(), 'Closed in 1990'));
     }
 
+    public function test_the_approval_mail_fits_the_kind_of_submission(): void
+    {
+        foreach (['create' => 'Your submission was approved and is now public.', 'update' => 'Your correction was approved and your changes are now public.'] as $kind => $text) {
+            $submission = Submission::create(['kind' => $kind, 'status' => 'approved', 'payload' => ['name' => 'Lake'], 'submitter_email' => 'me@example.org']);
+
+            $this->assertStringContainsString($text, (new SubmissionReviewed($submission))->render());
+        }
+    }
+
     public function test_bulk_review_previews_first_and_leaves_flagged_items(): void
     {
         $clean = $this->submit();

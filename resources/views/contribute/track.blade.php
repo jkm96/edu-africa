@@ -8,7 +8,7 @@
     </x-ui.card>
     @if ($submission)
         <x-ui.card :title="__('Status')">
-            <p role="status" class="flex flex-wrap items-center gap-3"><x-ui.status :status="$submission->status" /> {{ __("panel.status_help.{$submission->status->value}") }}</p>
+            <p role="status" class="flex flex-wrap items-center gap-3"><x-ui.status :status="$submission->status" /> {{ __("panel.status_help.{$submission->kind->value}.{$submission->status->value}") }}</p>
             @if ($submission->rejection_reason)
                 <p class="mt-3 text-sm">{{ __('Reason:') }} {{ $submission->rejection_reason }}</p>
             @endif

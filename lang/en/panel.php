@@ -6,12 +6,22 @@ return [
         'rejected' => 'Rejected', 'reverted' => 'Undone', 'withdrawn' => 'Withdrawn',
     ],
     'status_help' => [
-        'unverified' => 'Open the link in the email we sent to confirm it.',
-        'pending' => 'A moderator will review it.',
-        'approved' => 'It is now public.',
-        'rejected' => 'It was not published.',
-        'reverted' => 'It was published, then taken back.',
-        'withdrawn' => 'The sender took it back.',
+        'create' => [
+            'unverified' => 'Open the link in the email we sent to confirm it.',
+            'pending' => 'A moderator will review it.',
+            'approved' => 'It is now public.',
+            'rejected' => 'It was not published.',
+            'reverted' => 'It was published, then taken back.',
+            'withdrawn' => 'The sender took it back.',
+        ],
+        'update' => [
+            'unverified' => 'Open the link in the email we sent to confirm it.',
+            'pending' => 'A moderator will review it.',
+            'approved' => "The institution's page now shows your changes.",
+            'rejected' => 'Your changes were not published.',
+            'reverted' => 'Your changes were published, then taken back.',
+            'withdrawn' => 'The sender took it back.',
+        ],
     ],
     'outcome' => [
         'approved' => 'Approved', 'rejected' => 'Rejected', 'would_approve' => 'Will be approved',
