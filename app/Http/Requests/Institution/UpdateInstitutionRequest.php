@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Institution;
 
+use App\Models\Institution;
+use App\Utils\Rules\InstitutionRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,17 +24,18 @@ class UpdateInstitutionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => ['sometimes', 'string', 'max:255'],
-            'type' => ['sometimes', 'string'],
-            'accreditation_status' => ['sometimes', 'string'],
-            'ownership_type' => ['sometimes', 'string'],
-            'founded_year' => ['sometimes', 'integer', 'min:1000', 'max:' . date('Y')],
-            'website_url' => ['sometimes', 'nullable', 'url'],
-            'email' => ['sometimes', 'nullable', 'email'],
-            'phone' => ['sometimes', 'nullable', 'string'],
-            'logo_url' => ['sometimes', 'nullable', 'url'],
-            'location_id' => ['sometimes', 'exists:locations,id']
+        return InstitutionRules::fields(partial: true, ignoreId: $this->institutionId()) + [
+            'location_id' => ['sometimes', 'required', 'integer', 'exists:locations,id'],
+            'source_url' => ['nullable', 'url:http,https', 'max:255'],
+            'last_verified_on' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ];
+    }
+
+    private function institutionId(): ?int
+    {
+        // The documentation generator reads the rules without a route.
+        $key = $this->route('institution');
+
+        return $key === null ? null : Institution::findByIdOrSlug($key)?->id;
     }
 }

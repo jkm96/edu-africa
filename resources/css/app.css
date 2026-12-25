@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Served from our own address: the panels' security policy blocks outside fonts. */
+@import '@fontsource-variable/instrument-sans';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,6 +8,72 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Colour names follow the gaturu-ui kit; the values swap in dark mode. */
+@theme {
+    --color-primary: #1f6b45;
+    --color-primary-hover: #17543a;
+    --color-primary-soft: #e6f2ea;
+    --color-background-base: #f8f8f6;
+    --color-background-surface: #ffffff;
+    --color-background-elevated: #ebe9e6;
+    --color-background-success: #dcefdf;
+    --color-background-danger: #fbe0e0;
+    --color-background-warning: #faecc0;
+    --color-text-primary: #1c1917;
+    --color-text-muted: #57534e;
+    --color-text-success: #1d5a34;
+    --color-text-danger: #a3123a;
+    --color-text-warning: #7a4a05;
+    --color-on-primary: #ffffff;
+    --color-border-primary: #e2dfdc;
+    --color-border-field: #8a837d;
+    /* Charts only. Checked for colour blindness against both surfaces. */
+    --color-series-1: #2f8f5f;
+    --color-series-2: #2a78d6;
+    --shadow-card: 0 1px 2px rgb(28 25 23 / 0.05), 0 1px 3px rgb(28 25 23 / 0.04);
+    --radius-card: 0.875rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .panel {
+        color-scheme: dark;
+        --color-primary: #7cc79a;
+        --color-primary-hover: #9ad6b2;
+        --color-primary-soft: #1b3224;
+        --color-background-base: #0c0a09;
+        --color-background-surface: #1c1917;
+        --color-background-elevated: #2b2725;
+        --color-background-success: #16351f;
+        --color-background-danger: #471420;
+        --color-background-warning: #42290a;
+        --color-text-primary: #fafaf9;
+        --color-text-muted: #b5aea9;
+        --color-text-success: #93d6a8;
+        --color-text-danger: #fda4b4;
+        --color-text-warning: #f8d264;
+        --color-on-primary: #0c1a12;
+        --color-border-primary: #44403c;
+        --color-border-field: #8a837d;
+        --color-series-1: #3f9d6b;
+        --color-series-2: #3987e5;
+    }
+}
+
+.panel :is(a, button, input, select, textarea, summary, [tabindex='0']):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel * {
+        transition-duration: 0s !important;
+    }
 }

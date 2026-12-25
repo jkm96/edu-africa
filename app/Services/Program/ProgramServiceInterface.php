@@ -2,14 +2,21 @@
 
 namespace App\Services\Program;
 
-use App\Http\Requests\Program\UpsertProgramRequest;
-use App\Http\Requests\Program\ProgramQueryRequest;
+use App\Support\ServiceResponse;
 
 interface ProgramServiceInterface
 {
-    public function index(ProgramQueryRequest $queryRequest);
-    public function store(UpsertProgramRequest $request);
-    public function show($id);
-    public function update(UpsertProgramRequest $request, $id);
-    public function destroy($id);
+    /** data: LengthAwarePaginator<Program> */
+    public function index(array $filters): ServiceResponse;
+
+    /** data: Program */
+    public function store(array $data): ServiceResponse;
+
+    /** data: Program with its institution loaded */
+    public function show(string $idOrSlug): ServiceResponse;
+
+    /** data: Program */
+    public function update(array $data, string $idOrSlug): ServiceResponse;
+
+    public function destroy(string $idOrSlug): ServiceResponse;
 }

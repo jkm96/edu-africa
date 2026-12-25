@@ -2,159 +2,79 @@
 
 namespace App\Services\Program;
 
-use App\Http\Requests\Program\UpsertProgramRequest;
-use App\Http\Requests\Program\ProgramQueryRequest;
-use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
 use App\Models\Program;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
 
-class ProgramService implements ProgramServiceInterface
+class ProgramService extends BaseService implements ProgramServiceInterface
 {
     use RecordFilterTrait;
 
-    public function index(ProgramQueryRequest $queryRequest)
+    public function index(array $filters): ServiceResponse
     {
-        $query = Program::query();
+        return $this->execute(function () use ($filters) {
+            $query = Program::visible()->with($this->includes($filters));
 
-        $filters = $queryRequest->validated();
+            $this->applyProgramFilters($query, $filters);
+            $this->applySort($query, $filters);
 
-        $this->applyProgramFilters($query, $filters);
+            return $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
+        }, 'Unable to retrieve programs', 'Programs retrieved successfully');
+    }
 
-        $pageSize = $filters['page_size'] ?? 10;
-        $currentPage = $filters['page_number'] ?? 1;
-        $programs = $query->paginate($pageSize, ['*'], 'page', $currentPage);
+    public function store(array $data): ServiceResponse
+    {
+        return $this->execute(function () use ($data) {
+            $institution = Institution::findByIdOrSlugOrFail($data['institution_id']);
+            $this->ensureNameIsFree($institution, $data['name']);
 
-        return ResponseHelpers::ConvertToPagedJsonResponseWrapper(
-            ProgramResource::collection($programs->items()),
-            'Programs retrieved successfully',
-            200,
-            $programs
+            return Program::create(['institution_id' => $institution->id] + $data);
+        }, 'Unable to create the program', 'Program created successfully');
+    }
+
+    public function show(string $idOrSlug): ServiceResponse
+    {
+        return $this->execute(
+            fn () => Program::findByIdOrSlugOrFail($idOrSlug)->load('institution'),
+            'Unable to retrieve the program',
+            'Program retrieved successfully'
         );
     }
 
-    public function store(UpsertProgramRequest $request)
+    public function update(array $data, string $idOrSlug): ServiceResponse
     {
-        $createData = $request->validated();
+        return $this->execute(function () use ($data, $idOrSlug) {
+            $program = Program::findByIdOrSlugOrFail($idOrSlug);
+            $institution = Institution::findByIdOrSlugOrFail($data['institution_id'] ?? $program->institution_id);
+            $this->ensureNameIsFree($institution, $data['name'] ?? $program->name, $program);
 
-        $institutionIdOrSlug = $createData['institution_id'];
-        $institution = $this->checkIfInstitutionExists($institutionIdOrSlug);
-        $createData['institution_id'] = $institution->id;
+            $program->update(['institution_id' => $institution->id] + $data);
 
-        // Uniqueness check based on resolved institution ID
-        $exists = Program::where('institution_id', $institution->id)
-            ->whereRaw('LOWER(name) = ?', [strtolower($createData['name'])])
+            return $program;
+        }, 'Unable to update the program', 'Program updated successfully');
+    }
+
+    public function destroy(string $idOrSlug): ServiceResponse
+    {
+        return $this->execute(function () use ($idOrSlug) {
+            Program::findByIdOrSlugOrFail($idOrSlug)->delete();
+        }, 'Unable to delete the program', 'Program deleted successfully');
+    }
+
+    private function ensureNameIsFree(Institution $institution, string $name, ?Program $except = null): void
+    {
+        $taken = $institution->programs()
+            ->whereRaw('LOWER(name) = ?', [mb_strtolower($name)])
+            ->when($except, fn ($query) => $query->whereKeyNot($except->id))
             ->exists();
 
-        if ($exists) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                [
-                    'error' => 'The program name already exists in this institution.',
-                    'institution_name' => $institution->name
-                ],
-                'Validation failed',
-                422
-            );
+        if ($taken) {
+            throw ValidationException::withMessages([
+                'name' => 'The program name already exists in this institution.',
+            ]);
         }
-
-        $program = Program::create($createData);
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new ProgramResource($program),
-            'Program created successfully',
-            201
-        );
-    }
-
-    public function show($id)
-    {
-        $program = $this->getProgram($id);
-        $program->load('institution');
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new ProgramResource($program),
-            'Program retrieved successfully',
-            200
-        );
-    }
-
-    public function update(UpsertProgramRequest $request, $id)
-    {
-        $program = $this->getProgram($id);
-
-        $updateRequest = $request->validated();
-        $institution = $this->checkIfInstitutionExists($updateRequest['institution_id']);
-        $updateRequest['institution_id'] = $institution->id;
-
-        $exists = Program::where('institution_id', $institution->id)
-            ->whereRaw('LOWER(name) = ?', [strtolower($updateRequest['name'])])
-            ->where('id', '!=', $program->id)
-            ->exists();
-
-        if ($exists) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                [
-                    'error' => 'The program name already exists in this institution.',
-                    'institution_name' => $institution->name
-                ],
-                'Validation failed',
-                422
-            );
-        }
-
-        $program->update($updateRequest);
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            new ProgramResource($program),
-            'Program updated successfully',
-            200
-        );
-    }
-
-    public function destroy($id)
-    {
-        $program = $this->getProgram($id);
-        $program->delete();
-
-        return ResponseHelpers::ConvertToJsonResponseWrapper(
-            null,
-            'Program deleted successfully',
-            204
-        );
-    }
-
-    /**
-     * @param mixed $institutionIdOrSlug
-     * @return mixed
-     */
-    public function checkIfInstitutionExists($institutionIdOrSlug)
-    {
-        $institution = is_numeric($institutionIdOrSlug)
-            ? Institution::find((int)$institutionIdOrSlug)
-            : Institution::where('slug', $institutionIdOrSlug)->first();
-
-        if (empty($institution))
-            throw new ModelNotFoundException("Institution not found");
-
-        return $institution;
-    }
-
-    /**
-     * @param $id
-     * @return mixed
-     */
-    public function getProgram($id)
-    {
-        $program = is_numeric($id)
-            ? Program::find((int)$id)
-            : Program::where('slug', $id)->first();
-
-        if (empty($program))
-            throw new ModelNotFoundException("Program not found");
-
-        return $program;
     }
 }
-

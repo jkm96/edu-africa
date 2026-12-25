@@ -7,13 +7,16 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "laravel/fortify": "^1.45",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "livewire/livewire": "^3.8.12"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
         "knuckleswtf/scribe": "^5.1",
+        "larastan/larastan": "^3.16",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",
@@ -48,6 +51,10 @@
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
+        ],
+        "docs": [
+            "@php artisan scribe:generate",
+            "@php -r \"is_dir('docs') || mkdir('docs'); copy('storage/app/private/scribe/openapi.yaml', 'docs/openapi.yaml');\""
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

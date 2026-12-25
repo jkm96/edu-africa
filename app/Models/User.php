@@ -2,18 +2,26 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Utils\Enums\UserRole;
+use App\Utils\Traits\HasAccess;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * A contributor or partner. They sign in with an emailed link, on the web guard.
+ *
+ * @property UserRole $role
+ */
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    /** @use HasFactory<UserFactory> */
+    use HasAccess, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * The role and the security columns are deliberately not mass assignable.
      *
      * @var list<string>
      */
@@ -33,16 +41,27 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['role' => 'contributor', 'session_version' => 0];
+
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'disabled_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
+    }
+
+    /**
+     * @return HasMany<Submission, $this>
+     */
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
     }
 }

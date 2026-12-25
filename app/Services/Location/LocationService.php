@@ -2,59 +2,68 @@
 
 namespace App\Services\Location;
 
-use App\Http\Requests\Location\CreateLocationRequest;
-use App\Http\Requests\Location\LocationQueryRequest;
-use App\Http\Resources\LocationResource;
+use App\Exceptions\ApiException;
 use App\Models\Location;
-use App\Utils\Helpers\ModelCrudHelpers;
-use App\Utils\Helpers\ResponseHelpers;
+use App\Support\BaseService;
+use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
-use Exception;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-class LocationService implements LocationServiceInterface
+class LocationService extends BaseService implements LocationServiceInterface
 {
     use RecordFilterTrait;
 
-    public function store(CreateLocationRequest $createLocationRequest)
+    public function index(array $filters): ServiceResponse
     {
-        try {
-            $location = Location::create($createLocationRequest->validated());
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                new LocationResource($location),
-                'Location added successfully',
-                201
-            );
-        } catch (ModelNotFoundException $e) {
-            return ModelCrudHelpers::itemNotFoundError($e);
-        } catch (Exception $e) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                ['error' => $e->getMessage()],
-                'Error creating location ',
-                500
-            );
-        }
+        return $this->execute(function () use ($filters) {
+            $query = Location::query();
+
+            $this->applyLocationSearchTermFilter($query, $filters['search_term'] ?? null);
+            $this->applySort($query, $filters);
+
+            return $query->paginate($filters['page_size'] ?? 10, ['*'], 'page', $filters['page_number'] ?? 1);
+        }, 'Unable to retrieve locations', 'Locations retrieved successfully');
     }
 
-    public function retrieveLocations(LocationQueryRequest $queryRequest)
+    public function store(array $data): ServiceResponse
     {
-        try {
-            $query = Location::orderBy('created_at', 'desc');
+        return $this->execute(
+            fn () => Location::create($data),
+            'Unable to create the location',
+            'Location added successfully'
+        );
+    }
 
-            $this->applyLocationSearchTermFilter($query, $queryRequest['search_term'] ?? null);
-            $locations = $query->get();
+    public function show(string $id): ServiceResponse
+    {
+        return $this->execute(
+            fn () => Location::findOrFail($id),
+            'Unable to retrieve the location',
+            'Location retrieved successfully'
+        );
+    }
 
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                LocationResource::collection($locations),
-                'Locations retrieved successfully',
-                200
-            );
-        } catch (Exception $e) {
-            return ResponseHelpers::ConvertToJsonResponseWrapper(
-                ['error' => $e->getMessage()],
-                'Error retrieving locations',
-                500
-            );
-        }
+    public function update(array $data, string $id): ServiceResponse
+    {
+        return $this->execute(function () use ($data, $id) {
+            $location = Location::findOrFail($id);
+            $location->update($data);
+
+            return $location;
+        }, 'Unable to update the location', 'Location updated successfully');
+    }
+
+    public function destroy(string $id): ServiceResponse
+    {
+        return $this->execute(function () use ($id) {
+            $location = Location::findOrFail($id);
+
+            // The foreign key cascades, so deleting a used location would delete its institutions,
+            // including soft-deleted ones that could still be restored.
+            if ($location->institutions()->withTrashed()->exists()) {
+                throw ApiException::conflict('Location is used by one or more institutions');
+            }
+
+            $location->delete();
+        }, 'Unable to delete the location', 'Location deleted successfully');
     }
 }

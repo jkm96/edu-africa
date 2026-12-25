@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Institution;
 
+use App\Utils\Rules\InstitutionRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,17 +23,10 @@ class CreateInstitutionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:255'],
-            'type' => ['nullable', 'string', 'max:100'],
-            'accreditation_status' => ['nullable', 'string', 'max:100'],
-            'ownership_type' => ['nullable', 'string', 'max:100'],
-            'founded_year' => ['nullable', 'integer', 'min:1000', 'max:' . date('Y')],
-            'website_url' => ['nullable', 'url'],
-            'email' => ['nullable', 'email'],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'logo_url' => ['nullable', 'url'],
-            'location_id' => ['required', 'exists:locations,id']
+        return InstitutionRules::fields() + [
+            'location_id' => ['required', 'integer', 'exists:locations,id'],
+            'source_url' => ['nullable', 'url:http,https', 'max:255'],
+            'last_verified_on' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ];
     }
 }

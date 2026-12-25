@@ -5,13 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Institution\CreateInstitutionRequest;
 use App\Http\Requests\Institution\InstitutionQueryRequest;
-use App\Http\Requests\Institution\SubmitInstitutionRequest;
 use App\Http\Requests\Institution\UpdateInstitutionRequest;
-use App\Http\Requests\Location\CreateLocationRequest;
 use App\Http\Resources\InstitutionResource;
+use App\Http\Resources\ProgramResource;
 use App\Models\Institution;
 use App\Services\Institution\InstitutionServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Institutions
@@ -25,52 +23,49 @@ class InstitutionController extends Controller
     ) {}
 
     /**
-     * Display a listing of the resource.
+     * List institutions.
      */
     public function index(InstitutionQueryRequest $queryRequest)
     {
-        return $this->institutionService->index($queryRequest);
+        return $this->respond($this->institutionService->index($queryRequest->validated()), InstitutionResource::class);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create an institution.
+     *
+     * @authenticated
      */
     public function store(CreateInstitutionRequest $request)
     {
-        return $this->institutionService->store($request);
+        return $this->respond($this->institutionService->store($request->validated()), InstitutionResource::class, 201);
     }
 
     /**
-     * Allows one to submit institution creation request alongside
-     * location and a list of programs
-     */
-    public function submit(SubmitInstitutionRequest $request)
-    {
-        return $this->institutionService->submit($request);
-    }
-
-    /**
-     * Display the specified resource.
+     * Show an institution.
      */
     public function show(string $id)
     {
-        return $this->institutionService->show($id);
+        return $this->respond($this->institutionService->show($id), InstitutionResource::class);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update an institution.
+     *
+     * @authenticated
      */
     public function update(UpdateInstitutionRequest $request, string $id)
     {
-        return $this->institutionService->update($request,$id);
+        return $this->respond($this->institutionService->update($request->validated(), $id), InstitutionResource::class);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete an institution.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {
-        return $this->institutionService->delete($id);
+        return $this->respond($this->institutionService->delete($id));
     }
 
     /**
@@ -78,6 +73,16 @@ class InstitutionController extends Controller
      */
     public function programs(string $id)
     {
-        return $this->institutionService->programs($id);
+        return $this->respond($this->institutionService->programs($id), ProgramResource::class);
+    }
+
+    /**
+     * Restore a deleted institution and its programs.
+     *
+     * @authenticated
+     */
+    public function restore(int $id)
+    {
+        return $this->respond($this->institutionService->restore($id), InstitutionResource::class);
     }
 }

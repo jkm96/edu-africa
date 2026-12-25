@@ -3,7 +3,10 @@
 namespace App\Http\Requests\Program;
 
 use App\Http\Requests\Shared\BaseQueryRequest;
+use App\Utils\Enums\ProgramLevel;
+use App\Utils\Enums\ProgramMode;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Validation\Rule;
 
 class ProgramQueryRequest extends BaseQueryRequest
 {
@@ -22,10 +25,10 @@ class ProgramQueryRequest extends BaseQueryRequest
      */
     public function rules(): array
     {
-        return $this->commonRules() + [
-                'institution' => ['nullable', 'string'],
-                'level' => ['nullable', 'string'],
-                'mode' => ['nullable', 'string'],
-            ];
+        return $this->commonRules(['name', 'tuition_fee', 'created_at', 'updated_at'], ['institution']) + [
+            'institution' => ['nullable', 'string', 'max:255'],
+            'level' => ['nullable', Rule::enum(ProgramLevel::class)],
+            'mode' => ['nullable', Rule::enum(ProgramMode::class)],
+        ];
     }
 }

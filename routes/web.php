@@ -1,7 +1,77 @@
 <?php
 
+use App\Http\Controllers\ConfirmSubmissionController;
+use App\Http\Controllers\ContributeController;
+use App\Http\Controllers\SignInController;
+use App\Livewire\Admin;
+use App\Livewire\Contribute;
+use App\Services\Admin\DashboardStats;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Public pages. Signed-in staff are sent to the admin panel; /docs does the same (see config/scribe.php).
+Route::get('/', function (DashboardStats $stats) {
+    return view('welcome', ['catalogue' => Cache::remember('homepage.catalogue', 300, $stats->catalogue(...))]);
+})->middleware(['panel', 'not-staff'])->name('home');
+
+Route::middleware(['panel', 'not-staff', 'signed:relative', 'throttle:30,1'])->group(function () {
+    Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');
+    Route::post('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'store']);
+});
+
+// Submission panel
+Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(function () {
+    Route::middleware(['not-staff', 'throttle:30,1'])->controller(SignInController::class)->group(function () {
+        Route::get('sign-in', 'create')->name('sign-in');
+        Route::post('sign-in', 'store');
+        Route::get('sign-in/{token}', 'confirm')->name('sign-in.confirm');
+        Route::post('sign-in/{token}', 'login');
+    });
+    Route::post('sign-out', [SignInController::class, 'destroy'])->name('sign-out');
+
+    Route::middleware('not-staff')->group(function () {
+        Route::get('/', Contribute\Find::class)->name('home');
+        Route::get('new', Contribute\Submit::class)->name('create');
+        Route::get('correct/{institution:slug}', Contribute\Submit::class)->name('correct');
+        Route::get('track', [ContributeController::class, 'track'])->middleware('throttle:track')->name('track');
+        Route::get('mine', Contribute\Mine::class)->middleware('auth:web')->name('mine');
+
+        Route::middleware(['auth:web', 'can:import'])->controller(ContributeController::class)->group(function () {
+            Route::get('import', 'import')->name('import');
+            Route::post('import', 'storeImport')->middleware('throttle:10,1');
+            Route::get('import/template', 'template')->name('import.template');
+        });
+    });
+});
+
+// Admin panel. Fortify adds the sign-in pages.
+Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('invitation/{admin}', [SignInController::class, 'invitation'])->middleware(['signed:relative', 'throttle:10,1'])->name('invitation');
+    Route::middleware(['auth:admin', 'password.confirm'])->group(function () {
+        Route::view('two-factor', 'auth.two-factor')->name('two-factor');
+        Route::get('two-factor/recovery-codes', [SignInController::class, 'recoveryCodes'])->name('two-factor.codes');
+    });
+
+    Route::middleware('staff')->group(function () {
+        Route::get('/', Admin\Dashboard::class)->name('dashboard');
+        Route::get('submissions', Admin\Queue::class)->name('queue');
+        Route::get('submissions/{submission}', Admin\SubmissionPage::class)->name('submission');
+        Route::get('batches', Admin\Batches::class)->name('batches');
+        Route::get('batches/{batch}', Admin\BatchPage::class)->whereUlid('batch')->name('batch');
+        Route::get('institutions', Admin\Institutions::class)->name('institutions');
+        Route::get('institutions/new', Admin\InstitutionCreate::class)->name('institution.create');
+        Route::get('institutions/{institution}', Admin\InstitutionPage::class)->name('institution');
+        Route::controller(ContributeController::class)->group(function () {
+            Route::get('import', 'import')->name('import');
+            Route::post('import', 'storeImport')->middleware('throttle:10,1');
+            Route::get('import/template', 'template')->name('import.template');
+        });
+        Route::get('tags', Admin\Tags::class)->name('tags');
+        Route::get('profile', Admin\Profile::class)->name('profile');
+        Route::middleware('password.confirm:password.confirm,1800')->group(function () {
+            Route::get('users', Admin\Team::class)->name('team');
+            Route::get('users/contributors', Admin\Contributors::class)->name('contributors');
+            Route::get('users/senders', Admin\Senders::class)->name('senders');
+        });
+    });
 });

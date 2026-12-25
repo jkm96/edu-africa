@@ -6,273 +6,305 @@ description: |-
   APIs for managing institutions
 endpoints:
   -
+    custom: []
     httpMethods:
       - GET
-    uri: api/institutions
+    uri: api/v1/institutions
     metadata:
+      custom: []
       groupName: Institutions
       groupDescription: |-
 
         APIs for managing institutions
       subgroup: ''
       subgroupDescription: ''
-      title: 'Display a listing of the resource.'
+      title: 'List institutions.'
       description: ''
       authenticated: false
-      custom: []
+      deprecated: false
     headers:
       Content-Type: application/json
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
+    queryParameters:
       page_size:
+        custom: []
         name: page_size
-        description: 'Must be at least 1.'
+        description: 'Items per page, at most 100. Must be at least 1. Must not be greater than 100.'
         required: false
-        example: 16
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
-        custom: []
+        deprecated: false
       page_number:
+        custom: []
         name: page_number
-        description: 'Must be at least 1.'
+        description: 'Page to return. Must be at least 1.'
         required: false
-        example: 22
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
+        deprecated: false
+      sort:
         custom: []
-      order_by:
-        name: order_by
-        description: ''
+        name: sort
+        description: 'Field to sort by. Put a minus in front for descending order.'
         required: false
-        example: architecto
+        example: '-updated_at'
+        type: string
+        enumValues:
+          - name
+          - founded_year
+          - created_at
+          - updated_at
+          - '-name'
+          - '-founded_year'
+          - '-created_at'
+          - '-updated_at'
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      updated_since:
+        custom: []
+        name: updated_since
+        description: 'Only records changed at or after this time. Deleted records are not reported. Must be a valid date.'
+        required: false
+        example: '2025-01-01T00:00:00Z'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
+        deprecated: false
+      include:
         custom: []
+        name: include
+        description: 'Related data to add, separated by commas. Must match the regex /^(programs|contacts|tags)(,(programs|contacts|tags))*$/.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
       search_term:
+        custom: []
         name: search_term
-        description: ''
+        description: 'Text to search for. Must not be greater than 255 characters.'
         required: false
         example: null
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
-        custom: []
+        deprecated: false
       location:
+        custom: []
         name: location
-        description: ''
+        description: 'Text to find in the country, region or city. Must not be greater than 255 characters.'
         required: false
-        example: architecto
+        example: null
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
+        deprecated: false
+      country:
         custom: []
+        name: country
+        description: 'ISO 3166-1 alpha-2 code. See /api/v1/countries.'
+        required: false
+        example: KE
+        type: string
+        enumValues:
+          - DZ
+          - AO
+          - BJ
+          - BW
+          - BF
+          - BI
+          - CV
+          - CM
+          - CF
+          - TD
+          - KM
+          - CG
+          - CD
+          - CI
+          - DJ
+          - EG
+          - GQ
+          - ER
+          - SZ
+          - ET
+          - GA
+          - GM
+          - GH
+          - GN
+          - GW
+          - KE
+          - LS
+          - LR
+          - LY
+          - MG
+          - MW
+          - ML
+          - MR
+          - MU
+          - MA
+          - MZ
+          - NA
+          - NE
+          - NG
+          - RW
+          - ST
+          - SN
+          - SC
+          - SL
+          - SO
+          - ZA
+          - SS
+          - SD
+          - TZ
+          - TG
+          - TN
+          - UG
+          - EH
+          - ZM
+          - ZW
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      region:
+        custom: []
+        name: region
+        description: 'Exact region. Must not be greater than 255 characters.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      city:
+        custom: []
+        name: city
+        description: 'Exact city. Must not be greater than 255 characters.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
       type:
+        custom: []
         name: type
-        description: ''
+        description: 'See /api/v1/reference.'
         required: false
-        example: architecto
+        example: null
+        type: string
+        enumValues:
+          - university
+          - college
+          - high_school
+          - vocational
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ownership_type:
+        custom: []
+        name: ownership_type
+        description: 'See /api/v1/reference.'
+        required: false
+        example: null
+        type: string
+        enumValues:
+          - public
+          - private
+          - religious
+          - ngo
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      accreditation_status:
+        custom: []
+        name: accreditation_status
+        description: 'See /api/v1/reference.'
+        required: false
+        example: null
+        type: string
+        enumValues:
+          - accredited
+          - unaccredited
+          - unknown
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      tag:
+        custom: []
+        name: tag
+        description: 'Slug of a tag. Must not be greater than 100 characters.'
+        required: false
+        example: null
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
-        custom: []
-    cleanBodyParameters:
-      page_size: 16
-      page_number: 22
-      order_by: architecto
-      location: architecto
-      type: architecto
+        deprecated: false
+    cleanQueryParameters:
+      page_size: 10
+      page_number: 1
+      sort: '-updated_at'
+      updated_since: '2025-01-01T00:00:00Z'
+      country: KE
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
+        custom: []
         status: 200
-        content: '{"data":{"paging_meta_data":{"current_page":22,"total_pages":1,"page_size":16,"total_count":2,"last_page":1,"from":null,"to":null},"data":[]},"status_code":200,"message":"Institutions retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Institutions retrieved successfully","data":[{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df8d01d0b8","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T05:02:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":1,"from":1,"to":1}}}'
         headers:
-          cache-control: 'no-cache, private'
+          cache-control: 'max-age=60, public'
           content-type: application/json
+          x-ratelimit-limit: '60'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
-        custom: []
     responseFields: []
     auth: []
     controller: null
     method: null
     route: null
-    custom: []
   -
-    httpMethods:
-      - POST
-    uri: api/institutions
-    metadata:
-      groupName: Institutions
-      groupDescription: |-
-
-        APIs for managing institutions
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Store a newly created resource in storage.'
-      description: ''
-      authenticated: false
-      custom: []
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      name:
-        name: name
-        description: 'Must not be greater than 255 characters.'
-        required: true
-        example: b
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      type:
-        name: type
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: 'n'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      accreditation_status:
-        name: accreditation_status
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: g
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      ownership_type:
-        name: ownership_type
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: z
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      founded_year:
-        name: founded_year
-        description: 'Must be at least 1000. Must not be greater than 2025.'
-        required: false
-        example: 17
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      website_url:
-        name: website_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      email:
-        name: email
-        description: 'Must be a valid email address.'
-        required: false
-        example: lexus42@example.com
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      phone:
-        name: phone
-        description: 'Must not be greater than 20 characters.'
-        required: false
-        example: myuwpwlvqwrsitcp
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      logo_url:
-        name: logo_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'http://koch.biz/aut-dolores-enim-non-facere-tempora-ex-voluptatem.html'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location_id:
-        name: location_id
-        description: 'The <code>id</code> of an existing record in the locations table.'
-        required: true
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-    cleanBodyParameters:
-      name: b
-      type: 'n'
-      accreditation_status: g
-      ownership_type: z
-      founded_year: 17
-      website_url: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
-      email: lexus42@example.com
-      phone: myuwpwlvqwrsitcp
-      logo_url: 'http://koch.biz/aut-dolores-enim-non-facere-tempora-ex-voluptatem.html'
-      location_id: architecto
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
     custom: []
-  -
     httpMethods:
       - GET
-    uri: 'api/institutions/{id}'
+    uri: 'api/v1/institutions/{id}'
     metadata:
+      custom: []
       groupName: Institutions
       groupDescription: |-
 
         APIs for managing institutions
       subgroup: ''
       subgroupDescription: ''
-      title: 'Display the specified resource.'
+      title: 'Show an institution.'
       description: ''
       authenticated: false
-      custom: []
+      deprecated: false
     headers:
       Content-Type: application/json
       Accept: application/json
     urlParameters:
       id:
+        custom: []
         name: id
         description: 'The ID of the institution.'
         required: true
@@ -281,7 +313,7 @@ endpoints:
         enumValues: []
         exampleWasSpecified: false
         nullable: false
-        custom: []
+        deprecated: false
     cleanUrlParameters:
       id: 1
     queryParameters: []
@@ -291,553 +323,28 @@ endpoints:
     fileParameters: []
     responses:
       -
-        status: 201
-        content: '{"data":{"id":1,"name":"Jomo Kenyatta University of Agriculture and Technology","slug":"jomo-kenyatta-university-of-agriculture-and-technology-67fbc01189379","type":"university","accreditation_status":"accredited","ownership_type":"public","founded_year":"1975","website_url":"http:\/\/www.okon.com\/accusantium-harum-mollitia-modi-deserunt-aut-ab","email":"breitenberg.gilbert@example.com","phone":null,"logo_url":"http:\/\/smitham.com\/enim-non-facere-tempora-ex-voluptatem-laboriosam-praesentium","location_id":1,"latitude":"-50.0000000","longitude":"-160.0000000","location":{"id":1,"country":"Kenya","region":"Kiambu","city":"Juja","postal_code":"20100","latitude":"-50.0000000","longitude":"-160.0000000","timezone":"Africa\/Nairobi"}},"status_code":201,"message":"Institution retrieved successfully","succeeded":false}'
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Institution retrieved successfully","data":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df8d01d0b8","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T05:02:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"programs":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z"}],"contacts":[],"tags":[{"id":1,"name":"Stem","slug":"stem"}]},"errors":null,"meta":[]}'
         headers:
-          cache-control: 'no-cache, private'
+          cache-control: 'max-age=60, public'
           content-type: application/json
+          x-ratelimit-limit: '60'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
-        custom: []
     responseFields: []
     auth: []
     controller: null
     method: null
     route: null
-    custom: []
   -
-    httpMethods:
-      - PUT
-      - PATCH
-    uri: 'api/institutions/{id}'
-    metadata:
-      groupName: Institutions
-      groupDescription: |-
-
-        APIs for managing institutions
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Update the specified resource in storage.'
-      description: ''
-      authenticated: false
-      custom: []
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters:
-      id:
-        name: id
-        description: 'The ID of the institution.'
-        required: true
-        example: 1
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-    cleanUrlParameters:
-      id: 1
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      name:
-        name: name
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: b
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      type:
-        name: type
-        description: ''
-        required: false
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      accreditation_status:
-        name: accreditation_status
-        description: ''
-        required: false
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      ownership_type:
-        name: ownership_type
-        description: ''
-        required: false
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      founded_year:
-        name: founded_year
-        description: 'Must be at least 1000. Must not be greater than 2025.'
-        required: false
-        example: 22
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      website_url:
-        name: website_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      email:
-        name: email
-        description: 'Must be a valid email address.'
-        required: false
-        example: lafayette.considine@example.com
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      phone:
-        name: phone
-        description: ''
-        required: false
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      logo_url:
-        name: logo_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'http://bailey.com/'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location_id:
-        name: location_id
-        description: 'The <code>id</code> of an existing record in the locations table.'
-        required: false
-        example: null
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-    cleanBodyParameters:
-      name: b
-      type: architecto
-      accreditation_status: architecto
-      ownership_type: architecto
-      founded_year: 22
-      website_url: 'http://crooks.biz/et-fugiat-sunt-nihil-accusantium'
-      email: lafayette.considine@example.com
-      phone: architecto
-      logo_url: 'http://bailey.com/'
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
     custom: []
-  -
-    httpMethods:
-      - DELETE
-    uri: 'api/institutions/{id}'
-    metadata:
-      groupName: Institutions
-      groupDescription: |-
-
-        APIs for managing institutions
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Remove the specified resource from storage.'
-      description: ''
-      authenticated: false
-      custom: []
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters:
-      id:
-        name: id
-        description: 'The ID of the institution.'
-        required: true
-        example: 1
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-    cleanUrlParameters:
-      id: 1
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-    custom: []
-  -
-    httpMethods:
-      - POST
-    uri: api/institutions/submit
-    metadata:
-      groupName: Institutions
-      groupDescription: |-
-
-        APIs for managing institutions
-      subgroup: ''
-      subgroupDescription: ''
-      title: |-
-        Allows one to submit institution creation request alongside
-        location and a list of programs
-      description: ''
-      authenticated: false
-      custom: []
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      name:
-        name: name
-        description: 'Must not be greater than 255 characters.'
-        required: true
-        example: b
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      type:
-        name: type
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: 'n'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      accreditation_status:
-        name: accreditation_status
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: g
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      ownership_type:
-        name: ownership_type
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: z
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      founded_year:
-        name: founded_year
-        description: 'Must be at least 1000. Must not be greater than 2025.'
-        required: false
-        example: 17
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      website_url:
-        name: website_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      email:
-        name: email
-        description: 'Must be a valid email address.'
-        required: false
-        example: lexus42@example.com
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      phone:
-        name: phone
-        description: 'Must not be greater than 20 characters.'
-        required: false
-        example: myuwpwlvqwrsitcp
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      logo_url:
-        name: logo_url
-        description: 'Must be a valid URL.'
-        required: false
-        example: 'http://koch.biz/aut-dolores-enim-non-facere-tempora-ex-voluptatem.html'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location:
-        name: location
-        description: ''
-        required: true
-        example: []
-        type: object
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      location.country:
-        name: location.country
-        description: 'Must not be greater than 255 characters.'
-        required: true
-        example: b
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      location.region:
-        name: location.region
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: 'n'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location.city:
-        name: location.city
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: g
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location.postal_code:
-        name: location.postal_code
-        description: 'Must not be greater than 50 characters.'
-        required: false
-        example: z
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location.latitude:
-        name: location.latitude
-        description: 'Must be between -90 and 90.'
-        required: false
-        example: -90
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location.longitude:
-        name: location.longitude
-        description: 'Must be between -180 and 180.'
-        required: false
-        example: -180
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      location.timezone:
-        name: location.timezone
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: Europe/Dublin
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      programs:
-        name: programs
-        description: ''
-        required: false
-        example: null
-        type: 'object[]'
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].name':
-        name: 'programs[].name'
-        description: 'Must not be greater than 255 characters.'
-        required: true
-        example: v
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'programs[].level':
-        name: 'programs[].level'
-        description: 'Must not be greater than 100 characters.'
-        required: true
-        example: d
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'programs[].mode':
-        name: 'programs[].mode'
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: l
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].duration':
-        name: 'programs[].duration'
-        description: 'Must not be greater than 50 characters.'
-        required: false
-        example: j
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].faculty_or_school':
-        name: 'programs[].faculty_or_school'
-        description: 'Must not be greater than 255 characters.'
-        required: false
-        example: 'n'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].entry_requirements':
-        name: 'programs[].entry_requirements'
-        description: ''
-        required: false
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].tuition_fee':
-        name: 'programs[].tuition_fee'
-        description: ''
-        required: false
-        example: 4326.41688
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].currency':
-        name: 'programs[].currency'
-        description: 'Must not be greater than 10 characters.'
-        required: false
-        example: miyvdl
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'programs[].language_of_instruction':
-        name: 'programs[].language_of_instruction'
-        description: 'Must not be greater than 100 characters.'
-        required: false
-        example: j
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-    cleanBodyParameters:
-      name: b
-      type: 'n'
-      accreditation_status: g
-      ownership_type: z
-      founded_year: 17
-      website_url: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
-      email: lexus42@example.com
-      phone: myuwpwlvqwrsitcp
-      logo_url: 'http://koch.biz/aut-dolores-enim-non-facere-tempora-ex-voluptatem.html'
-      location:
-        country: b
-        region: 'n'
-        city: g
-        postal_code: z
-        latitude: -90
-        longitude: -180
-        timezone: Europe/Dublin
-      programs:
-        -
-          name: v
-          level: d
-          mode: l
-          duration: j
-          faculty_or_school: 'n'
-          entry_requirements: architecto
-          tuition_fee: 4326.41688
-          currency: miyvdl
-          language_of_instruction: j
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-    custom: []
-  -
     httpMethods:
       - GET
-    uri: 'api/institutions/{institution}/programs'
+    uri: 'api/v1/institutions/{institution}/programs'
     metadata:
+      custom: []
       groupName: Institutions
       groupDescription: |-
 
@@ -847,12 +354,13 @@ endpoints:
       title: "List an institution's programs."
       description: ''
       authenticated: false
-      custom: []
+      deprecated: false
     headers:
       Content-Type: application/json
       Accept: application/json
     urlParameters:
       institution:
+        custom: []
         name: institution
         description: 'The institution.'
         required: true
@@ -861,7 +369,7 @@ endpoints:
         enumValues: []
         exampleWasSpecified: false
         nullable: false
-        custom: []
+        deprecated: false
     cleanUrlParameters:
       institution: 1
     queryParameters: []
@@ -871,17 +379,561 @@ endpoints:
     fileParameters: []
     responses:
       -
+        custom: []
         status: 200
-        content: '{"data":[{"id":1,"name":"Mathematics and Computer Science","slug":"mathematics-and-computer-science-67fbc01691466","level":"degree","mode":"full_time","duration":"4years","faculty_or_school":"School of Mathematical Sciences","entry_requirements":"4.5 GPA","tuition_fee":"4326.42","currency":"KES","language_of_instruction":"English,Swahili"}],"status_code":200,"message":"Programs retrieved successfully","succeeded":true}'
+        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z"}],"errors":null,"meta":[]}'
         headers:
-          cache-control: 'no-cache, private'
+          cache-control: 'max-age=60, public'
           content-type: application/json
+          x-ratelimit-limit: '60'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: '*'
         description: null
-        custom: []
     responseFields: []
     auth: []
     controller: null
     method: null
     route: null
+  -
     custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/institutions
+    metadata:
+      custom: []
+      groupName: Institutions
+      groupDescription: |-
+
+        APIs for managing institutions
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create an institution.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      type:
+        custom: []
+        name: type
+        description: ''
+        required: true
+        example: college
+        type: string
+        enumValues:
+          - university
+          - college
+          - high_school
+          - vocational
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_status:
+        custom: []
+        name: accreditation_status
+        description: ''
+        required: false
+        example: accredited
+        type: string
+        enumValues:
+          - accredited
+          - unaccredited
+          - unknown
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ownership_type:
+        custom: []
+        name: ownership_type
+        description: ''
+        required: true
+        example: public
+        type: string
+        enumValues:
+          - public
+          - private
+          - religious
+          - ngo
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_body:
+        custom: []
+        name: accreditation_body
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      accreditation_expires_on:
+        custom: []
+        name: accreditation_expires_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: false
+        example: '2026-12-25'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      founded_year:
+        custom: []
+        name: founded_year
+        description: 'Must be at least 800. Must not be greater than 2026.'
+        required: false
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      website_url:
+        custom: []
+        name: website_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: mya96@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Must not be greater than 20 characters.'
+        required: false
+        example: kcmyuwpwlvqwrsit
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      logo_url:
+        custom: []
+        name: logo_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      location_id:
+        custom: []
+        name: location_id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      source_url:
+        custom: []
+        name: source_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://bailey.com/'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      last_verified_on:
+        custom: []
+        name: last_verified_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
+        required: false
+        example: '2023-01-18'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      type: college
+      accreditation_status: accredited
+      ownership_type: public
+      accreditation_body: 'n'
+      accreditation_expires_on: '2026-12-25'
+      founded_year: 7
+      website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+      email: mya96@example.com
+      phone: kcmyuwpwlvqwrsit
+      logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+      location_id: 16
+      source_url: 'http://bailey.com/'
+      last_verified_on: '2023-01-18'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/institutions/{id}'
+    metadata:
+      custom: []
+      groupName: Institutions
+      groupDescription: |-
+
+        APIs for managing institutions
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update an institution.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the institution.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      type:
+        custom: []
+        name: type
+        description: ''
+        required: false
+        example: university
+        type: string
+        enumValues:
+          - university
+          - college
+          - high_school
+          - vocational
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_status:
+        custom: []
+        name: accreditation_status
+        description: ''
+        required: false
+        example: unaccredited
+        type: string
+        enumValues:
+          - accredited
+          - unaccredited
+          - unknown
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ownership_type:
+        custom: []
+        name: ownership_type
+        description: ''
+        required: false
+        example: ngo
+        type: string
+        enumValues:
+          - public
+          - private
+          - religious
+          - ngo
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      accreditation_body:
+        custom: []
+        name: accreditation_body
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      accreditation_expires_on:
+        custom: []
+        name: accreditation_expires_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>.'
+        required: false
+        example: '2026-12-25'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      founded_year:
+        custom: []
+        name: founded_year
+        description: 'Must be at least 800. Must not be greater than 2026.'
+        required: false
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      website_url:
+        custom: []
+        name: website_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: mya96@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Must not be greater than 20 characters.'
+        required: false
+        example: kcmyuwpwlvqwrsit
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      logo_url:
+        custom: []
+        name: logo_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      location_id:
+        custom: []
+        name: location_id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      source_url:
+        custom: []
+        name: source_url
+        description: 'Must be a valid URL. Must not be greater than 255 characters.'
+        required: false
+        example: 'http://bailey.com/'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      last_verified_on:
+        custom: []
+        name: last_verified_on
+        description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
+        required: false
+        example: '2023-01-18'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      type: university
+      accreditation_status: unaccredited
+      ownership_type: ngo
+      accreditation_body: 'n'
+      accreditation_expires_on: '2026-12-25'
+      founded_year: 7
+      website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
+      email: mya96@example.com
+      phone: kcmyuwpwlvqwrsit
+      logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
+      location_id: 16
+      source_url: 'http://bailey.com/'
+      last_verified_on: '2023-01-18'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/institutions/{id}'
+    metadata:
+      custom: []
+      groupName: Institutions
+      groupDescription: |-
+
+        APIs for managing institutions
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete an institution.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the institution.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/admin/institutions/{id}/restore'
+    metadata:
+      custom: []
+      groupName: Institutions
+      groupDescription: |-
+
+        APIs for managing institutions
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Restore a deleted institution and its programs.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the institution.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

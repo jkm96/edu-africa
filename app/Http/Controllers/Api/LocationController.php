@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Location\CreateLocationRequest;
 use App\Http\Requests\Location\LocationQueryRequest;
+use App\Http\Requests\Location\UpdateLocationRequest;
+use App\Http\Resources\LocationResource;
 use App\Services\Location\LocationServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Locations
@@ -15,47 +16,51 @@ use Illuminate\Http\Request;
  */
 class LocationController extends Controller
 {
-    public function __construct(protected LocationServiceInterface $locationService)
-    {
-    }
+    public function __construct(protected LocationServiceInterface $locationService) {}
 
     /**
-     * Display a listing of the resource.
+     * List locations.
      */
     public function index(LocationQueryRequest $queryRequest)
     {
-        return $this->locationService->retrieveLocations($queryRequest);
+        return $this->respond($this->locationService->index($queryRequest->validated()), LocationResource::class);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create a location.
+     *
+     * @authenticated
      */
     public function store(CreateLocationRequest $request)
     {
-        return $this->locationService->store($request);
+        return $this->respond($this->locationService->store($request->validated()), LocationResource::class, 201);
     }
 
     /**
-     * Display the specified resource.
+     * Show a location.
      */
     public function show(string $id)
     {
-        //
+        return $this->respond($this->locationService->show($id), LocationResource::class);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a location.
+     *
+     * @authenticated
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateLocationRequest $request, string $id)
     {
-        //
+        return $this->respond($this->locationService->update($request->validated(), $id), LocationResource::class);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove a location that no institution uses.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {
-        //
+        return $this->respond($this->locationService->destroy($id));
     }
 }

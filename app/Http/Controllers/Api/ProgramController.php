@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Program\UpsertProgramRequest;
 use App\Http\Requests\Program\ProgramQueryRequest;
+use App\Http\Requests\Program\UpsertProgramRequest;
+use App\Http\Resources\ProgramResource;
 use App\Services\Program\ProgramServiceInterface;
-use Illuminate\Http\Request;
 
 /**
  * @group Programs
@@ -15,47 +15,51 @@ use Illuminate\Http\Request;
  */
 class ProgramController extends Controller
 {
-    public function __construct(private ProgramServiceInterface $programService)
-    {
-    }
+    public function __construct(private ProgramServiceInterface $programService) {}
 
     /**
-     * Display a listing of the resource.
+     * List programs.
      */
     public function index(ProgramQueryRequest $queryRequest)
     {
-        return $this->programService->index($queryRequest);
+        return $this->respond($this->programService->index($queryRequest->validated()), ProgramResource::class);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create a program.
+     *
+     * @authenticated
      */
     public function store(UpsertProgramRequest $request)
     {
-        return $this->programService->store($request);
+        return $this->respond($this->programService->store($request->validated()), ProgramResource::class, 201);
     }
 
     /**
-     * Display the specified resource.
+     * Show a program.
      */
     public function show(string $id)
     {
-        return $this->programService->show($id);
+        return $this->respond($this->programService->show($id), ProgramResource::class);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a program.
+     *
+     * @authenticated
      */
     public function update(UpsertProgramRequest $request, string $id)
     {
-        return $this->programService->update($request, $id);
+        return $this->respond($this->programService->update($request->validated(), $id), ProgramResource::class);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a program.
+     *
+     * @authenticated
      */
     public function destroy(string $id)
     {
-        return $this->programService->destroy($id);
+        return $this->respond($this->programService->destroy($id));
     }
 }
