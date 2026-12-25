@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Models\Admin;
 use App\Services\SignIn\SignInService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,7 +12,7 @@ class SignInController extends Controller
 {
     public function create()
     {
-        return Auth::check() ? redirect()->route('contribute.mine') : view('auth.sign-in');
+        return Auth::guard('web')->check() ? redirect()->route('contribute.mine') : view('auth.sign-in');
     }
 
     public function store(Request $request, SignInService $signIn)
@@ -41,7 +41,7 @@ class SignInController extends Controller
             return redirect()->route('contribute.sign-in')->withErrors(['email' => $result->message]);
         }
 
-        Auth::login($result->data);
+        Auth::guard('web')->login($result->data);
         $request->session()->regenerate();
 
         return redirect()->intended(route('contribute.mine'));
@@ -59,30 +59,30 @@ class SignInController extends Controller
     /**
      * A signed invitation leads to the normal password form, until a password is set.
      */
-    public function invitation(User $user)
+    public function invitation(Admin $admin)
     {
-        abort_unless($user->isStaff() && ! $user->isDisabled() && $user->password_set_at === null, 403);
+        abort_unless(! $admin->isDisabled() && $admin->password_set_at === null, 403);
 
         return redirect()->route('password.reset', [
-            'token' => Password::broker()->createToken($user),
-            'email' => $user->email,
+            'token' => Password::broker('admins')->createToken($admin),
+            'email' => $admin->email,
         ]);
     }
 
     /**
-     * The user's own recovery codes as a text file.
+     * The admin's own recovery codes as a text file.
      */
     public function recoveryCodes(Request $request)
     {
-        /** @var User $user */
-        $user = $request->user();
-        abort_unless($user->hasEnabledTwoFactorAuthentication(), 404);
+        /** @var Admin $admin */
+        $admin = $request->user();
+        abort_unless($admin->hasEnabledTwoFactorAuthentication(), 404);
 
         $lines = [
-            __('EduAfrika recovery codes for :email', ['email' => $user->email]),
+            __('EduAfrika recovery codes for :email', ['email' => $admin->email]),
             __('Each code works once. Making new codes cancels these.'),
             '',
-            ...$user->recoveryCodes(),
+            ...$admin->recoveryCodes(),
         ];
 
         return response()->streamDownload(

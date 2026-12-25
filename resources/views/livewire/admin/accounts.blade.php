@@ -1,45 +1,54 @@
 <div class="space-y-4">
+    <nav aria-label="{{ __('Users') }}" class="flex gap-x-5 border-b border-border-primary">
+        <x-layouts.nav-link :href="route('admin.team')" :active="$isTeam">{{ __('Team') }}</x-layouts.nav-link>
+        <x-layouts.nav-link :href="route('admin.contributors')" :active="! $isTeam">{{ __('Contributors') }}</x-layouts.nav-link>
+    </nav>
+
     <div class="grid items-end gap-4 sm:grid-cols-3">
         <x-ui.field type="search" wire:model.live.debounce.400ms="search" :label="__('Search')" />
         <x-ui.field type="select" wire:model.live="role" :label="__('Role')" :options="$roles" :blank="__('All')" />
-        <x-ui.button wire:click="$set('inviting', true)">{{ __('Invite a moderator') }}</x-ui.button>
+        @if ($isTeam)
+            <x-ui.button wire:click="$set('inviting', true)">{{ __('Invite a moderator') }}</x-ui.button>
+        @endif
     </div>
 
-    @if (! $users || $users->isEmpty())
+    @if (! $accounts || $accounts->isEmpty())
         <x-ui.empty>{{ __('No users match.') }}</x-ui.empty>
     @else
-        <x-ui.table :caption="__('Users')">
+        <x-ui.table :caption="$isTeam ? __('Team') : __('Contributors')">
             <x-slot:head>
                 <tr>
                     <th scope="col">{{ __('Email') }}</th>
                     <th scope="col">{{ __('Role') }}</th>
-                    <th scope="col">{{ __('Two-factor') }}</th>
+                    @if ($isTeam)<th scope="col">{{ __('Two-factor') }}</th>@endif
                     <th scope="col">{{ __('Submissions') }}</th>
                     <th scope="col">{{ __('API tokens') }}</th>
                     <th scope="col"><span class="sr-only">{{ __('Action') }}</span></th>
                 </tr>
             </x-slot:head>
-            @foreach ($users as $user)
-                <tr wire:key="{{ $user->id }}">
-                    <td class="break-all">{{ $user->email }} @if ($user->isDisabled())<x-ui.badge tone="danger">{{ __('Disabled') }}</x-ui.badge>@endif</td>
-                    <td>{{ $roles[$user->role->value] }}</td>
-                    <td>{{ ! $user->isStaff() ? '–' : ($user->hasEnabledTwoFactorAuthentication() ? __('On') : __('Not set up')) }}</td>
-                    <td class="tabular-nums">{{ $user->submissions_count }}</td>
-                    <td class="tabular-nums">{{ $user->tokens_count }}</td>
-                    <td><x-ui.button variant="link" wire:click="manage({{ $user->id }})" aria-label="{{ __('Manage :name', ['name' => $user->email]) }}">{{ __('Manage') }}</x-ui.button></td>
+            @foreach ($accounts as $account)
+                <tr wire:key="{{ $account->id }}">
+                    <td class="break-all">{{ $account->email }} @if ($account->isDisabled())<x-ui.badge tone="danger">{{ __('Disabled') }}</x-ui.badge>@endif</td>
+                    <td>{{ $roles[$account->role->value] }}</td>
+                    @if ($isTeam)<td>{{ $account->hasEnabledTwoFactorAuthentication() ? __('On') : __('Not set up') }}</td>@endif
+                    <td class="tabular-nums">{{ $account->submissions_count }}</td>
+                    <td class="tabular-nums">{{ $account->tokens_count }}</td>
+                    <td><x-ui.button variant="link" wire:click="manage({{ $account->id }})" aria-label="{{ __('Manage :name', ['name' => $account->email]) }}">{{ __('Manage') }}</x-ui.button></td>
                 </tr>
             @endforeach
         </x-ui.table>
-        {{ $users->links() }}
+        {{ $accounts->links() }}
     @endif
 
+    @if ($isTeam)
     <x-ui.modal wire:model="inviting" :title="__('Invite a moderator')">
         <form wire:submit="invite" class="space-y-4">
             <x-ui.field type="email" wire:model="inviteEmail" :label="__('Email')" required />
-            <x-ui.field type="select" wire:model="inviteRole" :label="__('Role')" :options="\Illuminate\Support\Arr::only($roles, ['moderator', 'admin'])" />
+            <x-ui.field type="select" wire:model="inviteRole" :label="__('Role')" :options="$roles" />
             <x-ui.button type="submit">{{ __('Send invitation') }}</x-ui.button>
         </form>
     </x-ui.modal>
+    @endif
 
     <x-ui.modal wire:model.live="managing" :title="$target->email ?? ''">
         @if ($target)
@@ -69,7 +78,7 @@
 
             <hr class="border-border-primary">
             <div class="flex flex-wrap gap-3">
-                @if ($target->two_factor_secret)
+                @if ($isTeam && $target->two_factor_secret)
                     <x-ui.button variant="danger" wire:click="resetTwoFactor" wire:confirm="{{ __('Remove two-factor authentication? Only do this if you are sure who is asking.') }}">{{ __('Reset two-factor') }}</x-ui.button>
                 @endif
                 @if ($target->isDisabled())

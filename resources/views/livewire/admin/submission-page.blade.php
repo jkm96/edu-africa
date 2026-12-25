@@ -4,7 +4,7 @@
     <div class="flex flex-wrap items-center gap-3 text-sm">
         <x-ui.status :status="$submission->status" />
         <span>{{ __("panel.kind.{$submission->kind->value}") }}</span>
-        <span>{{ __('Sent :time by :sender', ['time' => $submission->created_at->diffForHumans(), 'sender' => $submission->user->email ?? $submission->submitter_email ?? __('unknown')]) }}</span>
+        <span>{{ __('Sent :time by :sender', ['time' => $submission->created_at->diffForHumans(), 'sender' => $submission->senderEmail() ?? __('unknown')]) }}</span>
         @if ($submission->batch_id)
             <a class="text-primary underline" href="{{ route('admin.batch', $submission->batch_id) }}">{{ __('Batch') }}</a>
         @endif

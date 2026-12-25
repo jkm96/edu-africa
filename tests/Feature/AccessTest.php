@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Institution;
 use App\Models\Program;
 use App\Models\User;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route;
@@ -46,7 +48,7 @@ class AccessTest extends TestCase
             $this->getJson('/api/v1/admin/submissions')->assertForbidden();
         }
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $this->getJson('/api/v1/admin/submissions')->assertOk();
     }
 
@@ -57,7 +59,7 @@ class AccessTest extends TestCase
         $this->actingAsRole(UserRole::PARTNER);
         $this->patchJson("/api/v1/institutions/{$institution->id}", ['phone' => '1'])->assertForbidden();
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $this->patchJson("/api/v1/institutions/{$institution->id}", ['phone' => '1'])->assertOk();
         $this->deleteJson("/api/v1/institutions/{$institution->id}")->assertForbidden();
     }
@@ -65,7 +67,7 @@ class AccessTest extends TestCase
     public function test_an_admin_can_restore_a_deleted_institution_with_its_programs(): void
     {
         $program = Program::factory()->create();
-        $this->actingAsRole(UserRole::ADMIN);
+        $this->actingAsRole(AdminRole::ADMIN);
 
         $this->deleteJson("/api/v1/institutions/{$program->institution_id}")->assertOk();
         $this->getJson('/api/v1/programs')->assertJsonCount(0, 'data');
@@ -81,17 +83,17 @@ class AccessTest extends TestCase
     public function test_a_real_token_works_and_is_limited_to_its_abilities(): void
     {
         $institution = Institution::factory()->create();
-        $admin = $this->userWithRole(UserRole::ADMIN);
+        $admin = $this->accountWithRole(AdminRole::ADMIN);
         $token = $admin->createToken('test', ['write'])->plainTextToken;
 
         $this->withToken($token)->patchJson("/api/v1/institutions/{$institution->id}", ['phone' => '1'])->assertOk();
         $this->withToken($token)->deleteJson("/api/v1/institutions/{$institution->id}")->assertForbidden();
-        $this->assertSame($admin->id, $institution->revisions()->where('action', 'updated')->sole()->user_id);
+        $this->assertSame($admin->id, $institution->revisions()->where('action', 'updated')->sole()->admin_id);
     }
 
     public function test_an_expired_token_is_refused(): void
     {
-        $token = $this->userWithRole(UserRole::ADMIN)->createToken('test', ['*'], now()->subMinute())->plainTextToken;
+        $token = $this->accountWithRole(AdminRole::ADMIN)->createToken('test', ['*'], now()->subMinute())->plainTextToken;
 
         $this->withToken($token)->postJson('/api/v1/locations', ['country' => 'KE'])->assertUnauthorized();
     }
@@ -110,11 +112,34 @@ class AccessTest extends TestCase
         $this->artisan('api:token', ['email' => 'Mod@example.org', '--role' => 'moderator'])->assertSuccessful();
         $this->artisan('api:token', ['email' => 'mod@example.org', '--abilities' => 'delete'])->assertFailed();
 
-        $user = User::where('email', 'mod@example.org')->sole();
-        $this->assertSame(UserRole::MODERATOR, $user->role);
+        $user = Admin::where('email', 'mod@example.org')->sole();
+        $this->assertDatabaseCount('users', 0);
+        $this->assertSame(AdminRole::MODERATOR, $user->role);
         $this->assertSame(1, $user->tokens()->count());
 
         $this->artisan('api:revoke', ['email' => 'mod@example.org'])->assertSuccessful();
         $this->assertSame(0, $user->tokens()->count());
+    }
+
+    public function test_the_role_picks_the_account_when_an_address_has_two(): void
+    {
+        $admin = $this->accountWithRole(AdminRole::MODERATOR);
+        $user = User::factory()->create(['email' => $admin->email]);
+
+        $this->artisan('api:token', ['email' => $admin->email])->assertFailed();
+        $this->artisan('api:token', ['email' => $admin->email, '--role' => 'partner'])->assertSuccessful();
+        $this->artisan('api:token', ['email' => $admin->email, '--role' => 'moderator'])->assertSuccessful();
+        $this->assertSame([1, 1], [$user->tokens()->count(), $admin->tokens()->count()]);
+
+        $this->artisan('api:revoke', ['email' => $admin->email])->assertFailed();
+        $this->artisan('api:revoke', ['email' => $admin->email, '--role' => 'partner'])->assertSuccessful();
+        $this->assertSame([0, 1], [$user->tokens()->count(), $admin->tokens()->count()]);
+    }
+
+    public function test_an_admin_session_does_not_count_as_an_api_token(): void
+    {
+        $this->signIn(AdminRole::ADMIN);
+        $this->getJson('/api/v1/admin/submissions')->assertUnauthorized();
+        $this->getJson('/api/v1/institutions')->assertOk();
     }
 }

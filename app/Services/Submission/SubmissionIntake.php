@@ -5,6 +5,7 @@ namespace App\Services\Submission;
 use App\Exceptions\ApiException;
 use App\Jobs\CheckSubmission;
 use App\Mail\ConfirmSubmission;
+use App\Models\Admin;
 use App\Models\Institution;
 use App\Models\Submission;
 use App\Models\User;
@@ -34,35 +35,35 @@ class SubmissionIntake extends BaseService
      * data: Submission
      *
      * @param  Institution|null  $target  the institution to correct, or null for a new one
-     * @param  User|null  $user  without a user, $email must be confirmed first
+     * @param  User|Admin|null  $sender  without a sender, $email must be confirmed first
      */
     public function submit(
         array $payload,
         ?Institution $target,
         ?string $sourceUrl,
-        ?User $user,
+        User|Admin|null $sender,
         ?string $email,
         ?string $ip,
     ): ServiceResponse {
-        return $this->execute(function () use ($payload, $target, $sourceUrl, $user, $email, $ip) {
-            if ($user === null) {
+        return $this->execute(function () use ($payload, $target, $sourceUrl, $sender, $email, $ip) {
+            if ($sender === null) {
                 HourlyLimit::hit(['submit-ip:'.$ip => 5, 'submit-email:'.hash('sha256', Str::lower((string) $email)) => 5]);
             }
 
             $submission = Submission::create([
                 'kind' => $target ? SubmissionKind::UPDATE : SubmissionKind::CREATE,
-                'status' => $user ? SubmissionStatus::PENDING : SubmissionStatus::UNVERIFIED,
+                'status' => $sender ? SubmissionStatus::PENDING : SubmissionStatus::UNVERIFIED,
                 'institution_id' => $target?->id,
                 'payload' => $payload,
                 'dedupe_key' => SubmissionChecker::dedupeKey($payload),
                 'source_url' => $sourceUrl,
-                'user_id' => $user?->id,
-                'submitter_email' => $user || $email === null ? null : Str::lower($email),
+                ...$this->sentBy($sender),
+                'submitter_email' => $sender || $email === null ? null : Str::lower($email),
                 'ip_hash' => hash_hmac('sha256', (string) $ip, config('app.key')),
                 'licence_accepted_at' => now(),
             ]);
 
-            if ($user) {
+            if ($sender) {
                 CheckSubmission::dispatch($submission);
 
                 return $this->success($submission, __('Submission received'));
@@ -115,9 +116,9 @@ class SubmissionIntake extends BaseService
      *
      * data: array{batch_id: string, accepted: int, rejected: list<array{line: int, errors: array}>}
      */
-    public function import(string $path, User $user): ServiceResponse
+    public function import(string $path, User|Admin $sender): ServiceResponse
     {
-        return $this->execute(function () use ($path, $user) {
+        return $this->execute(function () use ($path, $sender) {
             [$header, $rows] = $this->readCsv($path);
             $batchId = (string) Str::ulid();
             $errors = [];
@@ -150,7 +151,7 @@ class SubmissionIntake extends BaseService
                     'payload' => $payload,
                     'dedupe_key' => SubmissionChecker::dedupeKey($payload),
                     'source_url' => $row['source_url'] ?? null,
-                    'user_id' => $user->id,
+                    ...$this->sentBy($sender),
                     'batch_id' => $batchId,
                     'licence_accepted_at' => now(),
                 ]));
@@ -169,6 +170,17 @@ class SubmissionIntake extends BaseService
                 trans_choice(':count row accepted|:count rows accepted', $accepted)
             );
         }, __('Unable to import the file'));
+    }
+
+    /**
+     * @return array{user_id: int|null, admin_id: int|null}
+     */
+    private function sentBy(User|Admin|null $sender): array
+    {
+        return [
+            'user_id' => $sender instanceof User ? $sender->id : null,
+            'admin_id' => $sender instanceof Admin ? $sender->id : null,
+        ];
     }
 
     /**

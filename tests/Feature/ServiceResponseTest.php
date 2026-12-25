@@ -9,6 +9,7 @@ use App\Services\Institution\InstitutionServiceInterface;
 use App\Services\Location\LocationServiceInterface;
 use App\Services\Program\ProgramServiceInterface;
 use App\Services\Submission\SubmissionServiceInterface;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -58,7 +59,7 @@ class ServiceResponseTest extends TestCase
             ],
         ]);
         Program::creating(fn () => throw new RuntimeException('secret detail'));
-        $moderator = $this->actingAsRole(UserRole::MODERATOR);
+        $moderator = $this->actingAsRole(AdminRole::MODERATOR);
 
         $result = app(SubmissionServiceInterface::class)->review($submission, 'approve', $moderator);
         $this->assertSame([500, 'Unable to review the submission'], [$result->meta['status'], $result->message]);

@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Institution;
 use App\Models\Location;
-use App\Utils\Enums\UserRole;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use RuntimeException;
@@ -18,7 +18,7 @@ class LocationTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAsRole(UserRole::ADMIN);
+        $this->actingAsRole(AdminRole::ADMIN);
     }
 
     public function test_region_and_city_are_optional(): void

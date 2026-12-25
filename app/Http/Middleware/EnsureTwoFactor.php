@@ -2,23 +2,22 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
+use App\Models\Admin;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Sends staff without two-factor authentication to its setup page. Others pass.
+ * Sends staff without two-factor authentication to its setup page. Use it after auth:admin.
  */
 class EnsureTwoFactor
 {
     public function handle(Request $request, Closure $next): Response
     {
-        /** @var User|null $user */
-        $user = $request->user();
+        /** @var Admin|null $admin */
+        $admin = Auth::guard('admin')->user();
 
-        return $user?->isStaff() && ! $user->canUseAdminPanel()
-            ? redirect()->route('admin.two-factor')
-            : $next($request);
+        return $admin?->canUseAdminPanel() ? $next($request) : redirect()->route('admin.two-factor');
     }
 }

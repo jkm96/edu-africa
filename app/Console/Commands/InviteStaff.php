@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Services\User\UserService;
-use App\Utils\Enums\UserRole;
+use App\Services\Admin\AdminService;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Console\Command;
 
 class InviteStaff extends Command
@@ -12,15 +12,15 @@ class InviteStaff extends Command
 
     protected $description = 'Invite a moderator or admin to the admin panel by email';
 
-    public function handle(UserService $users): int
+    public function handle(AdminService $admins): int
     {
-        $role = UserRole::tryFrom((string) $this->option('role'));
+        $role = AdminRole::tryFrom((string) $this->option('role'));
 
-        if (! filter_var($this->argument('email'), FILTER_VALIDATE_EMAIL) || ! $role?->isStaff()) {
+        if (! filter_var($this->argument('email'), FILTER_VALIDATE_EMAIL) || $role === null) {
             $this->fail('Give a valid email address, and moderator or admin as the role.');
         }
 
-        $result = $users->invite($this->argument('email'), $role);
+        $result = $admins->invite($this->argument('email'), $role);
         $result->failed() && $this->fail($result->message);
 
         $this->info("{$result->message}. The email is sent by the queue worker.");

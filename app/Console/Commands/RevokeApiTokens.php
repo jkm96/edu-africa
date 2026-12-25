@@ -2,25 +2,23 @@
 
 namespace App\Console\Commands;
 
-use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class RevokeApiTokens extends Command
 {
-    protected $signature = 'api:revoke {email : Owner of the tokens}';
+    use FindsAccounts;
 
-    protected $description = 'Revoke all API tokens of a user';
+    protected $signature = 'api:revoke
+        {email : Owner of the tokens}
+        {--role= : Needed only if the address has a contributor account and a staff account}';
+
+    protected $description = 'Revoke all API tokens of an account';
 
     public function handle(): int
     {
-        $user = User::where('email', Str::lower($this->argument('email')))->first();
+        $account = $this->findAccount($this->roleOption()) ?? $this->fail('Account not found.');
 
-        if ($user === null) {
-            return $this->fail('User not found.');
-        }
-
-        $this->info($user->tokens()->delete().' token(s) revoked.');
+        $this->info($account->tokens()->delete().' token(s) revoked.');
 
         return self::SUCCESS;
     }

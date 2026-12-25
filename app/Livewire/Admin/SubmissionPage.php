@@ -128,7 +128,7 @@ class SubmissionPage extends AdminComponent
 
     public function render(SubmissionChecker $checker)
     {
-        $this->submission->loadMissing('user', 'institution', 'reviewer');
+        $this->submission->loadMissing('user', 'admin', 'institution', 'reviewer');
         $waiting = $this->submission->status === SubmissionStatus::PENDING;
 
         return view('livewire.admin.submission-page', [

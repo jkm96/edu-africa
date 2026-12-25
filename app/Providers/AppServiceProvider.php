@@ -3,9 +3,9 @@
 namespace App\Providers;
 
 use App\Http\Middleware\EnsureAccountIsActive;
-use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\RedirectStaff;
+use App\Models\Admin;
 use App\Models\User;
 use App\Services\Contact\ContactService;
 use App\Services\Contact\ContactServiceInterface;
@@ -19,11 +19,12 @@ use App\Services\Submission\SubmissionService;
 use App\Services\Submission\SubmissionServiceInterface;
 use App\Services\Tag\TagService;
 use App\Services\Tag\TagServiceInterface;
-use App\Utils\Enums\UserRole;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -52,18 +53,27 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        foreach (UserRole::ADMIN->abilities() as $ability) {
-            Gate::define($ability, fn (User $user) => $user->hasAbility($ability));
+        foreach (AdminRole::ADMIN->abilities() as $ability) {
+            Gate::define($ability, fn (User|Admin $user) => $user->hasAbility($ability));
         }
 
         Password::defaults(fn () => Password::min(12)->letters()->numbers());
 
         // Livewire repeats these checks on every action, not only when the page opens.
-        Livewire::addPersistentMiddleware([EnsureStaff::class, EnsureTwoFactor::class, RedirectStaff::class, RequirePassword::class]);
+        Livewire::addPersistentMiddleware([EnsureTwoFactor::class, RedirectStaff::class, RequirePassword::class]);
 
         Event::listen(function (Login $event) {
-            if ($event->guard === 'web' && $event->user instanceof User) {
-                session([EnsureAccountIsActive::SESSION_KEY => $event->user->session_version]);
+            if (! in_array($event->guard, EnsureAccountIsActive::GUARDS, true)) {
+                return;
+            }
+
+            /** @var User|Admin $account */
+            $account = $event->user;
+            session([EnsureAccountIsActive::sessionKey($event->guard) => $account->session_version]);
+
+            // One identity per browser: staff leave the submission panel.
+            if ($event->guard === 'admin') {
+                Auth::guard('web')->logout();
             }
         });
 
@@ -71,12 +81,12 @@ class AppServiceProvider extends ServiceProvider
             $user = $request->user('sanctum');
 
             return $user
-                ? Limit::perMinute(600)->by('user:'.$user->id)
+                ? Limit::perMinute(600)->by(class_basename($user).':'.$user->id)
                 : Limit::perMinute(60)->by('ip:'.$request->ip());
         });
 
         // Livewire sends every keystroke of a search and every click here.
-        RateLimiter::for('panel', fn (Request $request) => Limit::perMinute(180)->by('panel:'.($request->user()->id ?? $request->ip())));
+        RateLimiter::for('panel', fn (Request $request) => Limit::perMinute(180)->by('panel:'.(($id = Auth::guard('admin')->id()) ? "admin-{$id}" : Auth::guard('web')->id() ?? $request->ip())));
         Livewire::setUpdateRoute(fn ($handle) => Route::post('/livewire/update', $handle)->middleware(['web', 'throttle:panel']));
     }
 }

@@ -2,7 +2,6 @@
 
 use App\Exceptions\ApiExceptionRenderer;
 use App\Http\Middleware\EnsureAccountIsActive;
-use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\RedirectStaff;
 use App\Http\Middleware\SecurePanel;
@@ -25,7 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: EnsureAccountIsActive::class);
         // Before the login check, so that an ended session leads to the sign-in page.
         $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: EnsureAccountIsActive::class);
-        $middleware->group('staff', [EnsureStaff::class, EnsureTwoFactor::class]);
+        // Also before it, so that staff are not asked to sign in as a contributor.
+        $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: RedirectStaff::class);
+        $middleware->group('staff', ['auth:admin', EnsureTwoFactor::class]);
         $middleware->alias(['not-staff' => RedirectStaff::class, 'panel' => SecurePanel::class]);
         // The API never redirects: guests get a 401.
         $middleware->redirectGuestsTo(fn (Request $request) => match (true) {
@@ -33,7 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
             $request->is('admin', 'admin/*') => route('login'),
             default => route('contribute.sign-in'),
         });
-        $middleware->redirectUsersTo(fn (Request $request) => $request->user()?->isStaff() ? '/admin' : '/contribute');
+        // Only the staff sign-in pages are for guests alone.
+        $middleware->redirectUsersTo('/admin');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(fn (Throwable $e, Request $request) => (new ApiExceptionRenderer)($e, $request));

@@ -4,6 +4,7 @@ namespace App\Services\Submission;
 
 use App\Jobs\ProcessSubmissionBatch;
 use App\Mail\SubmissionReviewed;
+use App\Models\Admin;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\BaseService;
@@ -29,7 +30,7 @@ class BulkReview extends BaseService
     public function references(
         array $references,
         string $action,
-        User $reviewer,
+        Admin $reviewer,
         ?string $reason = null,
         bool $includeFlagged = false,
         bool $dryRun = false,
@@ -62,7 +63,7 @@ class BulkReview extends BaseService
      *
      * @param  'approve'|'reject'|'revert'  $action
      */
-    public function batch(string $batchId, string $action, User $reviewer, ?string $reason = null): ServiceResponse
+    public function batch(string $batchId, string $action, Admin $reviewer, ?string $reason = null): ServiceResponse
     {
         return $this->execute(function () use ($batchId, $action, $reviewer, $reason) {
             $this->ensureBatchExists($batchId);
@@ -114,27 +115,27 @@ class BulkReview extends BaseService
     }
 
     /**
-     * Imports, newest first. data: LengthAwarePaginator with batch_id, user_id, sent_at and counts by status
+     * Imports, newest first. data: LengthAwarePaginator with batch_id, user_id, admin_id, sent_at and counts by status
      */
-    public function batches(?User $owner = null): ServiceResponse
+    public function batches(User|Admin|null $owner = null): ServiceResponse
     {
         return $this->execute(function () use ($owner) {
             $count = fn (SubmissionStatus $status) => "sum(case when status = '{$status->value}' then 1 else 0 end) as {$status->value}";
 
             return Submission::query()
                 ->whereNotNull('batch_id')
-                ->when($owner, fn ($query) => $query->where('user_id', $owner->id))
-                ->selectRaw('batch_id, max(user_id) as user_id, min(created_at) as sent_at, count(*) as total, '.implode(', ', array_map($count, [
+                ->when($owner, fn ($query) => $query->where($owner instanceof Admin ? 'admin_id' : 'user_id', $owner->id))
+                ->selectRaw('batch_id, max(user_id) as user_id, max(admin_id) as admin_id, min(created_at) as sent_at, count(*) as total, '.implode(', ', array_map($count, [
                     SubmissionStatus::PENDING, SubmissionStatus::APPROVED, SubmissionStatus::REJECTED,
                 ])).', sum(case when last_error is null then 0 else 1 end) as failed')
-                ->with('user')
+                ->with('user', 'admin')
                 ->groupBy('batch_id')
                 ->orderByDesc('batch_id')
                 ->paginate(20);
         }, __('Unable to retrieve the imports'));
     }
 
-    private function approveOne(Submission $submission, User $reviewer, bool $includeFlagged, bool $dryRun): array
+    private function approveOne(Submission $submission, Admin $reviewer, bool $includeFlagged, bool $dryRun): array
     {
         if ($skipped = $this->skipFinished($submission)) {
             return $skipped;
@@ -155,7 +156,7 @@ class BulkReview extends BaseService
             : SubmissionReviewed::deliver($this->reviewer->approve($submission, $reviewer), $reviewer));
     }
 
-    private function rejectOne(Submission $submission, User $reviewer, string $reason, bool $dryRun): array
+    private function rejectOne(Submission $submission, Admin $reviewer, string $reason, bool $dryRun): array
     {
         if ($skipped = $this->skipFinished($submission)) {
             return $skipped;

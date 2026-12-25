@@ -19,7 +19,7 @@
             @foreach ($batches as $batch)
                 <tr wire:key="{{ $batch->batch_id }}">
                     <td><a class="font-medium text-primary underline" href="{{ route('admin.batch', $batch->batch_id) }}">{{ \Illuminate\Support\Carbon::parse($batch->sent_at)->isoFormat('lll') }}</a></td>
-                    <td class="break-all">{{ $batch->user->email ?? '–' }}</td>
+                    <td class="break-all">{{ $batch->senderEmail() ?? '–' }}</td>
                     @foreach (['total', 'pending', 'approved', 'rejected', 'failed'] as $column)
                         <td class="tabular-nums">{{ $batch->$column }}</td>
                     @endforeach

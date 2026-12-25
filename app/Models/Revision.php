@@ -23,6 +23,16 @@ class Revision extends Model
     }
 
     /**
+     * Who made the change, if it was staff.
+     *
+     * @return BelongsTo<Admin, $this>
+     */
+    public function admin(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class);
+    }
+
+    /**
      * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo

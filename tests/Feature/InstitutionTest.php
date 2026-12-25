@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Program;
-use App\Utils\Enums\UserRole;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -18,7 +18,7 @@ class InstitutionTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAsRole(UserRole::ADMIN);
+        $this->actingAsRole(AdminRole::ADMIN);
     }
 
     private function payload(array $overrides = []): array

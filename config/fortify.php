@@ -7,8 +7,8 @@ use Laravel\Fortify\Features;
 */
 
 return [
-    'guard' => 'web',
-    'passwords' => 'users',
+    'guard' => 'admin',
+    'passwords' => 'admins',
     'username' => 'email',
     'email' => 'email',
     'lowercase_usernames' => true,

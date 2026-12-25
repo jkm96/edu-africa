@@ -3,21 +3,21 @@
 use App\Http\Controllers\ConfirmSubmissionController;
 use App\Http\Controllers\ContributeController;
 use App\Http\Controllers\SignInController;
-use App\Http\Middleware\EnsureStaff;
 use App\Livewire\Admin;
 use App\Livewire\Contribute;
 use Illuminate\Support\Facades\Route;
 
+// Public pages. Signed-in staff are sent to the admin panel; /docs does the same (see config/scribe.php).
 Route::get('/', function () {
     return view('welcome');
-})->middleware('panel')->name('home');
+})->middleware(['panel', 'not-staff'])->name('home');
 
-Route::middleware(['panel', 'signed', 'throttle:30,1'])->group(function () {
+Route::middleware(['panel', 'not-staff', 'signed', 'throttle:30,1'])->group(function () {
     Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');
     Route::post('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'store']);
 });
 
-// Submission panel, for everyone except staff
+// Submission panel
 Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(function () {
     Route::middleware(['not-staff', 'throttle:30,1'])->controller(SignInController::class)->group(function () {
         Route::get('sign-in', 'create')->name('sign-in');
@@ -32,9 +32,9 @@ Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(fun
         Route::get('new', Contribute\Submit::class)->name('create');
         Route::get('correct/{institution:slug}', Contribute\Submit::class)->name('correct');
         Route::get('track', [ContributeController::class, 'track'])->middleware('throttle:30,1')->name('track');
-        Route::get('mine', Contribute\Mine::class)->middleware('auth')->name('mine');
+        Route::get('mine', Contribute\Mine::class)->middleware('auth:web')->name('mine');
 
-        Route::middleware(['auth', 'can:import'])->controller(ContributeController::class)->group(function () {
+        Route::middleware(['auth:web', 'can:import'])->controller(ContributeController::class)->group(function () {
             Route::get('import', 'import')->name('import');
             Route::post('import', 'storeImport')->middleware('throttle:10,1');
             Route::get('import/template', 'template')->name('import.template');
@@ -44,13 +44,13 @@ Route::middleware('panel')->prefix('contribute')->name('contribute.')->group(fun
 
 // Admin panel. Fortify adds the sign-in pages.
 Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('invitation/{user}', [SignInController::class, 'invitation'])->middleware(['signed', 'throttle:10,1'])->name('invitation');
-    Route::middleware(['auth', EnsureStaff::class, 'password.confirm'])->group(function () {
+    Route::get('invitation/{admin}', [SignInController::class, 'invitation'])->middleware(['signed', 'throttle:10,1'])->name('invitation');
+    Route::middleware(['auth:admin', 'password.confirm'])->group(function () {
         Route::view('two-factor', 'auth.two-factor')->name('two-factor');
         Route::get('two-factor/recovery-codes', [SignInController::class, 'recoveryCodes'])->name('two-factor.codes');
     });
 
-    Route::middleware(['auth', 'staff'])->group(function () {
+    Route::middleware('staff')->group(function () {
         Route::get('/', Admin\Dashboard::class)->name('dashboard');
         Route::get('submissions', Admin\Queue::class)->name('queue');
         Route::get('submissions/{submission}', Admin\SubmissionPage::class)->name('submission');
@@ -65,6 +65,9 @@ Route::middleware('panel')->prefix('admin')->name('admin.')->group(function () {
             Route::get('import/template', 'template')->name('import.template');
         });
         Route::get('tags', Admin\Tags::class)->name('tags');
-        Route::get('users', Admin\Users::class)->middleware('password.confirm:password.confirm,1800')->name('users');
+        Route::middleware('password.confirm:password.confirm,1800')->group(function () {
+            Route::get('users', Admin\Team::class)->name('team');
+            Route::get('users/contributors', Admin\Contributors::class)->name('contributors');
+        });
     });
 });

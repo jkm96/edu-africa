@@ -7,6 +7,7 @@ use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Program;
 use App\Models\Submission;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,7 +36,7 @@ class SubmissionTest extends TestCase
         ], $overrides);
     }
 
-    private function submitAs(UserRole $role, array $body): Submission
+    private function submitAs(UserRole|AdminRole $role, array $body): Submission
     {
         $this->actingAsRole($role);
         $reference = $this->postJson('/api/v1/submissions', $body)->assertStatus(202)->json('data.reference');
@@ -128,7 +129,7 @@ class SubmissionTest extends TestCase
 
         $this->postJson($url)->assertForbidden();
 
-        $moderator = $this->actingAsRole(UserRole::MODERATOR);
+        $moderator = $this->actingAsRole(AdminRole::MODERATOR);
         $this->postJson($url)->assertOk()->assertJsonPath('data.status', 'approved');
         $this->postJson($url)->assertStatus(409)->assertJsonPath('message', 'Submission is approved, not pending');
 
@@ -139,7 +140,7 @@ class SubmissionTest extends TestCase
         $this->assertDatabaseHas('revisions', [
             'revisionable_id' => $institution->id,
             'submission_id' => $submission->id,
-            'user_id' => $moderator->id,
+            'admin_id' => $moderator->id,
         ]);
     }
 
@@ -149,7 +150,7 @@ class SubmissionTest extends TestCase
             'country' => 'KE', 'region' => null, 'city' => 'Nairobi', 'postal_code' => null, 'latitude' => null, 'longitude' => null,
         ]);
         $submission = $this->submitAs(UserRole::CONTRIBUTOR, $this->body());
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
 
         $this->postJson("/api/v1/admin/submissions/{$submission->reference}/approve")->assertOk();
         $this->assertDatabaseCount('locations', 1);
@@ -167,7 +168,7 @@ class SubmissionTest extends TestCase
         $oldLocation = $institution->location_id;
         $this->assertSame('111', $institution->refresh()->phone);
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $this->postJson("/api/v1/admin/submissions/{$submission->reference}/approve")->assertOk();
         $this->assertSame('222', $institution->refresh()->phone);
         $this->assertSame('GH', $institution->location->country);
@@ -180,7 +181,7 @@ class SubmissionTest extends TestCase
     public function test_a_revert_does_not_overwrite_later_changes(): void
     {
         $submission = $this->submitAs(UserRole::CONTRIBUTOR, $this->body());
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $url = "/api/v1/admin/submissions/{$submission->reference}";
         $this->postJson("{$url}/approve")->assertOk();
         $this->patchJson('/api/v1/institutions/'.Institution::sole()->id, ['phone' => '333'])->assertOk();
@@ -244,7 +245,7 @@ class SubmissionTest extends TestCase
         $last = $this->submitAs(UserRole::CONTRIBUTOR, $this->body('Last College'));
         Institution::factory()->create(['name' => 'Taken College']);
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $body = ['action' => 'approve', 'references' => array_column([$good, $flagged, $broken, $last], 'reference')];
         $url = '/api/v1/admin/submissions/bulk-review';
 
@@ -281,7 +282,7 @@ class SubmissionTest extends TestCase
         $batch = $response->json('data.batch_id');
         $this->assertSame(['Alpha College'], Institution::pluck('name')->all());
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $this->postJson('/api/v1/admin/submissions/bulk-review', ['action' => 'approve', 'batch_id' => $batch, 'dry_run' => true])
             ->assertJsonPath('data', ['would_process' => 0, 'would_skip' => 1]);
         $this->postJson('/api/v1/admin/submissions/bulk-review', ['action' => 'approve', 'batch_id' => $batch])->assertStatus(202);
@@ -303,7 +304,7 @@ class SubmissionTest extends TestCase
 
     public function test_a_batch_larger_than_one_chunk_is_finished(): void
     {
-        $moderator = $this->actingAsRole(UserRole::MODERATOR);
+        $moderator = $this->actingAsRole(AdminRole::MODERATOR);
         $rows = array_map(fn ($i) => "College Number {$i},college,public,KE,Nakuru,", range(1, 130));
         $batch = $this->post('/api/v1/submissions/import', ['accept_licence' => '1', 'file' => $this->csv(...$rows)])->json('data.batch_id');
 

@@ -7,6 +7,7 @@ use App\Mail\ConfirmSubmission;
 use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Submission;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -133,7 +134,7 @@ class ContributeTest extends TestCase
         }
         $this->assertSame('pending', $submission->refresh()->status->value);
 
-        $this->actingAs($submission->user);
+        $this->actingAs($submission->user, 'web');
         Livewire::test(Contribute\Mine::class)->call('withdraw', $submission->reference);
         $this->assertSame('withdrawn', $submission->refresh()->status->value);
         Livewire::withQueryParams(['copy' => $submission->reference])->test(Contribute\Submit::class)->assertSet('form.data.name', 'Lake University');
@@ -150,7 +151,7 @@ class ContributeTest extends TestCase
         $this->post('/contribute/import', ['file' => $file(), 'accept_licence' => '1'])->assertForbidden();
 
         // A password alone must not let staff publish through the public panel.
-        $this->signIn(UserRole::MODERATOR, twoFactor: false);
+        $this->signIn(AdminRole::MODERATOR, twoFactor: false);
         $this->post('/contribute/import', ['file' => $file(), 'accept_licence' => '1'])->assertRedirect(route('admin.dashboard'));
         $this->assertDatabaseCount('submissions', 0);
 

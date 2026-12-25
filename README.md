@@ -51,7 +51,7 @@ php artisan db:seed --class=AdminSeeder    # in production, add --force
 ```
 
 Remove `ADMIN_PASSWORD` from `.env` afterwards, then sign in at `/admin` and set up two-factor authentication.
-Running the seeder again never changes an existing moderator or admin. To add more, use the Users page or
+Running the seeder again never changes an existing staff account. To add more, use the Users page or
 `php artisan admin:invite someone@example.org --role=moderator`.
 
 Submissions are not checked and emails are not sent unless a queue worker runs.
@@ -90,10 +90,12 @@ Without an account, one person can send five submissions an hour.
 
 Moderators and admins review submissions, edit institutions and undo mistakes at `/admin`.
 
-- Staff add institutions and import files here. The pages under `/contribute` send them to the admin panel.
-- **Invite staff** under Users, or with `admin:invite`. They need a password and two-factor authentication.
-- **Make someone a partner** under Users, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
-- **Lost phone:** Users, or `php artisan admin:reset-two-factor someone@example.org`.
+- Staff have their own accounts (table `admins`, guard `admin`), separate from contributors (table `users`, guard `web`).
+- While signed in, staff only see the admin panel. The homepage, `/contribute` and `/docs` send them back to it.
+- Staff add institutions and import files in the panel.
+- **Invite staff** under Users → Team, or with `admin:invite`. They need a password and two-factor authentication. A contributor who becomes a moderator is invited too, and keeps the contributor account.
+- **Make someone a partner** under Users → Contributors, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
+- **Lost phone:** Users → Team, or `php artisan admin:reset-two-factor someone@example.org`.
 - Changing a role or disabling an account ends that person's sessions and revokes their API tokens.
 
 ### Roles and tokens
@@ -109,6 +111,8 @@ Moderators and admins review submissions, edit institutions and undo mistakes at
 php artisan api:token someone@example.org --role=moderator --days=90
 php artisan api:revoke someone@example.org
 ```
+
+If an address has both a contributor and a staff account, add `--role` to say which one you mean.
 
 ### Reviewing in bulk
 

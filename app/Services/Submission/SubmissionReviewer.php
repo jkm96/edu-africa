@@ -3,12 +3,12 @@
 namespace App\Services\Submission;
 
 use App\Exceptions\ApiException;
+use App\Models\Admin;
 use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Program;
 use App\Models\Revision;
 use App\Models\Submission;
-use App\Models\User;
 use App\Utils\Enums\SubmissionKind;
 use App\Utils\Enums\SubmissionStatus;
 use App\Utils\Rules\InstitutionRules;
@@ -27,7 +27,7 @@ class SubmissionReviewer
 {
     public function __construct(private SubmissionChecker $checker) {}
 
-    public function approve(Submission $submission, ?User $reviewer): Submission
+    public function approve(Submission $submission, ?Admin $reviewer): Submission
     {
         return $this->transition($submission, SubmissionStatus::PENDING, $reviewer, function (Submission $submission) {
             $data = $this->validate($submission);
@@ -41,7 +41,7 @@ class SubmissionReviewer
         });
     }
 
-    public function reject(Submission $submission, ?User $reviewer, string $reason): Submission
+    public function reject(Submission $submission, ?Admin $reviewer, string $reason): Submission
     {
         return $this->transition($submission, SubmissionStatus::PENDING, $reviewer, function (Submission $submission) use ($reason) {
             $submission->status = SubmissionStatus::REJECTED;
@@ -49,7 +49,7 @@ class SubmissionReviewer
         });
     }
 
-    public function revert(Submission $submission, ?User $reviewer): Submission
+    public function revert(Submission $submission, ?Admin $reviewer): Submission
     {
         return $this->transition($submission, SubmissionStatus::APPROVED, $reviewer, function (Submission $submission) {
             $submission->kind === SubmissionKind::CREATE
@@ -126,7 +126,7 @@ class SubmissionReviewer
         return ['reference' => $submission->reference, 'outcome' => 'failed', 'reason' => $reason];
     }
 
-    private function transition(Submission $submission, SubmissionStatus $from, ?User $reviewer, Closure $action): Submission
+    private function transition(Submission $submission, SubmissionStatus $from, ?Admin $reviewer, Closure $action): Submission
     {
         return DB::transaction(function () use ($submission, $from, $reviewer, $action) {
             // The lock stops two reviewers from processing the same submission.

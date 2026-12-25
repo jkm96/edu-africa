@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Institution;
 use App\Models\Program;
-use App\Utils\Enums\UserRole;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,7 +16,7 @@ class ProgramTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAsRole(UserRole::ADMIN);
+        $this->actingAsRole(AdminRole::ADMIN);
     }
 
     public function test_it_creates_a_program_using_an_institution_slug(): void

@@ -3,8 +3,8 @@
 namespace App\Jobs;
 
 use App\Mail\BatchReviewed;
+use App\Models\Admin;
 use App\Models\Submission;
-use App\Models\User;
 use App\Services\Submission\SubmissionReviewer;
 use App\Utils\Enums\SubmissionStatus;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -27,7 +27,7 @@ class ProcessSubmissionBatch implements ShouldQueue
     public function __construct(
         public string $batchId,
         public string $action,
-        public User $reviewer,
+        public Admin $reviewer,
         public ?string $reason = null,
         public ?int $beforeId = null,
     ) {}
@@ -66,16 +66,17 @@ class ProcessSubmissionBatch implements ShouldQueue
      */
     private function notifySubmitter(): void
     {
-        $submitter = Submission::where('batch_id', $this->batchId)->first()?->user;
+        $submission = Submission::where('batch_id', $this->batchId)->first();
+        $address = $submission?->senderEmail();
 
-        if ($submitter === null || $submitter->id === $this->reviewer->id || $this->action === 'revert') {
+        if ($address === null || $submission->admin_id === $this->reviewer->id || $this->action === 'revert') {
             return;
         }
 
         $counts = Submission::where('batch_id', $this->batchId)->selectRaw('status, count(*) as total')
             ->groupBy('status')->toBase()->pluck('total', 'status')->map(fn ($total) => (int) $total)->all();
 
-        Mail::to($submitter->email)->queue(new BatchReviewed($this->batchId, $counts));
+        Mail::to($address)->queue(new BatchReviewed($this->batchId, $counts, $submission->admin_id !== null));
     }
 
     /**

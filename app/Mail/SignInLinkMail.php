@@ -16,10 +16,7 @@ class SignInLinkMail extends Mailable implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
-    /**
-     * @param  string|null  $token  null for staff, who must use their password
-     */
-    public function __construct(public ?string $token) {}
+    public function __construct(public string $token) {}
 
     public function envelope(): Envelope
     {
@@ -29,8 +26,7 @@ class SignInLinkMail extends Mailable implements ShouldBeEncrypted, ShouldQueue
     public function content(): Content
     {
         return new Content(text: 'mail.sign-in-link', with: [
-            'url' => $this->token === null ? route('login') : route('contribute.sign-in.confirm', $this->token),
-            'isStaff' => $this->token === null,
+            'url' => route('contribute.sign-in.confirm', $this->token),
         ]);
     }
 }

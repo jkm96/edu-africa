@@ -2,8 +2,8 @@
 
 namespace App\Services\Submission;
 
+use App\Models\Admin;
 use App\Models\Submission;
-use App\Models\User;
 use App\Support\ServiceResponse;
 
 interface SubmissionServiceInterface
@@ -16,7 +16,7 @@ interface SubmissionServiceInterface
      *
      * @param  'approve'|'reject'|'revert'  $action
      */
-    public function review(Submission $submission, string $action, User $reviewer, ?string $reason = null): ServiceResponse;
+    public function review(Submission $submission, string $action, Admin $reviewer, ?string $reason = null): ServiceResponse;
 
     /** Fix a waiting submission before approval. data: Submission */
     public function correct(Submission $submission, array $payload, ?string $sourceUrl): ServiceResponse;

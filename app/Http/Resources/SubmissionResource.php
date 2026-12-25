@@ -25,7 +25,7 @@ class SubmissionResource extends JsonResource
             'institution_id' => $this->institution_id,
             'data' => $this->payload,
             'source_url' => $this->source_url,
-            'submitter_email' => $this->submitter_email ?? $this->user?->email,
+            'submitter_email' => $this->senderEmail(),
             'batch_id' => $this->batch_id,
             'checked' => $this->checked_at !== null,
             'flags' => $this->flags ?? [],

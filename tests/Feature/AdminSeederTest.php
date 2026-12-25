@@ -2,7 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
+use App\Models\Admin;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Database\Seeders\AdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -20,12 +21,12 @@ class AdminSeederTest extends TestCase
         config(['app.admin' => ['email' => 'Root@example.org', 'password' => 'a-long-password-1']]);
         $this->seed(AdminSeeder::class);
 
-        $user = User::sole();
-        $this->assertSame(UserRole::ADMIN, $user->role);
+        $user = Admin::sole();
+        $this->assertSame(AdminRole::ADMIN, $user->role);
         Notification::assertNothingSent();
 
         $this->post('/admin/login', ['email' => 'root@example.org', 'password' => 'a-long-password-1'])->assertRedirect('/admin');
-        $this->assertAuthenticatedAs($user);
+        $this->assertAuthenticatedAs($user, 'admin');
         $this->get('/admin')->assertRedirect(route('admin.two-factor'));
     }
 
@@ -33,21 +34,21 @@ class AdminSeederTest extends TestCase
     {
         config(['app.admin' => ['email' => 'root@example.org', 'password' => 'a-long-password-1']]);
         $this->seed(AdminSeeder::class);
-        $hash = User::sole()->password;
+        $hash = Admin::sole()->password;
 
         config(['app.admin.password' => 'another-password-2']);
         $this->seed(AdminSeeder::class);
-        $this->assertSame($hash, User::sole()->password);
+        $this->assertSame($hash, Admin::sole()->password);
     }
 
-    public function test_an_existing_contributor_becomes_admin(): void
+    public function test_a_contributor_with_the_same_address_stays_separate(): void
     {
-        $user = $this->userWithRole(UserRole::CONTRIBUTOR);
+        $user = $this->accountWithRole(UserRole::CONTRIBUTOR);
         config(['app.admin' => ['email' => $user->email, 'password' => 'a-long-password-1']]);
         $this->seed(AdminSeeder::class);
 
-        $this->assertSame(UserRole::ADMIN, $user->refresh()->role);
-        $this->assertSame(1, $user->session_version);
+        $this->assertSame(UserRole::CONTRIBUTOR, $user->refresh()->role);
+        $this->assertSame($user->email, Admin::sole()->email);
     }
 
     public function test_missing_or_weak_settings_are_refused(): void
@@ -63,6 +64,6 @@ class AdminSeederTest extends TestCase
             }
         }
 
-        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('admins', 0);
     }
 }

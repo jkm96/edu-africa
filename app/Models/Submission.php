@@ -54,11 +54,26 @@ class Submission extends Model
     }
 
     /**
-     * @return BelongsTo<User, $this>
+     * The sender, if it was staff.
+     *
+     * @return BelongsTo<Admin, $this>
+     */
+    public function admin(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class);
+    }
+
+    /**
+     * @return BelongsTo<Admin, $this>
      */
     public function reviewer(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'reviewed_by');
+        return $this->belongsTo(Admin::class, 'reviewed_by');
+    }
+
+    public function senderEmail(): ?string
+    {
+        return $this->admin->email ?? $this->user->email ?? $this->submitter_email;
     }
 
     /**

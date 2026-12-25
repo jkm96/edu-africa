@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 /**
- * Passwordless sign-in for contributors and partners.
+ * Passwordless sign-in for contributors and partners. It never opens a staff account.
  */
 class SignInService extends BaseService
 {
@@ -34,16 +34,12 @@ class SignInService extends BaseService
                 return;
             }
 
-            // A link would let staff skip two-factor authentication.
-            $token = $user?->isStaff() ? null : Str::random(64);
-
-            if ($token !== null) {
-                SignInLink::create([
-                    'email' => $email,
-                    'token_hash' => hash('sha256', $token),
-                    'expires_at' => now()->addMinutes(15),
-                ]);
-            }
+            $token = Str::random(64);
+            SignInLink::create([
+                'email' => $email,
+                'token_hash' => hash('sha256', $token),
+                'expires_at' => now()->addMinutes(15),
+            ]);
 
             Mail::to($email)->queue(new SignInLinkMail($token));
         }, __('Unable to send the link'), __('Check your email for a sign-in link.'));
@@ -68,7 +64,7 @@ class SignInService extends BaseService
                 ['name' => Str::before($link->email, '@'), 'password' => Str::random(40)]
             );
 
-            if ($user->isStaff() || $user->isDisabled()) {
+            if ($user->isDisabled()) {
                 throw new ApiException(403, __('This account cannot sign in with a link.'));
             }
 

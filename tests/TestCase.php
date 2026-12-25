@@ -2,44 +2,47 @@
 
 namespace Tests;
 
+use App\Models\Admin;
 use App\Models\User;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\Sanctum;
 
 abstract class TestCase extends BaseTestCase
 {
-    protected function userWithRole(UserRole $role): User
+    /**
+     * @return ($role is AdminRole ? Admin : User)
+     */
+    protected function accountWithRole(UserRole|AdminRole $role): User|Admin
     {
-        $user = User::factory()->make();
-        $user->role = $role;
-        $user->save();
+        $account = $role instanceof AdminRole ? Admin::factory()->make() : User::factory()->make();
+        $account->forceFill(['role' => $role])->save();
 
-        return $user;
+        return $account;
     }
 
-    protected function actingAsRole(UserRole $role): User
+    protected function actingAsRole(UserRole|AdminRole $role): User|Admin
     {
-        return Sanctum::actingAs($this->userWithRole($role), ['*']);
+        return Sanctum::actingAs($this->accountWithRole($role), ['*']);
     }
 
     /**
-     * Sign in to the panels. Staff get two-factor authentication unless told otherwise.
+     * Sign in to the panels, instead of whoever was signed in. Staff get two-factor authentication unless told otherwise.
      */
-    protected function signIn(UserRole $role, bool $twoFactor = true): User
+    protected function signIn(UserRole|AdminRole $role, bool $twoFactor = true): User|Admin
     {
-        $user = $this->userWithRole($role);
+        $account = $this->accountWithRole($role);
 
-        if ($twoFactor && $user->isStaff()) {
-            $user->forceFill([
-                'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'),
-                'two_factor_recovery_codes' => encrypt('["one"]'),
-                'two_factor_confirmed_at' => now(),
-            ])->save();
+        if ($twoFactor && $account instanceof Admin) {
+            $account->forceFill(Admin::factory()->withTwoFactor()->raw(['email' => $account->email]))->save();
+            $account->forceFill(['role' => $role])->save();
         }
 
-        $this->actingAs($user);
+        Auth::forgetGuards();
+        $this->actingAs($account, $account instanceof Admin ? 'admin' : 'web');
 
-        return $user;
+        return $account;
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-use App\Models\User;
+use App\Models\Admin;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -17,17 +17,17 @@ class StaffInvitation extends Notification implements ShouldBeEncrypted, ShouldQ
     /**
      * @return list<string>
      */
-    public function via(User $user): array
+    public function via(Admin $admin): array
     {
         return ['mail'];
     }
 
-    public function toMail(User $user): MailMessage
+    public function toMail(Admin $admin): MailMessage
     {
         return (new MailMessage)
             ->subject(__('Your EduAfrika moderator account'))
             ->line(__('You can now review submissions on EduAfrika. Set a password to begin.'))
-            ->action(__('Set password'), URL::temporarySignedRoute('admin.invitation', now()->addDays(3), ['user' => $user->id]))
+            ->action(__('Set password'), URL::temporarySignedRoute('admin.invitation', now()->addDays(3), ['admin' => $admin->id]))
             ->line(__('The link works for three days, until you set a password.'));
     }
 }

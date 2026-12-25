@@ -179,7 +179,7 @@ class InstitutionPage extends AdminComponent
 
     public function render(TagServiceInterface $tags)
     {
-        $history = Revision::with('user')
+        $history = Revision::with('user', 'admin')
             ->where(fn ($query) => $query->whereMorphedTo('revisionable', $this->institution)
                 ->orWhere(fn ($query) => $query
                     ->where('revisionable_type', (new Program)->getMorphClass())

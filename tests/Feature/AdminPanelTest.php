@@ -5,17 +5,21 @@ namespace Tests\Feature;
 use App\Livewire\Admin;
 use App\Mail\BatchReviewed;
 use App\Mail\SubmissionReviewed;
+use App\Models\Admin as Staff;
 use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Submission;
 use App\Models\Tag;
 use App\Models\User;
+use App\Services\Admin\AdminService;
 use App\Services\Submission\SubmissionIntake;
-use App\Services\User\UserService;
+use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -25,7 +29,7 @@ class AdminPanelTest extends TestCase
 
     private const COMPONENTS = [
         Admin\Dashboard::class, Admin\Queue::class, Admin\Batches::class,
-        Admin\Institutions::class, Admin\Tags::class, Admin\Users::class,
+        Admin\Institutions::class, Admin\Tags::class, Admin\Team::class, Admin\Contributors::class,
     ];
 
     private function submit(array $data = [], ?Institution $target = null, ?User $user = null): Submission
@@ -36,7 +40,7 @@ class AdminPanelTest extends TestCase
         ];
 
         return app(SubmissionIntake::class)
-            ->submit($payload, $target, 'https://example.org/about', $user ?? $this->userWithRole(UserRole::CONTRIBUTOR), null, '127.0.0.1')
+            ->submit($payload, $target, 'https://example.org/about', $user ?? $this->accountWithRole(UserRole::CONTRIBUTOR), null, '127.0.0.1')
             ->data->refresh();
     }
 
@@ -53,7 +57,7 @@ class AdminPanelTest extends TestCase
         $submission = $this->submit();
         $institution = $this->institution();
         $pages = ['/admin', '/admin/submissions', "/admin/submissions/$submission->reference", '/admin/batches',
-            '/admin/institutions', "/admin/institutions/$institution->id", '/admin/tags', '/admin/users'];
+            '/admin/institutions', "/admin/institutions/$institution->id", '/admin/tags', '/admin/users', '/admin/users/contributors'];
 
         foreach ($pages as $page) {
             $this->get($page)->assertRedirect(route('login'));
@@ -62,17 +66,17 @@ class AdminPanelTest extends TestCase
         foreach ([UserRole::CONTRIBUTOR, UserRole::PARTNER] as $role) {
             $this->signIn($role);
             foreach ($pages as $page) {
-                $this->get($page)->assertForbidden();
+                $this->get($page)->assertRedirect(route('login'));
             }
         }
 
-        $this->signIn(UserRole::ADMIN, twoFactor: false);
+        $this->signIn(AdminRole::ADMIN, twoFactor: false);
         foreach ($pages as $page) {
             $this->get($page)->assertRedirect(route('admin.two-factor'));
         }
 
-        $this->signIn(UserRole::MODERATOR);
-        foreach (array_diff($pages, ['/admin/users']) as $page) {
+        $this->signIn(AdminRole::MODERATOR);
+        foreach (array_diff($pages, ['/admin/users', '/admin/users/contributors']) as $page) {
             $this->get($page)->assertOk();
         }
         $this->withSession(['auth.password_confirmed_at' => time()])->get('/admin/users')->assertForbidden();
@@ -80,25 +84,24 @@ class AdminPanelTest extends TestCase
 
     public function test_components_refuse_direct_calls(): void
     {
-        foreach ([[UserRole::PARTNER, true], [UserRole::ADMIN, false]] as [$role, $twoFactor]) {
+        foreach ([[UserRole::PARTNER, true], [AdminRole::ADMIN, false]] as [$role, $twoFactor]) {
             $this->signIn($role, $twoFactor);
             foreach (self::COMPONENTS as $component) {
                 Livewire::test($component)->assertForbidden();
             }
         }
 
-        $this->signIn(UserRole::MODERATOR);
-        Livewire::test(Admin\Users::class)->assertForbidden();
+        $this->signIn(AdminRole::MODERATOR);
+        Livewire::test(Admin\Team::class)->assertForbidden();
     }
 
     public function test_an_action_is_refused_after_access_is_lost(): void
     {
         $submission = $this->submit();
-        $user = $this->signIn(UserRole::MODERATOR);
+        $user = $this->signIn(AdminRole::MODERATOR);
         $page = Livewire::test(Admin\SubmissionPage::class, ['submission' => $submission]);
 
-        $user->role = UserRole::CONTRIBUTOR;
-        $user->save();
+        $user->forceFill(['disabled_at' => now()])->save();
 
         $page->call('approve')->assertForbidden();
         $this->assertSame('pending', $submission->refresh()->status->value);
@@ -106,7 +109,7 @@ class AdminPanelTest extends TestCase
 
     public function test_users_page_needs_a_fresh_password(): void
     {
-        $this->signIn(UserRole::ADMIN);
+        $this->signIn(AdminRole::ADMIN);
         $this->get('/admin/users')->assertRedirect(route('password.confirm'));
         $this->withSession(['auth.password_confirmed_at' => time()])->get('/admin/users')->assertOk();
         $this->withSession(['auth.password_confirmed_at' => time() - 1900])->get('/admin/users')->assertRedirect(route('password.confirm'));
@@ -116,7 +119,7 @@ class AdminPanelTest extends TestCase
     {
         Mail::fake();
         $submission = $this->submit();
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         $page = Livewire::test(Admin\SubmissionPage::class, ['submission' => $submission])
             ->call('edit')
@@ -150,7 +153,7 @@ class AdminPanelTest extends TestCase
     {
         $institution = $this->institution(['phone' => '111']);
         $submission = $this->submit(['phone' => '<b>222</b>'], $institution);
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         $this->get("/admin/submissions/$submission->reference")->assertOk()
             ->assertSeeInOrder(['Phone', '111', '<b>222</b>'])->assertDontSee('<b>222</b>', false);
@@ -162,7 +165,7 @@ class AdminPanelTest extends TestCase
         $submission = $this->submit();
         $this->assertContains('possible_duplicate', $submission->flags);
 
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
         $this->get("/admin/submissions/$submission->reference")->assertSee('Possible duplicates')->assertSee('University of Lake');
     }
 
@@ -170,7 +173,7 @@ class AdminPanelTest extends TestCase
     {
         Mail::fake();
         $submission = $this->submit();
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         Livewire::test(Admin\SubmissionPage::class, ['submission' => $submission])
             ->call('reject')->assertHasErrors('reason')
@@ -185,7 +188,7 @@ class AdminPanelTest extends TestCase
     {
         $clean = $this->submit();
         $flagged = $this->submit(['name' => 'See www.spam.test']);
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         $queue = Livewire::test(Admin\Queue::class)
             ->assertSeeInOrder(['Lake University', 'See www.spam.test'])
@@ -207,7 +210,7 @@ class AdminPanelTest extends TestCase
         $this->submit();
         $this->submit(['name' => 'Accra College', 'location' => ['country' => 'GH']]);
         $this->submit(['phone' => '5'], $this->institution());
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         Livewire::test(Admin\Queue::class)
             ->set('filters.country', 'GH')->assertSee('Accra College')->assertDontSee('Lake University')
@@ -220,7 +223,7 @@ class AdminPanelTest extends TestCase
     public function test_a_batch_is_approved_and_the_sender_gets_one_summary(): void
     {
         Mail::fake();
-        $partner = $this->userWithRole(UserRole::PARTNER);
+        $partner = $this->accountWithRole(UserRole::PARTNER);
         $batch = '01jz0000000000000000000000';
         foreach (['One', 'Two'] as $name) {
             Submission::create([
@@ -228,7 +231,7 @@ class AdminPanelTest extends TestCase
                 'payload' => ['name' => $name, 'type' => 'college', 'ownership_type' => 'public', 'location' => ['country' => 'KE']],
             ]);
         }
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         $this->get('/admin/batches')->assertSee($partner->email);
         Livewire::test(Admin\BatchPage::class, ['batch' => $batch])
@@ -244,7 +247,7 @@ class AdminPanelTest extends TestCase
     {
         $institution = $this->institution();
         $tag = Tag::create(['name' => 'STEM', 'slug' => 'stem']);
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         $page = Livewire::test(Admin\InstitutionPage::class, ['institution' => $institution])
             ->call('save')->assertHasErrors('form.data')
@@ -275,7 +278,7 @@ class AdminPanelTest extends TestCase
     public function test_an_admin_deletes_and_restores(): void
     {
         $institution = $this->institution();
-        $this->signIn(UserRole::ADMIN);
+        $this->signIn(AdminRole::ADMIN);
 
         Livewire::test(Admin\InstitutionPage::class, ['institution' => $institution])->call('delete')->assertRedirect(route('admin.institutions'));
         $this->assertSoftDeleted($institution);
@@ -285,7 +288,7 @@ class AdminPanelTest extends TestCase
 
     public function test_tags(): void
     {
-        $this->signIn(UserRole::ADMIN);
+        $this->signIn(AdminRole::ADMIN);
         Livewire::test(Admin\Tags::class)
             ->set('name', 'Open Learning')->call('save')->assertHasNoErrors()
             ->set('name', 'Other')->set('slug', 'open-learning')->call('save')->assertHasErrors('slug')
@@ -296,11 +299,12 @@ class AdminPanelTest extends TestCase
 
     public function test_users_and_tokens(): void
     {
-        $admin = $this->signIn(UserRole::ADMIN);
-        $user = $this->userWithRole(UserRole::CONTRIBUTOR);
+        $admin = $this->signIn(AdminRole::ADMIN);
+        $user = $this->accountWithRole(UserRole::CONTRIBUTOR);
 
-        $page = Livewire::test(Admin\Users::class)
-            ->call('manage', $user->id)->set('newRole', 'partner')->call('changeRole')
+        $page = Livewire::test(Admin\Contributors::class)
+            ->call('manage', $user->id)->set('newRole', 'admin')->call('changeRole')->assertHasErrors('newRole')
+            ->set('newRole', 'partner')->call('changeRole')
             ->set('tokenName', 'import job')->call('issueToken')->assertHasNoErrors();
         $this->assertSame(UserRole::PARTNER, $user->refresh()->role);
         $this->assertSame(1, $user->tokens()->count());
@@ -311,15 +315,25 @@ class AdminPanelTest extends TestCase
         $this->assertTrue($user->refresh()->isDisabled());
         $this->assertSame(0, $user->tokens()->count());
 
+        $page = Livewire::test(Admin\Team::class)->assertDontSee($user->email);
         $page->call('manage', $admin->id)->set('newRole', 'moderator')->call('changeRole')->call('setDisabled', true);
-        $this->assertSame(UserRole::ADMIN, $admin->refresh()->role);
+        $this->assertSame(AdminRole::ADMIN, $admin->refresh()->role);
         $this->assertFalse($admin->isDisabled());
+
+        // A contributor becomes a moderator by invitation, and keeps the first account.
+        $page->set('inviteEmail', $user->email)->call('invite')->assertHasNoErrors()->assertSee($user->email);
+        $invited = Staff::where('email', $user->email)->sole();
+        $this->assertSame(AdminRole::MODERATOR, $invited->role);
+        $this->assertSame(UserRole::PARTNER, $user->refresh()->role);
+        $page->call('manage', $invited->id)->set('newRole', 'admin')->call('changeRole');
+        $page->call('manage', $admin->id)->call('setDisabled', true);
+        $this->assertTrue($admin->refresh()->isDisabled());
     }
 
     public function test_the_token_of_a_disabled_user_stops_working(): void
     {
-        $user = $this->userWithRole(UserRole::ADMIN);
-        $token = app(UserService::class)->issueToken($user, 'x', 1)->data;
+        $user = $this->accountWithRole(AdminRole::ADMIN);
+        $token = app(AdminService::class)->issueToken($user, 'x', 1)->data;
         $user->forceFill(['disabled_at' => now()])->save();
 
         $this->withToken($token)->getJson('/api/v1/admin/submissions')->assertForbidden();
@@ -328,7 +342,7 @@ class AdminPanelTest extends TestCase
     public function test_the_dashboard_warns_when_checks_stop(): void
     {
         $submission = $this->submit();
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
         $this->get('/admin')->assertOk()->assertDontSee('worker may have stopped');
 
         Submission::whereKey($submission->id)->toBase()->update(['checked_at' => null, 'updated_at' => now()->subHour()]);
@@ -343,22 +357,31 @@ class AdminPanelTest extends TestCase
         $this->assertMatchesRegularExpression("/script-src 'self' 'nonce-[^']{20,}'/", $policy);
     }
 
-    public function test_staff_are_sent_from_the_submission_panel_to_the_admin_panel(): void
+    public function test_signed_in_staff_cannot_open_public_pages(): void
     {
         $slug = $this->institution()->slug;
-        $this->signIn(UserRole::ADMIN);
+        $this->signIn(AdminRole::ADMIN);
 
         foreach (['', '/new', "/correct/$slug", '/track', '/mine', '/import', '/import/template', '/sign-in', '/sign-in/abc'] as $page) {
             $this->get('/contribute'.$page)->assertRedirect(route('admin.dashboard'));
         }
 
         $this->post('/contribute/sign-in/abc')->assertRedirect(route('admin.dashboard'));
-        $this->get('/')->assertOk()->assertSee('Admin panel')->assertDontSee('href="'.route('contribute.home').'"', false);
+        $submission = $this->submit();
+        $link = URL::temporarySignedRoute('submissions.confirm', now()->addHour(), ['submission' => $submission->reference]);
+        foreach (['/', '/docs', '/docs.openapi', '/docs.postman', $link] as $page) {
+            $this->get($page)->assertRedirect(route('admin.dashboard'));
+        }
+        $this->post($link)->assertRedirect(route('admin.dashboard'));
+
+        // Signed out, the pages are back.
+        Auth::forgetGuards();
+        $this->get('/')->assertOk();
     }
 
     public function test_staff_add_an_institution_and_import_a_file(): void
     {
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
         $this->get('/admin/institutions/new')->assertOk();
         Livewire::test(Admin\InstitutionCreate::class)
             ->call('save')->assertHasErrors('form.data.name')
@@ -376,14 +399,14 @@ class AdminPanelTest extends TestCase
         $this->assertDatabaseHas('institutions', ['name' => 'Lake University']);
 
         $this->signIn(UserRole::PARTNER);
+        $this->get('/admin/import')->assertRedirect(route('login'));
         Livewire::test(Admin\InstitutionCreate::class)->assertForbidden();
-        $this->get('/admin/import')->assertForbidden();
     }
 
     public function test_the_dashboard_counts_unconfirmed_submissions(): void
     {
         $submission = Submission::create(['kind' => 'create', 'status' => 'unverified', 'payload' => ['name' => 'Quiet College'], 'submitter_email' => 'a@example.org']);
-        $this->signIn(UserRole::MODERATOR);
+        $this->signIn(AdminRole::MODERATOR);
 
         Livewire::test(Admin\Dashboard::class)->assertViewHas('unconfirmed', 1)->assertViewHas('waiting', 0)->assertSee('Email not confirmed');
         $this->get('/admin/submissions?f[status]=unverified')->assertOk()->assertSee('Quiet College');

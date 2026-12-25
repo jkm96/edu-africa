@@ -7,7 +7,7 @@ use App\Models\Institution;
 use App\Models\Location;
 use App\Models\Program;
 use App\Models\Tag;
-use App\Utils\Enums\UserRole;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -75,7 +75,7 @@ class CatalogueTest extends TestCase
 
     public function test_contacts_are_managed_within_their_institution(): void
     {
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $institution = Institution::factory()->create();
         $url = "/api/v1/institutions/{$institution->slug}/contacts";
 
@@ -95,7 +95,7 @@ class CatalogueTest extends TestCase
 
     public function test_tags_are_created_and_assigned(): void
     {
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $institution = Institution::factory()->create();
 
         $tag = $this->postJson('/api/v1/tags', ['name' => 'STEM', 'slug' => 'stem'])->assertCreated()->json('data.id');
@@ -108,7 +108,7 @@ class CatalogueTest extends TestCase
         $this->putJson("/api/v1/institutions/{$institution->id}/tags", ['tags' => []])->assertOk()->assertJsonPath('data', []);
 
         $this->deleteJson("/api/v1/tags/{$tag}")->assertForbidden();
-        $this->actingAsRole(UserRole::ADMIN);
+        $this->actingAsRole(AdminRole::ADMIN);
         $this->deleteJson("/api/v1/tags/{$tag}")->assertOk();
     }
 
@@ -127,7 +127,7 @@ class CatalogueTest extends TestCase
         Tag::factory()->create();
         $this->getJson('/api/v1/tags', ['If-None-Match' => $etag])->assertOk();
 
-        $this->actingAsRole(UserRole::MODERATOR);
+        $this->actingAsRole(AdminRole::MODERATOR);
         $this->assertStringContainsString('private', $this->getJson('/api/v1/admin/submissions')->headers->get('Cache-Control'));
         $this->assertStringNotContainsString('public', $this->getJson('/api/v1/tags/999')->assertNotFound()->headers->get('Cache-Control'));
     }

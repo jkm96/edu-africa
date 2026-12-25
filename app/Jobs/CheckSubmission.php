@@ -31,8 +31,8 @@ class CheckSubmission implements ShouldQueue
             'checked_at' => now(),
         ]);
 
-        $isTrusted = $submission->user !== null
-            && in_array('import', $submission->user->role->abilities(), true);
+        $isTrusted = $submission->admin_id !== null
+            || in_array('import', $submission->user?->role->abilities() ?? [], true);
 
         if (! $isTrusted || $submission->kind !== SubmissionKind::CREATE || $submission->original_payload !== null || $submission->needsAttention()) {
             return;

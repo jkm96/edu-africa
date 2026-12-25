@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Actions\Fortify\ResetUserPassword;
-use App\Models\User;
+use App\Models\Admin;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -42,15 +42,15 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)->by('2fa:'.$request->session()->get('login.id')));
     }
 
-    private function findStaff(Request $request): ?User
+    private function findStaff(Request $request): ?Admin
     {
-        $user = User::where('email', Str::lower((string) $request->string('email')))->first();
-        $allowed = $user !== null && $user->isStaff() && ! $user->isDisabled();
+        $admin = Admin::where('email', Str::lower((string) $request->string('email')))->first();
+        $allowed = $admin !== null && ! $admin->isDisabled();
 
         // Always check a hash, so that the time taken does not show whether the account exists.
         static $dummy = null;
-        $hash = $allowed ? $user->password : ($dummy ??= Hash::make(Str::random()));
+        $hash = $allowed ? $admin->password : ($dummy ??= Hash::make(Str::random()));
 
-        return Hash::check((string) $request->string('password'), $hash) && $allowed ? $user : null;
+        return Hash::check((string) $request->string('password'), $hash) && $allowed ? $admin : null;
     }
 }

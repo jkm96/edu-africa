@@ -9,7 +9,7 @@
             <x-layouts.nav-link :href="route('admin.institutions')" :active="request()->routeIs('admin.institutions', 'admin.institution', 'admin.institution.create')">{{ __('Institutions') }}</x-layouts.nav-link>
             <x-layouts.nav-link :href="route('admin.tags')" :active="request()->routeIs('admin.tags')">{{ __('Tags') }}</x-layouts.nav-link>
             @can('manage-users')
-                <x-layouts.nav-link :href="route('admin.users')" :active="request()->routeIs('admin.users')">{{ __('Users') }}</x-layouts.nav-link>
+                <x-layouts.nav-link :href="route('admin.team')" :active="request()->routeIs('admin.team', 'admin.contributors')">{{ __('Users') }}</x-layouts.nav-link>
             @endcan
         </nav>
         <form method="post" action="{{ route('logout') }}">

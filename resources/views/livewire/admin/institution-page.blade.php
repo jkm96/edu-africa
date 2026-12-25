@@ -68,7 +68,7 @@
                 <li wire:key="revision-{{ $entry->id }}" class="py-2">
                     <span class="font-medium">{{ __("panel.action.{$entry->action}") }}</span>
                     <time datetime="{{ $entry->created_at->toIso8601String() }}">{{ $entry->created_at->isoFormat('lll') }}</time>
-                    {{ $entry->user->name ?? __('the system') }}
+                    {{ $entry->admin->name ?? $entry->user->name ?? __('the system') }}
                     @if ($entry->revisionable_type !== $institution->getMorphClass())
                         ({{ __('program') }} {{ $entry->after['name'] ?? $entry->before['name'] ?? $entry->revisionable_id }})
                     @endif

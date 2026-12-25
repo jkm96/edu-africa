@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Utils\Enums\UserRole;
+use App\Models\Admin;
+use App\Utils\Enums\AdminRole;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -30,20 +30,18 @@ class AdminSeeder extends Seeder
         }
 
         $email = Str::lower($validator->validated()['ADMIN_EMAIL']);
-        $user = User::firstOrNew(['email' => $email]);
+        $admin = Admin::firstOrNew(['email' => $email]);
 
         // Running this again must not undo a later password change, or enable a disabled account.
-        if ($user->exists && ($user->isStaff() || $user->isDisabled())) {
-            $this->command->warn("{$email} already exists as {$user->role->value}. Nothing was changed.");
+        if ($admin->exists) {
+            $this->command->warn("{$email} already exists as {$admin->role->value}. Nothing was changed.");
 
             return;
         }
 
-        $user->name ??= 'System admin';
-        $user->password = $validator->validated()['ADMIN_PASSWORD'];
-        $user->forceFill(['role' => UserRole::ADMIN, 'email_verified_at' => now(), 'password_set_at' => now()]);
-        $user->signOutEverywhere();
-        $user->save();
+        $admin->name = 'System admin';
+        $admin->password = $validator->validated()['ADMIN_PASSWORD'];
+        $admin->forceFill(['role' => AdminRole::ADMIN, 'password_set_at' => now()])->save();
 
         $this->command->info("Admin {$email} is ready. Sign in at ".route('login').'.');
     }

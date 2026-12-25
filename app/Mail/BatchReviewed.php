@@ -15,7 +15,7 @@ class BatchReviewed extends Mailable implements ShouldQueue
     /**
      * @param  array<string, int>  $counts  submissions by status
      */
-    public function __construct(public string $batchId, public array $counts) {}
+    public function __construct(public string $batchId, public array $counts, public bool $forStaff = false) {}
 
     public function envelope(): Envelope
     {
@@ -25,7 +25,9 @@ class BatchReviewed extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(text: 'mail.batch-reviewed', with: [
-            'url' => route('contribute.mine', ['batch' => $this->batchId]),
+            'url' => $this->forStaff
+                ? route('admin.batch', $this->batchId)
+                : route('contribute.mine', ['batch' => $this->batchId]),
         ]);
     }
 }

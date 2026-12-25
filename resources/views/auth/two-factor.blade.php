@@ -1,4 +1,4 @@
-@php($user = auth()->user())
+@php($user = auth('admin')->user())
 
 <x-layouts.base :title="__('Two-factor authentication')" width="max-w-md">
     @if ($user->two_factor_confirmed_at)

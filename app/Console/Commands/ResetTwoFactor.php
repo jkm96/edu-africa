@@ -2,10 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\User;
-use App\Services\User\UserService;
+use App\Services\Admin\AdminService;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class ResetTwoFactor extends Command
 {
@@ -13,11 +11,11 @@ class ResetTwoFactor extends Command
 
     protected $description = 'Remove two-factor authentication from an account whose phone was lost';
 
-    public function handle(UserService $users): int
+    public function handle(AdminService $admins): int
     {
-        $user = User::where('email', Str::lower($this->argument('email')))->first() ?? $this->fail('User not found.');
+        $admin = $admins->find((string) $this->argument('email')) ?? $this->fail('Staff account not found.');
 
-        $result = $users->resetTwoFactor($user);
+        $result = $admins->resetTwoFactor($admin);
         $result->failed() && $this->fail($result->message);
         $this->info($result->message.'.');
 

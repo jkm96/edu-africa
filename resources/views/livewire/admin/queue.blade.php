@@ -49,7 +49,7 @@
                     <td><a class="font-medium text-primary underline" href="{{ route('admin.submission', $submission) }}">{{ $name }}</a></td>
                     <td>{{ __("panel.kind.{$submission->kind->value}") }}</td>
                     <td>{{ Countries::name($submission->payload['location']['country'] ?? $submission->institution?->location?->country) ?? '–' }}</td>
-                    <td class="break-all">{{ $submission->user->email ?? $submission->submitter_email }}</td>
+                    <td class="break-all">{{ $submission->senderEmail() }}</td>
                     <td class="whitespace-nowrap"><time datetime="{{ $submission->created_at->toIso8601String() }}">{{ $submission->created_at->diffForHumans() }}</time></td>
                     <td>
                         @if (! $waiting)

@@ -32,7 +32,7 @@ class SubmissionController extends Controller
             payload: $data['data'],
             target: $request->target(),
             sourceUrl: $data['source_url'] ?? null,
-            user: $request->user('sanctum'),
+            sender: $request->user('sanctum'),
             email: $data['email'] ?? null,
             ip: $request->ip(),
         ), SubmissionStatusResource::class, 202);
