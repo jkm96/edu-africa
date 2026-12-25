@@ -7,6 +7,7 @@ use App\Services\SignIn\SignInService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 class SignInController extends Controller
 {
@@ -41,8 +42,16 @@ class SignInController extends Controller
             return redirect()->route('contribute.sign-in')->withErrors(['email' => $result->message]);
         }
 
-        Auth::guard('web')->login($result->data);
+        // First drop the cookie of an earlier person on this device, or it would sign them in again later.
+        Auth::guard('web')->logoutCurrentDevice();
+        Auth::guard('web')->login($result->data, $request->boolean('remember'));
         $request->session()->regenerate();
+
+        // Staff pages share the remembered address, and would lead a contributor to the staff sign-in page.
+        $path = trim((string) parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH), '/');
+        if (Str::is(['admin', 'admin/*'], $path)) {
+            $request->session()->forget('url.intended');
+        }
 
         return redirect()->intended(route('contribute.mine'));
     }

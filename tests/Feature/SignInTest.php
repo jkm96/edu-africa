@@ -11,6 +11,7 @@ use App\Utils\Enums\AdminRole;
 use App\Utils\Enums\UserRole;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use PragmaRX\Google2FA\Google2FA;
@@ -45,6 +46,54 @@ class SignInTest extends TestCase
         $this->assertSame($user->id, $submission->refresh()->user_id);
         $this->assertSame('unverified', $submission->status->value);
         $this->get('/contribute/mine')->assertOk()->assertSee('Confirm and send');
+    }
+
+    public function test_a_link_never_leads_to_the_staff_pages(): void
+    {
+        foreach (['/admin', '/admin/submissions?status=pending'] as $page) {
+            $this->get($page)->assertRedirect(route('login'));
+            $token = $this->requestLink('a@example.org');
+            $this->post("/contribute/sign-in/$token")->assertRedirect(route('contribute.mine'));
+            $this->post('/contribute/sign-out');
+        }
+    }
+
+    public function test_a_link_returns_to_the_contributor_page_that_was_asked_for(): void
+    {
+        $this->get('/contribute/mine?batch=x')->assertRedirect(route('contribute.sign-in'));
+        $token = $this->requestLink('a@example.org');
+        $this->post("/contribute/sign-in/$token")->assertRedirect(route('contribute.mine', ['batch' => 'x']));
+    }
+
+    public function test_a_contributor_can_stay_signed_in_for_thirty_days(): void
+    {
+        $cookie = Auth::guard('web')->getRecallerName();
+
+        $token = $this->requestLink('a@example.org');
+        $this->get("/contribute/sign-in/$token")->assertSee('Keep me signed in');
+        $this->post("/contribute/sign-in/$token")->assertCookieMissing($cookie);
+
+        $token = $this->requestLink('a@example.org');
+        $remembered = $this->post("/contribute/sign-in/$token", ['remember' => '1'])->getCookie($cookie);
+        $this->assertNotNull($remembered);
+        $this->assertEqualsWithDelta(now()->addDays(30)->timestamp, $remembered->getExpiresTime(), 60);
+
+        // The session has ended, and only the cookie is left.
+        $this->endSession();
+        $this->withCookie($cookie, $remembered->getValue())->get('/contribute/mine')->assertOk();
+
+        // Signing someone out everywhere also ends this.
+        $user = User::sole();
+        $user->signOutEverywhere();
+        $user->save();
+        $this->endSession();
+        $this->withCookie($cookie, $remembered->getValue())->get('/contribute/mine')->assertRedirect(route('contribute.sign-in'));
+    }
+
+    private function endSession(): void
+    {
+        $this->flushSession();
+        Auth::forgetGuards();
     }
 
     public function test_a_link_works_once_and_only_for_fifteen_minutes(): void

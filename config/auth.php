@@ -42,6 +42,8 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            // Minutes that "Keep me signed in" lasts: 30 days. Staff do not have this choice.
+            'remember' => 60 * 24 * 30,
         ],
 
         // Moderators and admins
