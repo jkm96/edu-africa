@@ -1,5 +1,7 @@
 @use('App\Utils\{Countries, Labels}')
 
+<x-slot:actions><x-ui.button variant="secondary" :href="route('admin.queue')">{{ __('Back to review') }}</x-ui.button></x-slot>
+
 <div class="space-y-6">
     <div class="flex flex-wrap items-center gap-3 text-sm">
         <x-ui.status :status="$submission->status" />
@@ -85,7 +87,7 @@
                 <tr>
                     <th scope="row" class="font-medium">{{ Labels::field($row['field']) }}</th>
                     @if ($isUpdate)<td class="break-words">{{ Labels::value($row['field'], $row['old']) }}</td>@endif
-                    <td @class(['break-words', 'font-semibold' => $isUpdate && (string) $row['old'] !== (string) $row['new']])>{{ Labels::value($row['field'], $row['new']) }}</td>
+                    <td @class(['break-words', 'bg-background-success font-semibold text-text-success' => $isUpdate && (string) $row['old'] !== (string) $row['new']])>{{ Labels::value($row['field'], $row['new']) }}</td>
                 </tr>
             @endforeach
             <tr>
@@ -133,7 +135,7 @@
         @endif
 
         @if ($waiting)
-            <div class="flex flex-wrap gap-3">
+            <div class="sticky bottom-2 z-10 flex flex-wrap gap-3 rounded-card border border-border-primary bg-background-surface p-4 shadow-lg">
                 <x-ui.button wire:click="approve">{{ __('Approve') }}</x-ui.button>
                 <x-ui.button variant="danger" wire:click="$set('rejecting', true)">{{ __('Reject') }}</x-ui.button>
                 <x-ui.button variant="secondary" wire:click="edit">{{ __('Correct first') }}</x-ui.button>
@@ -141,7 +143,6 @@
         @elseif ($submission->status->value === 'approved')
             <x-ui.button variant="danger" wire:click="undo" wire:confirm="{{ __('Undo this approval? The public data changes back.') }}">{{ __('Undo approval') }}</x-ui.button>
         @endif
-        <p><a class="text-sm text-primary underline" href="{{ route('admin.queue') }}">{{ __('Back to review') }}</a></p>
     @endif
 
     <x-ui.modal wire:model="rejecting" :title="__('Reject')">

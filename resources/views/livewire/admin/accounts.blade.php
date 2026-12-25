@@ -1,16 +1,18 @@
 <div class="space-y-4">
-    <nav aria-label="{{ __('Users') }}" class="flex gap-x-5 border-b border-border-primary">
+    <nav aria-label="{{ __('Users') }}" class="flex gap-x-6 border-b border-border-primary">
         <x-layouts.nav-link :href="route('admin.team')" :active="$isTeam">{{ __('Team') }}</x-layouts.nav-link>
         <x-layouts.nav-link :href="route('admin.contributors')" :active="! $isTeam">{{ __('Contributors') }}</x-layouts.nav-link>
     </nav>
 
+    <x-ui.card>
     <div class="grid items-end gap-4 sm:grid-cols-3">
         <x-ui.field type="search" wire:model.live.debounce.400ms="search" :label="__('Search')" />
         <x-ui.field type="select" wire:model.live="role" :label="__('Role')" :options="$roles" :blank="__('All')" />
         @if ($isTeam)
-            <x-ui.button wire:click="$set('inviting', true)">{{ __('Invite a moderator') }}</x-ui.button>
+            <x-ui.button class="sm:justify-self-end" wire:click="$set('inviting', true)"><x-ui.icon name="plus" /> {{ __('Invite a moderator') }}</x-ui.button>
         @endif
     </div>
+    </x-ui.card>
 
     @if (! $accounts || $accounts->isEmpty())
         <x-ui.empty>{{ __('No users match.') }}</x-ui.empty>
@@ -30,7 +32,7 @@
                 <tr wire:key="{{ $account->id }}">
                     <td class="break-all">{{ $account->email }} @if ($account->isDisabled())<x-ui.badge tone="danger">{{ __('Disabled') }}</x-ui.badge>@endif</td>
                     <td>{{ $roles[$account->role->value] }}</td>
-                    @if ($isTeam)<td>{{ $account->hasEnabledTwoFactorAuthentication() ? __('On') : __('Not set up') }}</td>@endif
+                    @if ($isTeam)<td><x-ui.badge :tone="$account->hasEnabledTwoFactorAuthentication() ? 'success' : 'warning'">{{ $account->hasEnabledTwoFactorAuthentication() ? __('On') : __('Not set up') }}</x-ui.badge></td>@endif
                     <td class="tabular-nums">{{ $account->submissions_count }}</td>
                     <td class="tabular-nums">{{ $account->tokens_count }}</td>
                     <td><x-ui.button variant="link" wire:click="manage({{ $account->id }})" aria-label="{{ __('Manage :name', ['name' => $account->email]) }}">{{ __('Manage') }}</x-ui.button></td>

@@ -1,6 +1,7 @@
-<div class="space-y-4">
-    <x-ui.button :href="route('admin.import')">{{ __('Import a file') }}</x-ui.button>
+<x-slot:description>{{ __('Files of institutions, imported and reviewed together.') }}</x-slot>
+<x-slot:actions><x-ui.button :href="route('admin.import')"><x-ui.icon name="upload" /> {{ __('Import a file') }}</x-ui.button></x-slot>
 
+<div class="space-y-4">
     @if (! $batches || $batches->isEmpty())
         <x-ui.empty>{{ __('No files have been imported.') }}</x-ui.empty>
     @else

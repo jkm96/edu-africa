@@ -1,27 +1,40 @@
 @php($api = url('/api/v1'))
 
-<x-layouts.base width="max-w-4xl">
+<x-layouts.base>
     <x-slot:nav>
-        <nav aria-label="{{ __('Main') }}" class="flex flex-1 flex-wrap gap-x-5">
+        <nav aria-label="{{ __('Main') }}" class="flex flex-1 gap-x-6 max-md:flex-col max-md:items-start">
             <x-layouts.nav-link href="/docs">{{ __('Docs') }}</x-layouts.nav-link>
             <x-layouts.nav-link :href="route('contribute.home')">{{ __('Contribute') }}</x-layouts.nav-link>
+            <x-layouts.nav-link :href="route('contribute.track')">{{ __('Track') }}</x-layouts.nav-link>
         </nav>
+        <x-layouts.nav-link :href="route('contribute.sign-in')">{{ __('Sign in') }}</x-layouts.nav-link>
     </x-slot:nav>
 
-    <div class="space-y-4 py-4">
-        <h1 class="text-3xl font-semibold text-balance">{{ __('An open API for education in Africa') }}</h1>
-        <p class="max-w-2xl text-lg text-text-muted">{{ __('EduAfrika provides data on universities, colleges, high schools and vocational schools across Africa, with their programs, locations and contacts. Reading is free and needs no account or key.') }}</p>
-        <div class="flex flex-wrap gap-3">
-            <x-ui.button href="/docs">{{ __('Read the docs') }}</x-ui.button>
-            <x-ui.button variant="secondary" href="/docs.openapi">{{ __('OpenAPI file') }}</x-ui.button>
+    <div class="grid items-center gap-10 pb-6 lg:grid-cols-2 lg:gap-12 lg:py-8">
+        <div class="space-y-6">
+            <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{{ __('An open API for education in Africa') }}</h1>
+            <p class="text-lg text-text-muted">{{ __('EduAfrika provides data on universities, colleges, high schools and vocational schools across Africa, with their programs, locations and contacts. Reading is free and needs no account or key.') }}</p>
+            <div class="flex flex-wrap gap-3">
+                <x-ui.button href="/docs">{{ __('Read the docs') }} <x-ui.icon name="arrow" class="rtl:rotate-180" /></x-ui.button>
+                <x-ui.button variant="secondary" href="/docs.openapi">{{ __('OpenAPI file') }}</x-ui.button>
+            </div>
+            @if ($catalogue['institutions'])
+                <dl class="flex flex-wrap gap-x-10 gap-y-4 border-t border-border-primary pt-6">
+                    @foreach (['institutions' => __('Institutions'), 'programs' => __('Programs'), 'countries' => __('Countries')] as $key => $label)
+                        <div class="flex flex-col-reverse">
+                            <dt class="text-sm text-text-muted">{{ $label }}</dt>
+                            <dd class="text-3xl font-semibold tracking-tight">{{ number_format($catalogue[$key]) }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            @endif
         </div>
-    </div>
 
-    <x-ui.card :title="__('Try it')">
-        <p class="mb-2 text-sm">{{ __('Universities in Kenya, with their programs:') }}</p>
-        <pre class="overflow-x-auto rounded-md bg-background-elevated p-3 text-sm" tabindex="0" aria-label="{{ __('Example request') }}"><code>curl '{{ $api }}/institutions?country=KE&amp;type=university&amp;include=programs'</code></pre>
-        <p class="mt-4 mb-2 text-sm">{{ __('The answer, shortened:') }}</p>
-        <pre class="overflow-x-auto rounded-md bg-background-elevated p-3 text-sm" tabindex="0" aria-label="{{ __('Example answer') }}"><code>{
+        <x-ui.card :title="__('Try it')" class="min-w-0">
+            <p class="mb-2 text-sm text-text-muted">{{ __('Universities in Kenya, with their programs:') }}</p>
+            <pre class="overflow-x-auto rounded-lg bg-background-elevated p-3 text-xs leading-relaxed" tabindex="0" aria-label="{{ __('Example request') }}"><code>curl '{{ $api }}/institutions?country=KE&amp;type=university&amp;include=programs'</code></pre>
+            <p class="mt-4 mb-2 text-sm text-text-muted">{{ __('The answer, shortened:') }}</p>
+            <pre class="overflow-x-auto rounded-lg bg-background-elevated p-3 text-xs leading-relaxed" tabindex="0" aria-label="{{ __('Example answer') }}"><code>{
   "success": true,
   "data": [
     {
@@ -35,8 +48,10 @@
   ],
   "meta": { "pagination": { "current_page": 1, "total_count": 1 } }
 }</code></pre>
-    </x-ui.card>
+        </x-ui.card>
+    </div>
 
+    <x-ui.section :title="__('Main endpoints')" :description="__('Open one to see the answer in your browser.')">
     <x-ui.table :caption="__('Main endpoints')">
         <x-slot:head><tr><th scope="col">{{ __('Address') }}</th><th scope="col">{{ __('What you get') }}</th></tr></x-slot:head>
         @foreach ([
@@ -48,25 +63,32 @@
             'exports/institutions.csv' => __('All institutions in one file, rebuilt every night. Also as JSON, and for programs'),
         ] as $path => $description)
             <tr>
-                <td class="whitespace-nowrap"><a class="font-mono text-primary underline" href="{{ $api }}/{{ $path }}">/{{ $path }}</a></td>
+                <td class="max-sm:w-1/2 max-sm:text-xs max-sm:break-words sm:whitespace-nowrap"><a class="font-mono text-primary underline" href="{{ $api }}/{{ $path }}">/{!! str_replace("/", "/<wbr>", e($path)) !!}</a></td>
                 <td>{{ $description }}</td>
             </tr>
         @endforeach
     </x-ui.table>
+    </x-ui.section>
 
-    <x-ui.card :title="__('Good to know')">
-        <ul class="list-disc space-y-1 ps-5 text-sm">
-            <li>{{ __('Base address:') }} <code class="break-all">{{ $api }}</code></li>
-            <li>{{ __('60 requests a minute without a token, 600 with one.') }}</li>
-            <li>{{ __('Use updated_since to fetch only what changed.') }}</li>
-            <li>{{ __('Free to use with credit, under') }} <a class="text-primary underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
-        </ul>
-    </x-ui.card>
-
-    <x-ui.card :title="__('Something missing or wrong?')">
-        <p class="mb-3 text-sm">{{ __('Anyone can add or correct an institution. A moderator checks it before it is published.') }}</p>
-        <x-ui.button variant="secondary" :href="route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
-    </x-ui.card>
-
-    <footer class="text-sm text-text-muted"><a class="underline" href="{{ route('login') }}">{{ __('Moderator sign-in') }}</a></footer>
+    <div class="grid gap-6 lg:grid-cols-2">
+        <x-ui.card :title="__('Good to know')">
+            <ul class="space-y-3 text-sm">
+                @foreach ([
+                    __('60 requests a minute without a token, 600 with one.'),
+                    __('Use updated_since to fetch only what changed.'),
+                ] as $fact)
+                    <li class="flex gap-3"><x-ui.icon name="check" class="text-primary" /> {{ $fact }}</li>
+                @endforeach
+                <li class="flex gap-3"><x-ui.icon name="check" class="text-primary" /> <span class="min-w-0">{{ __('Base address:') }} <code class="break-all">{{ $api }}</code></span></li>
+                <li class="flex gap-3"><x-ui.icon name="check" class="text-primary" /> <span>{{ __('Free to use with credit, under') }} <a class="text-primary underline underline-offset-2" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></li>
+            </ul>
+        </x-ui.card>
+        <section class="flex flex-col items-start justify-between gap-5 rounded-card bg-primary-soft p-5">
+            <div class="space-y-2">
+                <h2 class="text-lg font-semibold">{{ __('Something missing or wrong?') }}</h2>
+                <p class="text-sm">{{ __('Anyone can add or correct an institution. A moderator checks it before it is published.') }}</p>
+            </div>
+            <x-ui.button :href="route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
+        </section>
+    </div>
 </x-layouts.base>

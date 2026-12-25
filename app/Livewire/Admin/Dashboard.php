@@ -2,24 +2,27 @@
 
 namespace App\Livewire\Admin;
 
-use App\Models\Submission;
-use App\Utils\Enums\SubmissionStatus;
+use App\Services\Admin\DashboardStats;
 
 class Dashboard extends AdminComponent
 {
-    public function render()
+    public function render(DashboardStats $stats)
     {
-        $waiting = fn () => Submission::where('status', SubmissionStatus::PENDING);
+        $statuses = $stats->byStatus();
 
-        return view('livewire.admin.dashboard', [
-            'waiting' => $waiting()->count(),
+        return view('livewire.admin.dashboard', $stats->waiting() + [
+            'statuses' => $statuses,
+            'waiting' => $statuses['pending'],
             // Not reviewable yet: the sender has not opened the link in the email.
-            'unconfirmed' => Submission::where('status', SubmissionStatus::UNVERIFIED)->count(),
-            'flagged' => $waiting()->whereNotNull('flags')->count(),
-            'failed' => $waiting()->whereNotNull('last_error')->count(),
-            'oldest' => $waiting()->oldest('id')->first()?->created_at,
-            // Confirming an email changes updated_at, so this counts from when the check was due.
-            'checksAreLate' => $waiting()->whereNull('checked_at')->where('updated_at', '<', now()->subMinutes(10))->exists(),
+            'unconfirmed' => $statuses['unverified'],
+            'approvedThisWeek' => $stats->approvedSince(now()->subDays(7)),
+            'approvalRate' => $stats::approvalRate($statuses),
+            'catalogue' => $stats->catalogue(),
+            'quality' => $stats->quality(),
+            'activity' => $stats->activity(),
+            'types' => $stats->byType(),
+            'countries' => $stats->topCountries(),
+            'decisions' => $stats->recentDecisions(),
         ])->title(__('Overview'));
     }
 }

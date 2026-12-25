@@ -1,7 +1,8 @@
 @use('App\Utils\Labels')
 
+<x-slot:description>{{ __('This is published at once, without review.') }}</x-slot>
+
 <form wire:submit="save" class="space-y-6">
-    <p class="text-sm">{{ __('This is published at once, without review.') }}</p>
     <x-ui.card :title="__('Institution')"><x-institution.details /></x-ui.card>
     <x-ui.card :title="__('Location')"><x-institution.location /></x-ui.card>
     <x-ui.card :title="__('Programs')"><x-institution.programs :programs="$form->data['programs']" /></x-ui.card>

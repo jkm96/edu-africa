@@ -5,11 +5,13 @@ use App\Http\Controllers\ContributeController;
 use App\Http\Controllers\SignInController;
 use App\Livewire\Admin;
 use App\Livewire\Contribute;
+use App\Services\Admin\DashboardStats;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 // Public pages. Signed-in staff are sent to the admin panel; /docs does the same (see config/scribe.php).
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function (DashboardStats $stats) {
+    return view('welcome', ['catalogue' => Cache::remember('homepage.catalogue', 300, $stats->catalogue(...))]);
 })->middleware(['panel', 'not-staff'])->name('home');
 
 Route::middleware(['panel', 'not-staff', 'signed:relative', 'throttle:30,1'])->group(function () {

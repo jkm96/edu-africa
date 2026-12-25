@@ -1,15 +1,15 @@
 <div class="space-y-6" wire:poll.10s.visible>
     <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         @foreach ($counts as $status => $count)
-            <div class="rounded-lg border border-border-primary bg-background-surface p-4">
+            <div class="rounded-card border border-border-primary bg-background-surface p-4 shadow-card">
                 <dt class="text-sm text-text-muted">{{ __("panel.status.$status") }}</dt>
-                <dd class="text-2xl font-semibold tabular-nums">{{ $count }}</dd>
+                <dd class="mt-1 text-2xl font-semibold">{{ $count }}</dd>
             </div>
         @endforeach
     </dl>
 
     @if ($flagged)
-        <p class="text-sm">{{ __('Flagged rows are not approved with the batch:') }} {{ $flagged }}</p>
+        <x-ui.notice>{{ __('Flagged rows are not approved with the batch:') }} {{ $flagged }}</x-ui.notice>
     @endif
 
     <div class="flex flex-wrap gap-3">

@@ -1,12 +1,14 @@
+<x-slot:actions><x-ui.button :href="route('contribute.home')"><x-ui.icon name="plus" /> {{ __('Contribute') }}</x-ui.button></x-slot>
+
 <div class="space-y-4">
     @if ($batch)
         <p class="text-sm">{{ __('Showing one import only.') }} <a class="text-primary underline" href="{{ route('contribute.mine') }}">{{ __('Show all') }}</a></p>
     @endif
     @forelse ($submissions as $submission)
         @php($open = in_array($submission->status->value, ['pending', 'unverified'], true))
-        <article wire:key="{{ $submission->reference }}" class="rounded-lg border border-border-primary bg-background-surface p-4 text-sm">
+        <article wire:key="{{ $submission->reference }}" class="rounded-card border border-border-primary bg-background-surface p-5 shadow-card text-sm">
             <div class="flex flex-wrap items-center gap-3">
-                <h2 class="flex-1 font-semibold">{{ $submission->payload['name'] ?? $submission->institution?->name ?? $submission->reference }}</h2>
+                <h2 class="flex-1 text-base font-semibold">{{ $submission->payload['name'] ?? $submission->institution?->name ?? $submission->reference }}</h2>
                 <x-ui.status :status="$submission->status" />
             </div>
             <p class="mt-1 text-text-muted">{{ __("panel.kind.{$submission->kind->value}") }}, {{ $submission->created_at->isoFormat('ll') }}</p>

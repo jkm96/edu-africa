@@ -1,8 +1,18 @@
 @use('App\Utils\Countries')
 
 <div class="space-y-4" x-data="{ selected: @entangle('selected') }">
+    <div class="flex gap-x-6 overflow-x-auto border-b border-border-primary" role="group" aria-label="{{ __('Status') }}">
+        @foreach ($tabs as $status => [$label, $count])
+            @php($current = ($filters['status'] ?? '') === $status)
+            <button type="button" wire:key="tab-{{ $status ?: 'all' }}" wire:click="$set('filters.status', '{{ $status }}')" aria-pressed="{{ $current ? 'true' : 'false' }}" @class(['inline-flex min-h-10 cursor-pointer items-center gap-2 border-b-2 text-sm whitespace-nowrap', $current ? 'border-primary font-semibold text-primary' : 'border-transparent text-text-muted hover:text-text-primary'])>
+                {{ $label }}
+                <span class="rounded-full bg-background-elevated px-2 py-0.5 text-xs font-medium text-text-primary">{{ number_format($count) }}</span>
+            </button>
+        @endforeach
+    </div>
+
     <x-ui.card>
-        <div class="grid items-end gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="grid grid-cols-2 items-end gap-4 sm:grid-cols-3 lg:grid-cols-6">
             <x-ui.field type="select" wire:model.live="filters.status" :label="__('Status')" :options="__('panel.status')" :blank="__('All')" />
             <x-ui.field type="select" wire:model.live="filters.kind" :label="__('Kind')" :options="__('panel.kind')" :blank="__('All')" />
             <x-ui.field type="select" wire:model.live="filters.flag" :label="__('Flag')" :options="__('panel.flag')" :blank="__('All')" />
@@ -19,7 +29,7 @@
         <x-ui.empty>{{ __('No submissions match.') }}</x-ui.empty>
     @else
         @if ($waiting)
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="z-10 flex md:sticky md:top-2 flex-wrap items-center gap-3 rounded-card border border-border-primary bg-background-surface p-3 shadow-card">
                 <x-ui.button variant="secondary" x-on:click="selected = [...new Set([...selected, ...{{ \Illuminate\Support\Js::from($submissions->pluck('reference')) }}])].slice(0, 100)">{{ __('Select this page') }}</x-ui.button>
                 <x-ui.button variant="secondary" x-on:click="selected = []" x-bind:disabled="! selected.length">{{ __('Select none') }}</x-ui.button>
                 <span class="text-sm" aria-live="polite"><span x-text="selected.length"></span> {{ __('selected, 100 at most') }}</span>

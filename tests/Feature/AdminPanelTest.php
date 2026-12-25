@@ -412,4 +412,58 @@ class AdminPanelTest extends TestCase
         $this->get('/admin/submissions?f[status]=unverified')->assertOk()->assertSee('Quiet College');
         $this->get("/admin/submissions/$submission->reference")->assertOk()->assertSee('has not confirmed their email');
     }
+
+    public function test_the_dashboard_shows_review_results(): void
+    {
+        $this->signIn(AdminRole::MODERATOR);
+        Livewire::test(Admin\Dashboard::class)->assertViewHas('approvalRate', null)->assertSee('No decisions yet.');
+
+        $make = fn (string $status, string $name, int $daysAgo) => Submission::create([
+            'kind' => 'create', 'status' => $status, 'payload' => ['name' => $name], 'reviewed_at' => now()->subDays($daysAgo),
+        ]);
+        $make('approved', 'New College', 0);
+        $make('approved', 'Older College', 10);
+        $make('rejected', 'Bad College', 1);
+        $make('reverted', 'Undone College', 2);
+
+        $page = Livewire::test(Admin\Dashboard::class)
+            ->assertViewHas('statuses', fn ($counts) => $counts['approved'] === 2 && $counts['rejected'] === 1 && $counts['reverted'] === 1 && $counts['withdrawn'] === 0)
+            ->assertViewHas('approvedThisWeek', 1)
+            ->assertViewHas('approvalRate', 67)
+            ->assertSeeInOrder(['Recent decisions', 'New College', 'Bad College', 'Undone College', 'Older College']);
+
+        $days = $page->viewData('activity');
+        $this->assertCount(30, $days);
+        $this->assertSame(['received' => 4, 'approved' => 1], ['received' => $days[29]['received'], 'approved' => $days[29]['approved']]);
+        $this->assertSame(1, $days[19]['approved']);
+    }
+
+    public function test_the_dashboard_describes_the_catalogue_without_deleted_institutions(): void
+    {
+        $this->signIn(AdminRole::ADMIN);
+        $kept = $this->institution();
+        $kept->update(['source_url' => 'https://example.org', 'last_verified_on' => today()->toDateString(), 'accreditation_status' => 'accredited', 'accreditation_expires_on' => today()->subDay()->toDateString()]);
+        $kept->programs()->create(['name' => 'Law', 'level' => 'degree']);
+        $gone = $kept->replicate(['slug'])->fill(['name' => 'Gone College', 'source_url' => null]);
+        $gone->save();
+        $gone->programs()->create(['name' => 'Art', 'level' => 'degree']);
+        $gone->delete();
+
+        Livewire::test(Admin\Dashboard::class)
+            ->assertViewHas('catalogue', ['institutions' => 1, 'programs' => 1, 'countries' => 1])
+            ->assertViewHas('quality', ['accreditation' => 0, 'source' => 0, 'verified' => 0, 'expired' => 1])
+            ->assertViewHas('types', [$kept->type->value => 1])
+            ->assertViewHas('countries', [$kept->location->country => 1]);
+    }
+
+    public function test_the_queue_has_a_tab_for_approved_submissions(): void
+    {
+        Submission::create(['kind' => 'create', 'status' => 'approved', 'payload' => ['name' => 'Public College'], 'reviewed_at' => now()]);
+        $this->signIn(AdminRole::MODERATOR);
+
+        Livewire::test(Admin\Queue::class)->assertDontSee('Public College')
+            ->assertViewHas('tabs', fn ($tabs) => $tabs['approved'][1] === 1 && $tabs['pending'][1] === 0 && $tabs[''][1] === 1)
+            ->set('filters.status', 'approved')->assertSee('Public College')
+            ->set('filters.status', '')->assertSee('Public College');
+    }
 }

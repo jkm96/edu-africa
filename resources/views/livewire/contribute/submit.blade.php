@@ -5,7 +5,11 @@
     @if ($reference)
         <h2 x-ref="heading" tabindex="-1" class="text-lg font-semibold">{{ __('Thank you') }}</h2>
         <x-ui.notice tone="success">{{ $message }}</x-ui.notice>
-        <p class="text-sm">{{ __('Your reference:') }} <code class="select-all font-semibold break-all">{{ $reference }}</code></p>
+        <x-ui.card>
+            <p class="text-sm text-text-muted">{{ __('Your reference:') }}</p>
+            <code class="mt-1 block text-lg font-semibold break-all select-all">{{ $reference }}</code>
+            <p class="mt-2 text-sm text-text-muted">{{ __('Keep it to follow the review.') }}</p>
+        </x-ui.card>
         <div class="flex flex-wrap gap-3">
             <x-ui.button :href="route('contribute.track', ['reference' => $reference])">{{ __('Track it') }}</x-ui.button>
             <x-ui.button variant="secondary" :href="route('contribute.home')">{{ __('Send another') }}</x-ui.button>
@@ -17,9 +21,15 @@
         @if ($all)
             <p class="text-sm">{{ __('Change only what is wrong. Only your changes are sent.') }}</p>
         @else
+            @php($names = [1 => __('Institution'), 2 => __('Location'), 3 => __('Programs (optional)'), 4 => __('Source and licence')])
+            <div class="flex gap-2" aria-hidden="true">
+                @foreach ($names as $number => $name)
+                    <span @class(['h-1.5 flex-1 rounded-full', $number <= $step ? 'bg-primary' : 'bg-background-elevated'])></span>
+                @endforeach
+            </div>
             <h2 x-ref="heading" tabindex="-1" class="text-lg font-semibold">
                 {{ __('Step :step of :steps', ['step' => $step, 'steps' => \App\Livewire\Contribute\Submit::STEPS]) }}:
-                {{ [1 => __('Institution'), 2 => __('Location'), 3 => __('Programs (optional)'), 4 => __('Source and licence')][$step] }}
+                {{ $names[$step] }}
             </h2>
         @endif
 

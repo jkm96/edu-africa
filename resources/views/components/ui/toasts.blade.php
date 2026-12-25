@@ -11,7 +11,7 @@
     }"
     x-init="{{ \Illuminate\Support\Js::from($flashes) }}.forEach(toast => add(toast))"
     x-on:global-toast.window="add($event.detail.details)"
-    class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2"
+    class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col items-end gap-2"
     aria-live="polite"
 >
     <template x-for="toast in toasts" :key="toast.id">

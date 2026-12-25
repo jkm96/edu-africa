@@ -4,7 +4,7 @@
             @csrf
             <p class="text-sm">{{ __('Enter your password to continue.') }}</p>
             <x-ui.field name="password" type="password" :label="__('Password')" autocomplete="current-password" required />
-            <x-ui.button type="submit">{{ __('Continue') }}</x-ui.button>
+            <x-ui.button type="submit" class="w-full">{{ __('Continue') }}</x-ui.button>
         </form>
     </x-ui.card>
 </x-layouts.base>

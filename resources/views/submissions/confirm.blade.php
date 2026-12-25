@@ -1,6 +1,6 @@
 <x-layouts.contribute :title="$confirmed ? __('Submission confirmed') : __('Confirm your submission')">
     @if ($confirmed)
-        <p>{{ __('A moderator will review it.') }}</p>
+        <x-ui.notice tone="success">{{ __('A moderator will review it.') }}</x-ui.notice>
         <p class="text-sm">{{ __('Your reference:') }} <code class="select-all font-semibold break-all">{{ $submission->reference }}</code></p>
         <x-ui.button :href="route('contribute.track', ['reference' => $submission->reference])">{{ __('Track it') }}</x-ui.button>
     @else

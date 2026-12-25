@@ -1,8 +1,8 @@
-@props(['title' => null])
+@props(['title' => null, 'description' => null, 'actions' => null])
 
-<x-layouts.base :title="$title">
+<x-layouts.base :title="$title" :description="$description" :actions="$actions">
     <x-slot:nav>
-        <nav aria-label="{{ __('Main') }}" class="flex flex-1 flex-wrap gap-x-5">
+        <nav aria-label="{{ __('Main') }}" class="flex flex-1 gap-x-6 max-md:flex-col max-md:items-start">
             <x-layouts.nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">{{ __('Overview') }}</x-layouts.nav-link>
             <x-layouts.nav-link :href="route('admin.queue')" :active="request()->routeIs('admin.queue', 'admin.submission')">{{ __('Review') }}</x-layouts.nav-link>
             <x-layouts.nav-link :href="route('admin.batches')" :active="request()->routeIs('admin.batches', 'admin.batch', 'admin.import')">{{ __('Batches') }}</x-layouts.nav-link>

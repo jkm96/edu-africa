@@ -1,8 +1,9 @@
 @use('App\Utils\{Countries, Labels}')
 
-<div class="space-y-4">
-    <x-ui.button :href="route('admin.institution.create')">{{ __('Add an institution') }}</x-ui.button>
+<x-slot:actions><x-ui.button :href="route('admin.institution.create')"><x-ui.icon name="plus" /> {{ __('Add an institution') }}</x-ui.button></x-slot>
 
+<div class="space-y-4">
+    <x-ui.card>
     <div class="grid items-end gap-4 sm:grid-cols-3">
         <x-ui.field type="search" wire:model.live.debounce.400ms="search" :label="__('Search')" />
         <x-ui.field type="select" wire:model.live="country" :label="__('Country')" :options="Countries::NAMES" :blank="__('All')" />
@@ -10,6 +11,7 @@
             <x-ui.checkbox wire:model.live="deleted">{{ __('Show deleted') }}</x-ui.checkbox>
         @endcan
     </div>
+    </x-ui.card>
 
     @if ($institutions->isEmpty())
         <x-ui.empty>{{ __('No institutions match.') }}</x-ui.empty>

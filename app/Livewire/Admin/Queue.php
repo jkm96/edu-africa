@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Services\Admin\DashboardStats;
 use App\Services\Submission\BulkReview;
 use App\Services\Submission\SubmissionServiceInterface;
 use App\Utils\Enums\SubmissionStatus;
@@ -97,7 +98,7 @@ class Queue extends AdminComponent
         return $response->succeeded();
     }
 
-    public function render(SubmissionServiceInterface $submissions)
+    public function render(SubmissionServiceInterface $submissions, DashboardStats $stats)
     {
         $filters = array_filter($this->filters, is_string(...));
         $waiting = ($filters['status'] ?? null) === SubmissionStatus::PENDING->value;
@@ -108,7 +109,13 @@ class Queue extends AdminComponent
             'page_number' => $this->getPage(),
         ] + $filters);
 
+        $counts = $stats->byStatus();
+
         return view('livewire.admin.queue', [
+            // Totals, whatever the other filters are. The remaining statuses are in the status filter.
+            'tabs' => collect(['pending', 'approved', 'rejected'])
+                ->mapWithKeys(fn ($status) => [$status => [__("panel.status.{$status}"), $counts[$status]]])
+                ->put('', [__('All'), array_sum($counts)])->all(),
             'submissions' => $response->data,
             'waiting' => $waiting,
         ])->title(__('Review'));

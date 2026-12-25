@@ -20,7 +20,7 @@
         'aria-invalid' => $invalid ? 'true' : null,
         'aria-describedby' => $described ?: null,
     ])->class([
-        'mt-1 block w-full min-h-10 rounded-md border bg-background-surface px-3 py-2 text-base text-text-primary sm:text-sm',
+        'mt-1 block w-full min-h-10 rounded-lg border bg-background-surface px-3 py-2 text-base text-text-primary sm:text-sm',
         $invalid ? 'border-text-danger' : 'border-border-field',
     ]);
 @endphp
