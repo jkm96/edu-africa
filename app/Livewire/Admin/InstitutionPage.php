@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ConfirmsActions;
 use App\Livewire\Forms\InstitutionForm;
 use App\Models\Institution;
 use App\Models\Location;
@@ -20,6 +21,8 @@ use Livewire\Attributes\Locked;
 
 class InstitutionPage extends AdminComponent
 {
+    use ConfirmsActions;
+
     protected string $ability = 'write';
 
     #[Locked]
@@ -175,6 +178,18 @@ class InstitutionPage extends AdminComponent
                 substr($field, strlen('programs.*.')) => array_values(array_diff_key($rules, array_flip(array_keys($rules, 'distinct:ignore_case', true)))),
             ])
             ->all();
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'delete' => ['title' => __('Delete institution'), 'message' => __('Delete this institution? You can restore it later.')],
+            'deleteProgram' => ['title' => __('Delete program'), 'message' => __('Delete this program?')],
+            'deleteContact' => ['title' => __('Delete contact'), 'message' => __('Delete this contact?')],
+        ];
     }
 
     public function render(TagServiceInterface $tags)

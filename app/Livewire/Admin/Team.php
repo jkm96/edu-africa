@@ -52,4 +52,11 @@ class Team extends AccountsComponent
     {
         $this->toastResponse($this->accounts()->resetTwoFactor($this->target()));
     }
+
+    protected function confirmations(): array
+    {
+        return parent::confirmations() + [
+            'resetTwoFactor' => ['title' => __('Reset two-factor'), 'message' => __('Remove two-factor authentication? Only do this if you are sure who is asking.')],
+        ];
+    }
 }

@@ -5,6 +5,7 @@
 
 <dialog
     x-data="{ open: @entangle($model).live }"
+    x-init="$store.toasts.modal('{{ $model }}', open); $watch('open', open => $store.toasts.modal('{{ $model }}', open))"
     x-effect="open ? ($el.open || $el.showModal()) : $el.close()"
     x-on:close="open = false"
     wire:ignore.self
@@ -16,4 +17,5 @@
         <button type="button" x-on:click="open = false" class="min-h-10 min-w-10 cursor-pointer text-xl" aria-label="{{ __('Close') }}">&times;</button>
     </div>
     <div class="space-y-4 p-5">{{ $slot }}</div>
+    <x-ui.toast-list :place="$model" />
 </dialog>

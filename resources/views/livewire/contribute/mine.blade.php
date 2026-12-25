@@ -20,7 +20,7 @@
                     <x-ui.button variant="link" wire:click="confirm('{{ $submission->reference }}')">{{ __('Confirm and send') }}</x-ui.button>
                 @endif
                 @if ($open)
-                    <x-ui.button variant="link" wire:click="withdraw('{{ $submission->reference }}')" wire:confirm="{{ __('Withdraw this submission?') }}">{{ __('Withdraw') }}</x-ui.button>
+                    <x-ui.button variant="link" wire:click="ask('withdraw', { reference: '{{ $submission->reference }}' })">{{ __('Withdraw') }}</x-ui.button>
                 @elseif (in_array($submission->status->value, ['rejected', 'withdrawn'], true))
                     @if ($submission->kind->value === 'create')
                         <x-ui.button variant="link" :href="route('contribute.create', ['copy' => $submission->reference])">{{ __('Correct and send again') }}</x-ui.button>
@@ -34,4 +34,6 @@
         <x-ui.empty>{{ __('You have not sent anything yet.') }}</x-ui.empty>
     @endforelse
     {{ $submissions->links() }}
+
+    <x-ui.confirm :question="$this->question" />
 </div>

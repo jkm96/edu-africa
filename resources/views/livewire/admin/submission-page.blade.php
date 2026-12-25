@@ -141,7 +141,7 @@
                 <x-ui.button variant="secondary" wire:click="edit">{{ __('Correct first') }}</x-ui.button>
             </div>
         @elseif ($submission->status->value === 'approved')
-            <x-ui.button variant="danger" wire:click="undo" wire:confirm="{{ __('Undo this approval? The public data changes back.') }}">{{ __('Undo approval') }}</x-ui.button>
+            <x-ui.button variant="danger" wire:click="ask('undo')">{{ __('Undo approval') }}</x-ui.button>
         @endif
     @endif
 
@@ -151,4 +151,6 @@
             <x-ui.button type="submit" variant="danger">{{ __('Reject') }}</x-ui.button>
         </form>
     </x-ui.modal>
+
+    <x-ui.confirm :question="$this->question" />
 </div>

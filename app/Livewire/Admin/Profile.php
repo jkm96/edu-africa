@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Actions\Fortify\ResetUserPassword;
 use App\Http\Middleware\EnsureAccountIsActive;
+use App\Livewire\Concerns\ConfirmsActions;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
@@ -12,6 +13,8 @@ use Illuminate\Validation\ValidationException;
  */
 class Profile extends AdminComponent
 {
+    use ConfirmsActions;
+
     public string $name = '';
 
     public string $currentPassword = '';
@@ -68,6 +71,16 @@ class Profile extends AdminComponent
         session([EnsureAccountIsActive::sessionKey('admin') => $this->user()->session_version]);
         session()->flash('success', $message);
         $this->redirectRoute('admin.profile');
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'signOutElsewhere' => ['title' => __('Sign out everywhere else'), 'message' => __('Sign out everywhere else? This also revokes your API tokens.')],
+        ];
     }
 
     public function render()

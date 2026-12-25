@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ConfirmsActions;
 use App\Models\Tag;
 use App\Services\Tag\TagServiceInterface;
 use Illuminate\Support\Str;
@@ -10,6 +11,8 @@ use Livewire\Attributes\Locked;
 
 class Tags extends AdminComponent
 {
+    use ConfirmsActions;
+
     protected string $ability = 'write';
 
     #[Locked]
@@ -52,6 +55,16 @@ class Tags extends AdminComponent
         $this->authorize('delete');
         $this->toastResponse($tags->destroy(Tag::findOrFail($id)));
         $this->cancel();
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'delete' => ['title' => __('Delete tag'), 'message' => __('Delete this tag from every institution?')],
+        ];
     }
 
     public function render()

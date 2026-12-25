@@ -176,13 +176,15 @@ class ContributeTest extends TestCase
         $this->get('/contribute/mine')->assertDontSee('Lake University');
         $this->get("/contribute/new?copy=$submission->reference")->assertDontSee('Lake University');
         try {
-            Livewire::test(Contribute\Mine::class)->call('withdraw', $submission->reference);
+            Livewire::test(Contribute\Mine::class)->call('ask', 'withdraw', ['reference' => $submission->reference])->call('proceed');
         } catch (ModelNotFoundException) {
         }
         $this->assertSame('pending', $submission->refresh()->status->value);
 
         $this->actingAs($submission->user, 'web');
-        Livewire::test(Contribute\Mine::class)->call('withdraw', $submission->reference);
+        $page = Livewire::test(Contribute\Mine::class)->call('ask', 'withdraw', ['reference' => $submission->reference])->assertSee('Withdraw this submission?');
+        $this->assertSame('pending', $submission->refresh()->status->value);
+        $page->call('proceed');
         $this->assertSame('withdrawn', $submission->refresh()->status->value);
         Livewire::withQueryParams(['copy' => $submission->reference])->test(Contribute\Submit::class)->assertSet('form.data.name', 'Lake University');
     }

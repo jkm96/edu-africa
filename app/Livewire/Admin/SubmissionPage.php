@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ConfirmsActions;
 use App\Livewire\Forms\InstitutionForm;
 use App\Models\Location;
 use App\Models\Revision;
@@ -15,6 +16,8 @@ use Livewire\Attributes\Locked;
 
 class SubmissionPage extends AdminComponent
 {
+    use ConfirmsActions;
+
     #[Locked]
     public Submission $submission;
 
@@ -124,6 +127,16 @@ class SubmissionPage extends AdminComponent
         }
 
         return $values + ['location' => Location::find($values['location_id'])?->getRawOriginal() ?? []];
+    }
+
+    /**
+     * @return array<string, array{title: string, message: string}>
+     */
+    protected function confirmations(): array
+    {
+        return [
+            'undo' => ['title' => __('Undo approval'), 'message' => __('Undo this approval? The public data changes back.')],
+        ];
     }
 
     public function render(SubmissionChecker $checker)

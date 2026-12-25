@@ -22,7 +22,7 @@
                     <span class="flex-1">{{ $item->name }}, {{ Labels::value('level', $item->level) }}</span>
                     <x-ui.button variant="link" wire:click="editProgram({{ $item->id }})" aria-label="{{ __('Edit :name', ['name' => $item->name]) }}">{{ __('Edit') }}</x-ui.button>
                     @can('delete')
-                        <x-ui.button variant="link" wire:click="deleteProgram({{ $item->id }})" wire:confirm="{{ __('Delete this program?') }}" aria-label="{{ __('Delete :name', ['name' => $item->name]) }}">{{ __('Delete') }}</x-ui.button>
+                        <x-ui.button variant="link" wire:click="ask('deleteProgram', { id: {{ $item->id }} })" aria-label="{{ __('Delete :name', ['name' => $item->name]) }}">{{ __('Delete') }}</x-ui.button>
                     @endcan
                 </li>
             @endforeach
@@ -35,7 +35,7 @@
             @foreach ($contacts as $item)
                 <li wire:key="contact-{{ $item->id }}" class="flex flex-wrap items-center gap-x-4 py-1">
                     <span class="flex-1 break-all">{{ $item->label }}: {{ $item->value }} ({{ Labels::options('contact_type', ContactType::class)[$item->type->value] }})</span>
-                    <x-ui.button variant="link" wire:click="deleteContact({{ $item->id }})" wire:confirm="{{ __('Delete this contact?') }}" aria-label="{{ __('Delete :name', ['name' => $item->label]) }}">{{ __('Delete') }}</x-ui.button>
+                    <x-ui.button variant="link" wire:click="ask('deleteContact', { id: {{ $item->id }} })" aria-label="{{ __('Delete :name', ['name' => $item->label]) }}">{{ __('Delete') }}</x-ui.button>
                 </li>
             @endforeach
         </ul>
@@ -85,7 +85,7 @@
     </x-ui.card>
 
     @can('delete')
-        <x-ui.button variant="danger" wire:click="delete" wire:confirm="{{ __('Delete this institution? You can restore it later.') }}">{{ __('Delete institution') }}</x-ui.button>
+        <x-ui.button variant="danger" wire:click="ask('delete')">{{ __('Delete institution') }}</x-ui.button>
     @endcan
 
     <x-ui.modal wire:model="editingProgram" :title="$programId ? __('Edit program') : __('Add a program')">
@@ -94,4 +94,6 @@
             <x-ui.button type="submit">{{ __('Save') }}</x-ui.button>
         </form>
     </x-ui.modal>
+
+    <x-ui.confirm :question="$this->question" />
 </div>

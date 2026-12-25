@@ -25,11 +25,13 @@
                     <td>
                         <x-ui.button variant="link" wire:click="edit({{ $tag->id }})" aria-label="{{ __('Edit :name', ['name' => $tag->name]) }}">{{ __('Edit') }}</x-ui.button>
                         @can('delete')
-                            <x-ui.button variant="link" wire:click="delete({{ $tag->id }})" wire:confirm="{{ __('Delete this tag from every institution?') }}" aria-label="{{ __('Delete :name', ['name' => $tag->name]) }}">{{ __('Delete') }}</x-ui.button>
+                            <x-ui.button variant="link" wire:click="ask('delete', { id: {{ $tag->id }} })" aria-label="{{ __('Delete :name', ['name' => $tag->name]) }}">{{ __('Delete') }}</x-ui.button>
                         @endcan
                     </td>
                 </tr>
             @endforeach
         </x-ui.table>
     @endif
+
+    <x-ui.confirm :question="$this->question" />
 </div>
