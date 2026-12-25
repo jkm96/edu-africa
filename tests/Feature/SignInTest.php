@@ -203,7 +203,7 @@ class SignInTest extends TestCase
         $this->post('/admin/login', ['email' => $user->email, 'password' => 'a-long-password-1'])->assertRedirect('/admin');
         $this->post('/admin/logout');
 
-        $this->get($url)->assertForbidden();
+        $this->get($url)->assertForbidden()->assertSee('This invitation does not work');
         $this->artisan('admin:invite', ['email' => $user->email, '--role' => 'admin'])->assertFailed();
     }
 
