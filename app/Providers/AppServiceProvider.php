@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnforceHttps;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\RedirectStaff;
@@ -31,6 +32,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Livewire;
@@ -56,6 +58,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (EnforceHttps::enabled()) {
+            URL::forceScheme('https');
+        }
+
         foreach (AdminRole::ADMIN->abilities() as $ability) {
             Gate::define($ability, fn (User|Admin $user) => $user->hasAbility($ability));
         }

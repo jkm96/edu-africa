@@ -98,7 +98,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: whatsapp
+                  example: telegram
                   enum:
                     - email
                     - phone
@@ -182,7 +182,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: telegram
+                  example: email
                   enum:
                     - email
                     - phone
@@ -476,7 +476,7 @@ paths:
                     -
                       id: 1
                       name: 'Sample University of Nairobi (fictional)'
-                      slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                      slug: sample-university-of-nairobi-fictional-6b30bba68bd54
                       type: university
                       accreditation_status: unknown
                       accreditation_body: null
@@ -490,7 +490,7 @@ paths:
                       location_id: 1
                       source_url: null
                       last_verified_on: null
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                       location:
                         id: 1
                         country: KE
@@ -523,7 +523,7 @@ paths:
                       -
                         id: 1
                         name: 'Sample University of Nairobi (fictional)'
-                        slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                        slug: sample-university-of-nairobi-fictional-6b30bba68bd54
                         type: university
                         accreditation_status: unknown
                         accreditation_body: null
@@ -537,7 +537,7 @@ paths:
                         location_id: 1
                         source_url: null
                         last_verified_on: null
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                         location:
                           id: 1
                           country: KE
@@ -559,7 +559,7 @@ paths:
                           example: 'Sample University of Nairobi (fictional)'
                         slug:
                           type: string
-                          example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                          example: sample-university-of-nairobi-fictional-6b30bba68bd54
                         type:
                           type: string
                           example: university
@@ -610,7 +610,7 @@ paths:
                           nullable: true
                         updated_at:
                           type: string
-                          example: '2026-12-25T05:02:08.000000Z'
+                          example: '2026-12-27T07:17:58.000000Z'
                         location:
                           type: object
                           properties:
@@ -699,7 +699,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: college
+                  example: vocational
                   enum:
                     - university
                     - college
@@ -731,7 +731,7 @@ paths:
                 accreditation_expires_on:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d</code>.'
-                  example: '2026-12-25'
+                  example: '2026-12-27'
                   nullable: true
                 founded_year:
                   type: integer
@@ -770,7 +770,7 @@ paths:
                 last_verified_on:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
-                  example: '2023-01-18'
+                  example: '2023-01-20'
                   nullable: true
               required:
                 - name
@@ -796,7 +796,7 @@ paths:
                   data:
                     id: 1
                     name: 'Sample University of Nairobi (fictional)'
-                    slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                    slug: sample-university-of-nairobi-fictional-6b30bba68bd54
                     type: university
                     accreditation_status: unknown
                     accreditation_body: null
@@ -810,7 +810,7 @@ paths:
                     location_id: 1
                     source_url: null
                     last_verified_on: null
-                    updated_at: '2026-12-25T05:02:08.000000Z'
+                    updated_at: '2026-12-27T07:17:58.000000Z'
                     location:
                       id: 1
                       country: KE
@@ -825,7 +825,7 @@ paths:
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df8d0208c7
+                        slug: bsc-computer-science-6b30bba68f791
                         level: degree
                         mode: null
                         duration: null
@@ -835,7 +835,7 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                     contacts: []
                     tags:
                       -
@@ -862,7 +862,7 @@ paths:
                         example: 'Sample University of Nairobi (fictional)'
                       slug:
                         type: string
-                        example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                        example: sample-university-of-nairobi-fictional-6b30bba68bd54
                       type:
                         type: string
                         example: university
@@ -913,7 +913,7 @@ paths:
                         nullable: true
                       updated_at:
                         type: string
-                        example: '2026-12-25T05:02:08.000000Z'
+                        example: '2026-12-27T07:17:58.000000Z'
                       location:
                         type: object
                         properties:
@@ -955,7 +955,7 @@ paths:
                           -
                             id: 1
                             name: 'BSc Computer Science'
-                            slug: bsc-computer-science-6b2df8d0208c7
+                            slug: bsc-computer-science-6b30bba68f791
                             level: degree
                             mode: null
                             duration: null
@@ -965,7 +965,7 @@ paths:
                             currency: null
                             language_of_instruction: null
                             institution_id: 1
-                            updated_at: '2026-12-25T05:02:08.000000Z'
+                            updated_at: '2026-12-27T07:17:58.000000Z'
                         items:
                           type: object
                           properties:
@@ -977,7 +977,7 @@ paths:
                               example: 'BSc Computer Science'
                             slug:
                               type: string
-                              example: bsc-computer-science-6b2df8d0208c7
+                              example: bsc-computer-science-6b30bba68f791
                             level:
                               type: string
                               example: degree
@@ -1014,7 +1014,7 @@ paths:
                               example: 1
                             updated_at:
                               type: string
-                              example: '2026-12-25T05:02:08.000000Z'
+                              example: '2026-12-27T07:17:58.000000Z'
                       contacts:
                         type: array
                         example: []
@@ -1069,7 +1069,7 @@ paths:
                 type:
                   type: string
                   description: ''
-                  example: university
+                  example: college
                   enum:
                     - university
                     - college
@@ -1078,7 +1078,7 @@ paths:
                 accreditation_status:
                   type: string
                   description: ''
-                  example: unaccredited
+                  example: unknown
                   enum:
                     - accredited
                     - unaccredited
@@ -1101,7 +1101,7 @@ paths:
                 accreditation_expires_on:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d</code>.'
-                  example: '2026-12-25'
+                  example: '2026-12-27'
                   nullable: true
                 founded_year:
                   type: integer
@@ -1140,7 +1140,7 @@ paths:
                 last_verified_on:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
-                  example: '2023-01-18'
+                  example: '2023-01-20'
                   nullable: true
     delete:
       summary: 'Delete an institution.'
@@ -1179,7 +1179,7 @@ paths:
                     -
                       id: 1
                       name: 'BSc Computer Science'
-                      slug: bsc-computer-science-6b2df8d0208c7
+                      slug: bsc-computer-science-6b30bba68f791
                       level: degree
                       mode: null
                       duration: null
@@ -1189,7 +1189,7 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 1
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                   errors: null
                   meta: []
                 properties:
@@ -1205,7 +1205,7 @@ paths:
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df8d0208c7
+                        slug: bsc-computer-science-6b30bba68f791
                         level: degree
                         mode: null
                         duration: null
@@ -1215,7 +1215,7 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                     items:
                       type: object
                       properties:
@@ -1227,7 +1227,7 @@ paths:
                           example: 'BSc Computer Science'
                         slug:
                           type: string
-                          example: bsc-computer-science-6b2df8d0208c7
+                          example: bsc-computer-science-6b30bba68f791
                         level:
                           type: string
                           example: degree
@@ -1264,7 +1264,7 @@ paths:
                           example: 1
                         updated_at:
                           type: string
-                          example: '2026-12-25T05:02:08.000000Z'
+                          example: '2026-12-27T07:17:58.000000Z'
                   errors:
                     type: string
                     example: null
@@ -1550,7 +1550,7 @@ paths:
                 country:
                   type: string
                   description: ''
-                  example: TZ
+                  example: ZM
                   enum:
                     - DZ
                     - AO
@@ -1737,7 +1737,7 @@ paths:
                 country:
                   type: string
                   description: ''
-                  example: TN
+                  example: NE
                   enum:
                     - DZ
                     - AO
@@ -1977,7 +1977,7 @@ paths:
                     -
                       id: 3
                       name: 'Certificate in Carpentry'
-                      slug: certificate-in-carpentry-6b2df8d025d91
+                      slug: certificate-in-carpentry-6b30bba695582
                       level: certificate
                       mode: null
                       duration: null
@@ -1987,11 +1987,11 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 3
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                     -
                       id: 2
                       name: 'Diploma in Accounting'
-                      slug: diploma-in-accounting-6b2df8d022ab9
+                      slug: diploma-in-accounting-6b30bba6927c6
                       level: diploma
                       mode: null
                       duration: null
@@ -2001,11 +2001,11 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 2
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                     -
                       id: 1
                       name: 'BSc Computer Science'
-                      slug: bsc-computer-science-6b2df8d0208c7
+                      slug: bsc-computer-science-6b30bba68f791
                       level: degree
                       mode: null
                       duration: null
@@ -2015,7 +2015,7 @@ paths:
                       currency: null
                       language_of_instruction: null
                       institution_id: 1
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                   errors: null
                   meta:
                     pagination:
@@ -2038,7 +2038,7 @@ paths:
                       -
                         id: 3
                         name: 'Certificate in Carpentry'
-                        slug: certificate-in-carpentry-6b2df8d025d91
+                        slug: certificate-in-carpentry-6b30bba695582
                         level: certificate
                         mode: null
                         duration: null
@@ -2048,11 +2048,11 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 3
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                       -
                         id: 2
                         name: 'Diploma in Accounting'
-                        slug: diploma-in-accounting-6b2df8d022ab9
+                        slug: diploma-in-accounting-6b30bba6927c6
                         level: diploma
                         mode: null
                         duration: null
@@ -2062,11 +2062,11 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 2
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                       -
                         id: 1
                         name: 'BSc Computer Science'
-                        slug: bsc-computer-science-6b2df8d0208c7
+                        slug: bsc-computer-science-6b30bba68f791
                         level: degree
                         mode: null
                         duration: null
@@ -2076,7 +2076,7 @@ paths:
                         currency: null
                         language_of_instruction: null
                         institution_id: 1
-                        updated_at: '2026-12-25T05:02:08.000000Z'
+                        updated_at: '2026-12-27T07:17:58.000000Z'
                     items:
                       type: object
                       properties:
@@ -2088,7 +2088,7 @@ paths:
                           example: 'Certificate in Carpentry'
                         slug:
                           type: string
-                          example: certificate-in-carpentry-6b2df8d025d91
+                          example: certificate-in-carpentry-6b30bba695582
                         level:
                           type: string
                           example: certificate
@@ -2125,7 +2125,7 @@ paths:
                           example: 3
                         updated_at:
                           type: string
-                          example: '2026-12-25T05:02:08.000000Z'
+                          example: '2026-12-27T07:17:58.000000Z'
                   errors:
                     type: string
                     example: null
@@ -2252,7 +2252,7 @@ paths:
                   data:
                     id: 1
                     name: 'BSc Computer Science'
-                    slug: bsc-computer-science-6b2df8d0208c7
+                    slug: bsc-computer-science-6b30bba68f791
                     level: degree
                     mode: null
                     duration: null
@@ -2262,11 +2262,11 @@ paths:
                     currency: null
                     language_of_instruction: null
                     institution_id: 1
-                    updated_at: '2026-12-25T05:02:08.000000Z'
+                    updated_at: '2026-12-27T07:17:58.000000Z'
                     institution:
                       id: 1
                       name: 'Sample University of Nairobi (fictional)'
-                      slug: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                      slug: sample-university-of-nairobi-fictional-6b30bba68bd54
                       type: university
                       accreditation_status: unknown
                       accreditation_body: null
@@ -2280,7 +2280,7 @@ paths:
                       location_id: 1
                       source_url: null
                       last_verified_on: null
-                      updated_at: '2026-12-25T05:02:08.000000Z'
+                      updated_at: '2026-12-27T07:17:58.000000Z'
                   errors: null
                   meta: []
                 properties:
@@ -2301,7 +2301,7 @@ paths:
                         example: 'BSc Computer Science'
                       slug:
                         type: string
-                        example: bsc-computer-science-6b2df8d0208c7
+                        example: bsc-computer-science-6b30bba68f791
                       level:
                         type: string
                         example: degree
@@ -2338,7 +2338,7 @@ paths:
                         example: 1
                       updated_at:
                         type: string
-                        example: '2026-12-25T05:02:08.000000Z'
+                        example: '2026-12-27T07:17:58.000000Z'
                       institution:
                         type: object
                         properties:
@@ -2350,7 +2350,7 @@ paths:
                             example: 'Sample University of Nairobi (fictional)'
                           slug:
                             type: string
-                            example: sample-university-of-nairobi-fictional-6b2df8d01d0b8
+                            example: sample-university-of-nairobi-fictional-6b30bba68bd54
                           type:
                             type: string
                             example: university
@@ -2401,7 +2401,7 @@ paths:
                             nullable: true
                           updated_at:
                             type: string
-                            example: '2026-12-25T05:02:08.000000Z'
+                            example: '2026-12-27T07:17:58.000000Z'
                   errors:
                     type: string
                     example: null
@@ -2438,7 +2438,7 @@ paths:
                 level:
                   type: string
                   description: ''
-                  example: certificate
+                  example: masters
                   enum:
                     - certificate
                     - diploma
@@ -3109,12 +3109,12 @@ paths:
           in: query
           name: status
           description: ''
-          example: rejected
+          example: withdrawn
           required: false
           schema:
             type: string
             description: ''
-            example: rejected
+            example: withdrawn
             enum:
               - unverified
               - pending
@@ -3138,12 +3138,12 @@ paths:
           in: query
           name: flagged
           description: ''
-          example: true
+          example: false
           required: false
           schema:
             type: boolean
             description: ''
-            example: true
+            example: false
             nullable: true
       responses:
         401:
@@ -3196,7 +3196,7 @@ paths:
                 action:
                   type: string
                   description: ''
-                  example: approve
+                  example: reject
                   enum:
                     - approve
                     - reject
@@ -3223,7 +3223,7 @@ paths:
                 dry_run:
                   type: boolean
                   description: 'Show what would happen without changing anything.'
-                  example: true
+                  example: false
               required:
                 - action
                 - references
@@ -3458,7 +3458,7 @@ paths:
                     type:
                       type: string
                       description: ''
-                      example: vocational
+                      example: college
                       enum:
                         - university
                         - college
@@ -3467,7 +3467,7 @@ paths:
                     accreditation_status:
                       type: string
                       description: ''
-                      example: accredited
+                      example: unknown
                       enum:
                         - accredited
                         - unaccredited
@@ -3476,7 +3476,7 @@ paths:
                     ownership_type:
                       type: string
                       description: ''
-                      example: ngo
+                      example: religious
                       enum:
                         - public
                         - private
@@ -3490,7 +3490,7 @@ paths:
                     accreditation_expires_on:
                       type: string
                       description: 'Must be a valid date in the format <code>Y-m-d</code>.'
-                      example: '2026-12-25'
+                      example: '2026-12-27'
                       nullable: true
                     founded_year:
                       type: integer
@@ -3525,7 +3525,7 @@ paths:
                         country:
                           type: string
                           description: ''
-                          example: EH
+                          example: BW
                           enum:
                             - DZ
                             - AO
@@ -3639,7 +3639,7 @@ paths:
                           mode:
                             type: string
                             description: ''
-                            example: online
+                            example: full_time
                             enum:
                               - full_time
                               - part_time

@@ -102,7 +102,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: rejected
+        example: withdrawn
         type: string
         enumValues:
           - unverified
@@ -130,7 +130,7 @@ endpoints:
         name: flagged
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -141,8 +141,8 @@ endpoints:
       page_number: 1
       sort: '-updated_at'
       updated_since: '2025-01-01T00:00:00Z'
-      status: rejected
-      flagged: true
+      status: withdrawn
+      flagged: false
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -196,7 +196,7 @@ endpoints:
         name: action
         description: ''
         required: true
-        example: approve
+        example: reject
         type: string
         enumValues:
           - approve
@@ -254,19 +254,19 @@ endpoints:
         name: dry_run
         description: 'Show what would happen without changing anything.'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      action: approve
+      action: reject
       references:
         - architecto
       reason: 'n'
       include_flagged: true
-      dry_run: true
+      dry_run: false
     fileParameters: []
     responses: []
     responseFields: []

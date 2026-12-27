@@ -114,7 +114,7 @@ endpoints:
         name: data.type
         description: ''
         required: true
-        example: vocational
+        example: college
         type: string
         enumValues:
           - university
@@ -129,7 +129,7 @@ endpoints:
         name: data.accreditation_status
         description: ''
         required: false
-        example: accredited
+        example: unknown
         type: string
         enumValues:
           - accredited
@@ -143,7 +143,7 @@ endpoints:
         name: data.ownership_type
         description: ''
         required: true
-        example: ngo
+        example: religious
         type: string
         enumValues:
           - public
@@ -169,7 +169,7 @@ endpoints:
         name: data.accreditation_expires_on
         description: 'Must be a valid date in the format <code>Y-m-d</code>.'
         required: false
-        example: '2026-12-25'
+        example: '2026-12-27'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -246,7 +246,7 @@ endpoints:
         name: data.location.country
         description: ''
         required: true
-        example: EH
+        example: BW
         type: string
         enumValues:
           - DZ
@@ -416,7 +416,7 @@ endpoints:
         name: 'data.programs[].mode'
         description: ''
         required: false
-        example: online
+        example: full_time
         type: string
         enumValues:
           - full_time
@@ -499,18 +499,18 @@ endpoints:
       accept_licence: true
       data:
         name: b
-        type: vocational
-        accreditation_status: accredited
-        ownership_type: ngo
+        type: college
+        accreditation_status: unknown
+        ownership_type: religious
         accreditation_body: 'n'
-        accreditation_expires_on: '2026-12-25'
+        accreditation_expires_on: '2026-12-27'
         founded_year: 7
         website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
         email: mya96@example.com
         phone: kcmyuwpwlvqwrsit
         logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
         location:
-          country: EH
+          country: BW
           region: b
           city: 'n'
           postal_code: g
@@ -521,7 +521,7 @@ endpoints:
           -
             name: 'y'
             level: diploma
-            mode: online
+            mode: full_time
             duration: v
             faculty_or_school: d
             entry_requirements: l
@@ -583,7 +583,7 @@ endpoints:
           cache-control: 'no-cache, private'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '57'
+          x-ratelimit-remaining: '59'
           access-control-allow-origin: '*'
         description: null
     responseFields: []

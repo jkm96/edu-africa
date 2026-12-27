@@ -1,6 +1,6 @@
 @php($api = url('/api/v1'))
 
-<x-layouts.base>
+<x-layouts.base :metaTitle="__('EduAfrika: an open API for education in Africa')" :metaDescription="__('Free, open data on universities, colleges, high schools and vocational schools across Africa, with programs, locations and contacts. No key needed.')">
     <x-slot:nav>
         <nav aria-label="{{ __('Main') }}" class="flex flex-1 gap-x-6 max-md:flex-col max-md:items-start">
             <x-layouts.nav-link href="/docs">{{ __('Docs') }}</x-layouts.nav-link>
@@ -88,7 +88,7 @@
                 <h2 class="text-lg font-semibold">{{ __('Something missing or wrong?') }}</h2>
                 <p class="text-sm">{{ __('Anyone can add or correct an institution. A moderator checks it before it is published.') }}</p>
             </div>
-            <x-ui.button :href="route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
+            <x-ui.button variant="secondary" :href="route('contribute.home')">{{ __('Add or correct an institution') }}</x-ui.button>
         </section>
     </div>
 </x-layouts.base>

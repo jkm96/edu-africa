@@ -269,12 +269,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Institutions retrieved successfully","data":[{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df8d01d0b8","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T05:02:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":1,"from":1,"to":1}}}'
+        content: '{"success":true,"message":"Institutions retrieved successfully","data":[{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b30bba68bd54","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-27T07:17:58.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null}}],"errors":null,"meta":{"pagination":{"current_page":1,"last_page":1,"page_size":10,"total_count":1,"from":1,"to":1}}}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '57'
+          x-ratelimit-remaining: '59'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -325,12 +325,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Institution retrieved successfully","data":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b2df8d01d0b8","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-25T05:02:08.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"programs":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z"}],"contacts":[],"tags":[{"id":1,"name":"Stem","slug":"stem"}]},"errors":null,"meta":[]}'
+        content: '{"success":true,"message":"Institution retrieved successfully","data":{"id":1,"name":"Sample University of Nairobi (fictional)","slug":"sample-university-of-nairobi-fictional-6b30bba68bd54","type":"university","accreditation_status":"unknown","accreditation_body":null,"accreditation_expires_on":null,"ownership_type":"public","founded_year":null,"website_url":null,"email":null,"phone":null,"logo_url":null,"location_id":1,"source_url":null,"last_verified_on":null,"updated_at":"2026-12-27T07:17:58.000000Z","location":{"id":1,"country":"KE","country_name":"Kenya","region":null,"city":"Nairobi","postal_code":null,"latitude":null,"longitude":null,"timezone":null},"programs":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b30bba68f791","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-27T07:17:58.000000Z"}],"contacts":[],"tags":[{"id":1,"name":"Stem","slug":"stem"}]},"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '57'
+          x-ratelimit-remaining: '59'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -381,12 +381,12 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b2df8d0208c7","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-25T05:02:08.000000Z"}],"errors":null,"meta":[]}'
+        content: '{"success":true,"message":"Programs retrieved successfully","data":[{"id":1,"name":"BSc Computer Science","slug":"bsc-computer-science-6b30bba68f791","level":"degree","mode":null,"duration":null,"faculty_or_school":null,"entry_requirements":null,"tuition_fee":null,"currency":null,"language_of_instruction":null,"institution_id":1,"updated_at":"2026-12-27T07:17:58.000000Z"}],"errors":null,"meta":[]}'
         headers:
           cache-control: 'max-age=60, public'
           content-type: application/json
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '57'
+          x-ratelimit-remaining: '59'
           access-control-allow-origin: '*'
         description: null
     responseFields: []
@@ -436,7 +436,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: college
+        example: vocational
         type: string
         enumValues:
           - university
@@ -491,7 +491,7 @@ endpoints:
         name: accreditation_expires_on
         description: 'Must be a valid date in the format <code>Y-m-d</code>.'
         required: false
-        example: '2026-12-25'
+        example: '2026-12-27'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -579,7 +579,7 @@ endpoints:
         name: last_verified_on
         description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
         required: false
-        example: '2023-01-18'
+        example: '2023-01-20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -587,11 +587,11 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: college
+      type: vocational
       accreditation_status: accredited
       ownership_type: public
       accreditation_body: 'n'
-      accreditation_expires_on: '2026-12-25'
+      accreditation_expires_on: '2026-12-27'
       founded_year: 7
       website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
       email: mya96@example.com
@@ -599,7 +599,7 @@ endpoints:
       logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
       location_id: 16
       source_url: 'http://bailey.com/'
-      last_verified_on: '2023-01-18'
+      last_verified_on: '2023-01-20'
     fileParameters: []
     responses: []
     responseFields: []
@@ -665,7 +665,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: university
+        example: college
         type: string
         enumValues:
           - university
@@ -680,7 +680,7 @@ endpoints:
         name: accreditation_status
         description: ''
         required: false
-        example: unaccredited
+        example: unknown
         type: string
         enumValues:
           - accredited
@@ -720,7 +720,7 @@ endpoints:
         name: accreditation_expires_on
         description: 'Must be a valid date in the format <code>Y-m-d</code>.'
         required: false
-        example: '2026-12-25'
+        example: '2026-12-27'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -808,7 +808,7 @@ endpoints:
         name: last_verified_on
         description: 'Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>.'
         required: false
-        example: '2023-01-18'
+        example: '2023-01-20'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -816,11 +816,11 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: university
-      accreditation_status: unaccredited
+      type: college
+      accreditation_status: unknown
       ownership_type: ngo
       accreditation_body: 'n'
-      accreditation_expires_on: '2026-12-25'
+      accreditation_expires_on: '2026-12-27'
       founded_year: 7
       website_url: 'http://www.okuneva.com/fugiat-sunt-nihil-accusantium-harum-mollitia.html'
       email: mya96@example.com
@@ -828,7 +828,7 @@ endpoints:
       logo_url: 'http://www.okeefe.net/et-consequatur-aut-dolores-enim'
       location_id: 16
       source_url: 'http://bailey.com/'
-      last_verified_on: '2023-01-18'
+      last_verified_on: '2023-01-20'
     fileParameters: []
     responses: []
     responseFields: []

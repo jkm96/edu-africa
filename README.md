@@ -65,6 +65,22 @@ In production, also set `APP_ENV=production`, `APP_DEBUG=false`, a real `MAIL_MA
 behind the proxy shares one rate limit. Limit the request body size in the web server too.
 The panels need HTTPS in production, because sign-in cookies are then sent over HTTPS only.
 
+### HTTPS and the web server
+
+When `APP_URL` starts with `https://`, the app sends HTTP visitors to HTTPS and tells browsers to use only HTTPS for a year.
+
+- **Behind a proxy or CDN, set `TRUSTED_PROXIES` before you change `APP_URL` to https.** Otherwise the app thinks every visit uses HTTP, and redirects forever.
+- `/robots.txt` and `/sitemap.xml` are made by the app. Laravel's sample Nginx configuration has a `location = /robots.txt` block: remove it, or the file may be reported as missing.
+- `public/.htaccess` turns on compression and caching in Apache (`mod_deflate`, `mod_headers`). For Nginx, add:
+
+```nginx
+gzip on;
+gzip_types text/css text/plain text/csv application/javascript application/json application/yaml application/xml image/svg+xml;
+location /build/assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+```
+
+Search engines are asked to list only the pages in [app/Support/Seo.php](app/Support/Seo.php), which also fill the sitemap.
+
 ## 🔌 Using the API
 
 ```bash

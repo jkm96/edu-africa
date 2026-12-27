@@ -7,13 +7,39 @@ use App\Livewire\Admin;
 use App\Livewire\Contribute;
 use App\Services\Admin\DashboardStats;
 use App\Support\Legal;
+use App\Support\Seo;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
-// Public pages. Signed-in staff are sent to the admin panel; /docs does the same (see config/scribe.php).
+// Public pages. Signed-in staff are sent to the admin panel.
 Route::get('/', function (DashboardStats $stats) {
     return view('welcome', ['catalogue' => Cache::remember('homepage.catalogue', 300, $stats->catalogue(...))]);
 })->middleware(['panel', 'not-staff'])->name('home');
+
+// The documentation. "composer docs" writes these files; the addresses in them must be this site's own.
+Route::middleware('not-staff')->group(function () {
+    Route::view('docs', 'scribe.index')->name('scribe');
+    foreach (['openapi' => ['openapi.yaml', 'application/yaml'], 'postman' => ['collection.json', 'application/json']] as $name => [$file, $type]) {
+        Route::get("docs.{$name}", fn () => response(
+            str_replace('http://localhost', rtrim((string) config('app.url'), '/'), (string) file_get_contents(base_path("docs/{$file}"))),
+            headers: ['Content-Type' => $type],
+        ))->name("scribe.{$name}");
+    }
+});
+
+// For search engines. Without the web group, so that they start no session and set no cookies.
+Route::withoutMiddleware('web')->group(function () {
+    Route::get('robots.txt', fn () => response(
+        "User-agent: *\nDisallow: /api/\n\nSitemap: ".Seo::page('sitemap')."\n",
+        headers: ['Content-Type' => 'text/plain; charset=UTF-8'],
+    ))->name('robots');
+    Route::get('sitemap.xml', fn () => response(
+        '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n"
+        .implode('', array_map(fn (string $route) => '<url><loc>'.e(Seo::page($route))."</loc></url>\n", Seo::routes()))
+        ."</urlset>\n",
+        headers: ['Content-Type' => 'application/xml'],
+    ))->name('sitemap');
+});
 
 // Staff can open these too.
 Route::middleware('panel')->group(function () {
