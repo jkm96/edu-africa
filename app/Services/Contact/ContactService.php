@@ -12,7 +12,7 @@ class ContactService extends BaseService implements ContactServiceInterface
     public function index(string $institutionId): ServiceResponse
     {
         return $this->execute(
-            fn () => Institution::findByIdOrSlugOrFail($institutionId)->contacts()->orderBy('id')->get(),
+            fn () => Institution::findActiveOrFail($institutionId)->contacts()->orderBy('id')->get(),
             'Unable to retrieve contacts',
             'Contacts retrieved successfully'
         );
@@ -21,7 +21,7 @@ class ContactService extends BaseService implements ContactServiceInterface
     public function show(string $institutionId, int $contactId): ServiceResponse
     {
         return $this->execute(
-            fn () => $this->find($institutionId, $contactId),
+            fn () => Institution::findActiveOrFail($institutionId)->contacts()->findOrFail($contactId),
             'Unable to retrieve the contact',
             'Contact retrieved successfully'
         );

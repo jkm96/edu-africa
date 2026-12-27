@@ -21,6 +21,7 @@
                         <th scope="col">{{ __("panel.status.$status") }}</th>
                     @endforeach
                     <th scope="col">{{ __('Last sent') }}</th>
+                    <th scope="col"><span class="sr-only">{{ __('Action') }}</span></th>
                 </tr>
             </x-slot:head>
             @foreach ($senders as $sender)
@@ -32,9 +33,13 @@
                         <td class="tabular-nums">{{ $sender->$status }}</td>
                     @endforeach
                     <td class="whitespace-nowrap">{{ \Illuminate\Support\Carbon::parse($sender->last_sent)->diffForHumans() }}</td>
+                    <td><x-ui.button variant="link" wire:click="ask('erase', { email: {{ \Illuminate\Support\Js::from($sender->email) }} })" aria-label="{{ __('Erase :name', ['name' => $sender->email]) }}">{{ __('Erase') }}</x-ui.button></td>
                 </tr>
             @endforeach
         </x-ui.table>
         {{ $senders->links() }}
     @endif
+
+    <x-legal.remaining :places="$remaining" />
+    <x-ui.confirm :question="$this->question" />
 </div>

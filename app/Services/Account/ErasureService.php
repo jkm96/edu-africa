@@ -38,7 +38,7 @@ class ErasureService extends BaseService
             $user?->delete();
 
             return ['account' => $user !== null, 'deleted' => $deleted, 'detached' => $detached];
-        }), __('Unable to erase the data'));
+        }), __('Unable to erase the data'), __('Personal data erased'));
     }
 
     /**
@@ -56,12 +56,12 @@ class ErasureService extends BaseService
             });
 
             return array_keys(array_filter([
-                'a staff account' => Admin::where('email', $email)->exists(),
-                'institutions' => Institution::withTrashed()->where('email', $email)->exists(),
-                'institution contacts' => Contact::where('value', $email)->exists(),
-                'the contents of submissions' => $json(Submission::class, ['payload', 'original_payload'])->exists(),
-                'the edit history' => $json(Revision::class, ['`before`', '`after`'])->exists(),
-                'failed jobs (see queue:failed)' => DB::table('failed_jobs')->where('payload', 'like', $like)->exists(),
+                __('a staff account') => Admin::where('email', $email)->exists(),
+                __('institutions') => Institution::withTrashed()->where('email', $email)->exists(),
+                __('institution contacts') => Contact::where('value', $email)->exists(),
+                __('the contents of submissions') => $json(Submission::class, ['payload', 'original_payload'])->exists(),
+                __('the edit history') => $json(Revision::class, ['`before`', '`after`'])->exists(),
+                __('failed jobs (see queue:failed)') => DB::table('failed_jobs')->where('payload', 'like', $like)->exists(),
             ]));
         }, __('Unable to search for the address'));
     }

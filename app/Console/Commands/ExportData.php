@@ -7,6 +7,7 @@ use App\Models\Program;
 use App\Utils\Countries;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class ExportData extends Command
@@ -17,9 +18,15 @@ class ExportData extends Command
 
     public function handle(): int
     {
+        // The nightly run and one started in the panel must not write the same files at once.
+        return Cache::lock('data:export', 3600)->block(30, $this->exportAll(...));
+    }
+
+    private function exportAll(): int
+    {
         Storage::disk('local')->makeDirectory('exports');
 
-        $this->export('institutions', Institution::with('location', 'tags'), fn (Institution $institution) => [
+        $this->export('institutions', Institution::active()->with('location', 'tags'), fn (Institution $institution) => [
             'id' => $institution->id,
             'slug' => $institution->slug,
             'name' => $institution->name,

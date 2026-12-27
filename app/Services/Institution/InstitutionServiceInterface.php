@@ -27,6 +27,12 @@ interface InstitutionServiceInterface
     /** data: Institution */
     public function restore(int $id): ServiceResponse;
 
+    /** Hide an institution and its programs from the public. Staff can still edit it. data: Institution */
+    public function deactivate(int $id, string $reason): ServiceResponse;
+
+    /** data: Institution */
+    public function activate(int $id): ServiceResponse;
+
     /** data: Collection<Program> */
     public function programs(string $idOrSlug): ServiceResponse;
 }

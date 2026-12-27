@@ -85,9 +85,13 @@
                 @else
                     <x-ui.button variant="danger" wire:click="ask('setDisabled', { disabled: true })">{{ __('Disable account') }}</x-ui.button>
                 @endif
+                @unless ($isTeam)
+                    <x-ui.button variant="danger" wire:click="ask('erase', { email: {{ \Illuminate\Support\Js::from($target->email) }} })">{{ __('Erase personal data') }}</x-ui.button>
+                @endunless
             </div>
         @endif
     </x-ui.modal>
 
+    @unless ($isTeam)<x-legal.remaining :places="$remaining" />@endunless
     <x-ui.confirm :question="$this->question" />
 </div>

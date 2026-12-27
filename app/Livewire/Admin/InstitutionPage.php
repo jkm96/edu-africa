@@ -46,6 +46,10 @@ class InstitutionPage extends AdminComponent
     /** @var array<string, string> */
     public array $contact = ['type' => 'email', 'label' => '', 'value' => ''];
 
+    public bool $deactivating = false;
+
+    public string $reason = '';
+
     public function mount(): void
     {
         $this->load();
@@ -131,6 +135,22 @@ class InstitutionPage extends AdminComponent
         $this->finish($contacts->destroy((string) $this->institution->id, $id));
     }
 
+    public function deactivate(InstitutionServiceInterface $institutions): void
+    {
+        $this->authorize('delete');
+        $this->validate(['reason' => ['required', 'string', 'max:500']]);
+
+        if ($this->finish($institutions->deactivate($this->institution->id, $this->reason))) {
+            $this->reset('reason', 'deactivating');
+        }
+    }
+
+    public function activate(InstitutionServiceInterface $institutions): void
+    {
+        $this->authorize('delete');
+        $this->finish($institutions->activate($this->institution->id));
+    }
+
     public function delete(InstitutionServiceInterface $institutions)
     {
         $this->authorize('delete');
@@ -186,6 +206,7 @@ class InstitutionPage extends AdminComponent
     protected function confirmations(): array
     {
         return [
+            'activate' => ['title' => __('Activate institution'), 'message' => __('Show this institution and its programs to the public again?')],
             'delete' => ['title' => __('Delete institution'), 'message' => __('Delete this institution? You can restore it later.')],
             'deleteProgram' => ['title' => __('Delete program'), 'message' => __('Delete this program?')],
             'deleteContact' => ['title' => __('Delete contact'), 'message' => __('Delete this contact?')],

@@ -7,9 +7,12 @@
     <div class="grid items-end gap-4 sm:grid-cols-3">
         <x-ui.field type="search" wire:model.live.debounce.400ms="search" :label="__('Search')" />
         <x-ui.field type="select" wire:model.live="country" :label="__('Country')" :options="Countries::NAMES" :blank="__('All')" />
-        @can('delete')
-            <x-ui.checkbox wire:model.live="deleted">{{ __('Show deleted') }}</x-ui.checkbox>
-        @endcan
+        <div class="flex flex-wrap gap-x-6">
+            <x-ui.checkbox wire:model.live="deactivated">{{ __('Only deactivated') }}</x-ui.checkbox>
+            @can('delete')
+                <x-ui.checkbox wire:model.live="deleted">{{ __('Show deleted') }}</x-ui.checkbox>
+            @endcan
+        </div>
     </div>
     </x-ui.card>
 
@@ -34,6 +37,7 @@
                         @else
                             <a class="font-medium text-primary underline" href="{{ route('admin.institution', $institution) }}">{{ $institution->name }}</a>
                         @endif
+                        @unless ($institution->isActive())<x-ui.badge tone="warning">{{ __('Deactivated') }}</x-ui.badge>@endunless
                     </td>
                     <td>{{ Labels::value('type', $institution->type) }}</td>
                     <td>{{ collect([$institution->location->city, Countries::name($institution->location->country)])->filter()->join(', ') }}</td>
@@ -46,4 +50,16 @@
         </x-ui.table>
         {{ $institutions->links() }}
     @endif
+
+    @can('delete')
+        <x-ui.card :title="__('Public downloads')">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm text-text-muted">
+                    {{ $downloadsBuilt ? __('Last built :time.', ['time' => $downloadsBuilt->diffForHumans()]) : __('Not built yet.') }}
+                    {{ __('They are rebuilt every night. Rebuild them now if something must disappear from them sooner.') }}
+                </p>
+                <x-ui.button variant="secondary" wire:click="rebuildDownloads">{{ __('Rebuild now') }}</x-ui.button>
+            </div>
+        </x-ui.card>
+    @endcan
 </div>

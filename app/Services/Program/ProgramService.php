@@ -38,7 +38,7 @@ class ProgramService extends BaseService implements ProgramServiceInterface
     public function show(string $idOrSlug): ServiceResponse
     {
         return $this->execute(
-            fn () => Program::findByIdOrSlugOrFail($idOrSlug)->load('institution'),
+            fn () => Program::findVisibleOrFail($idOrSlug)->load('institution'),
             'Unable to retrieve the program',
             'Program retrieved successfully'
         );

@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Concerns\ConfirmsActions;
+use App\Livewire\Concerns\ErasesContributors;
 use App\Services\User\UserService;
 use Livewire\Attributes\Url;
 use Livewire\WithPagination;
@@ -11,7 +13,7 @@ use Livewire\WithPagination;
  */
 class Senders extends AdminComponent
 {
-    use WithPagination;
+    use ConfirmsActions, ErasesContributors, WithPagination;
 
     protected string $ability = 'manage-users';
 
@@ -21,6 +23,11 @@ class Senders extends AdminComponent
     public function updatedSearch(): void
     {
         $this->resetPage();
+    }
+
+    protected function confirmations(): array
+    {
+        return ['erase' => $this->eraseQuestion()];
     }
 
     public function render(UserService $users)

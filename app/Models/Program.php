@@ -41,11 +41,11 @@ class Program extends Model
     }
 
     /**
-     * Programs of a deleted institution are hidden, and return if it is restored.
+     * What the public may see. Programs of a deleted or deactivated institution are hidden, and return with it.
      */
     public function scopeVisible(Builder $query): void
     {
-        $query->whereHas('institution');
+        $query->whereHas('institution', fn (Builder $query) => $query->whereNull('deactivated_at'));
     }
 
     protected $casts = [
@@ -64,13 +64,23 @@ class Program extends Model
     public static function findByIdOrSlug(int|string $key): ?self
     {
         return ctype_digit((string) $key)
-            ? static::visible()->find((int) $key)
-            : static::visible()->where('slug', $key)->first();
+            ? static::whereHas('institution')->find((int) $key)
+            : static::whereHas('institution')->where('slug', $key)->first();
     }
 
     public static function findByIdOrSlugOrFail(int|string $key): self
     {
         return static::findByIdOrSlug($key)
             ?? throw (new ModelNotFoundException)->setModel(static::class, [$key]);
+    }
+
+    /**
+     * For public reads.
+     */
+    public static function findVisibleOrFail(int|string $key): self
+    {
+        $program = static::findByIdOrSlugOrFail($key);
+
+        return $program->institution->isActive() ? $program : throw (new ModelNotFoundException)->setModel(static::class, [$key]);
     }
 }

@@ -100,6 +100,9 @@ Moderators and admins review submissions, edit institutions and undo mistakes at
 - **Invite staff** under Users → Team, or with `admin:invite`. They need a password and two-factor authentication. A contributor who becomes a moderator is invited too, and keeps the contributor account.
 - **Make someone a partner** under Users → Contributors, after they have signed in at `/contribute` once. Partners' clean entries are published without review, so check who they are first.
 - **See who submitted** under Users → Senders: everyone who sent something, also without an account. Each address opens that person's submissions.
+- **Hide an institution** with Deactivate on its page, with a reason that only staff see. It leaves the site, the API and the next downloads, but stays editable. Deleting also hides it, but it cannot be edited until restored.
+- **Rebuild the downloads** under Institutions, if something must leave the public files before the nightly run. This needs the queue worker.
+- **Erase a person's data** under Users → Senders or Contributors, when a contributor asks for it.
 - **Your own account** is under Profile: name, password, two-factor authentication and signing out elsewhere.
 - **Lost phone:** Users → Team, or `php artisan admin:reset-two-factor someone@example.org`.
 - Changing a role or disabling an account ends that person's sessions and revokes their API tokens.
@@ -111,7 +114,7 @@ Moderators and admins review submissions, edit institutions and undo mistakes at
 | contributor | submit without confirming each time |
 | partner | also import files and publish clean new entries |
 | moderator | also edit records and review submissions |
-| admin | also delete, restore and manage users |
+| admin | also delete, restore, deactivate and manage users |
 
 ```bash
 php artisan api:token someone@example.org --role=moderator --days=90
@@ -135,7 +138,7 @@ for the personal data it collects**, and for following the law where they are.
 - The texts are in [resources/views/legal](resources/views/legal), written for Kenyan law. They are not legal advice: have a lawyer check them, and adapt them if you run your own copy.
 - They describe what the code does. If you add analytics, a CDN or an email provider, or change how long data is kept, update the text and the date in [config/legal.php](config/legal.php).
 - The scheduler must run, because it deletes old data on time.
-- To erase a contributor who asks for it: `php artisan privacy:erase someone@example.org`. Check first that the request comes from that address.
+- To erase a contributor who asks for it: use Users → Senders in the panel, or `php artisan privacy:erase someone@example.org`. Check first that the request comes from that address.
 
 ## 🧪 Development
 
