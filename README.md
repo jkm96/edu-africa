@@ -126,6 +126,17 @@ If an address has both a contributor and a staff account, add `--role` to say wh
 `"dry_run": true` to see the result first. Flagged submissions are skipped unless you list them and
 send `"include_flagged": true`. Undo a whole batch with `POST /api/v1/admin/submissions/batches/{batch}/revert`.
 
+## 🔒 Privacy and terms
+
+The licences cover the code and the data. They do not cover running the site: **whoever runs a copy is responsible
+for the personal data it collects**, and for following the law where they are.
+
+- Set `LEGAL_OPERATOR`, `LEGAL_EMAIL` and `LEGAL_HOST` in `.env`. Until all three are set, `/privacy` and `/terms` return 404 and nothing links to them.
+- The texts are in [resources/views/legal](resources/views/legal), written for Kenyan law. They are not legal advice: have a lawyer check them, and adapt them if you run your own copy.
+- They describe what the code does. If you add analytics, a CDN or an email provider, or change how long data is kept, update the text and the date in [config/legal.php](config/legal.php).
+- The scheduler must run, because it deletes old data on time.
+- To erase a contributor who asks for it: `php artisan privacy:erase someone@example.org`. Check first that the request comes from that address.
+
 ## 🧪 Development
 
 ```bash

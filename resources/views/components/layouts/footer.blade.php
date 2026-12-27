@@ -5,6 +5,10 @@
             <a class="hover:text-text-primary hover:underline" href="/docs">{{ __('Docs') }}</a>
             <a class="hover:text-text-primary hover:underline" href="{{ route('contribute.home') }}">{{ __('Contribute') }}</a>
             <a class="hover:text-text-primary hover:underline" href="{{ route('login') }}">{{ __('Moderator sign-in') }}</a>
+            @if (\App\Support\Legal::ready())
+                <a class="hover:text-text-primary hover:underline" href="{{ route('privacy') }}">{{ __('Privacy') }}</a>
+                <a class="hover:text-text-primary hover:underline" href="{{ route('terms') }}">{{ __('Terms') }}</a>
+            @endif
         </nav>
     </x-layouts.container>
 </footer>

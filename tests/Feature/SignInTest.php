@@ -215,6 +215,22 @@ class SignInTest extends TestCase
         $this->assertGuest('admin');
     }
 
+    public function test_a_failed_staff_sign_in_does_not_say_what_was_wrong(): void
+    {
+        $staff = $this->accountWithRole(AdminRole::MODERATOR);
+
+        foreach ([$staff->email, 'nobody@example.org'] as $email) {
+            $this->post('/admin/login', ['email' => $email, 'password' => 'wrong'])
+                ->assertSessionHasErrors(['email' => 'Wrong email or password. Please try again.']);
+        }
+
+        // Shown on the form.
+        $this->from('/admin/login')->followingRedirects()
+            ->post('/admin/login', ['email' => $staff->email, 'password' => 'wrong'])
+            ->assertSee('Wrong email or password. Please try again.')
+            ->assertDontSee('password leaks');
+    }
+
     public function test_staff_set_up_two_factor_and_then_need_a_code(): void
     {
         $staff = $this->accountWithRole(AdminRole::MODERATOR);

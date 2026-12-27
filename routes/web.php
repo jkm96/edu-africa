@@ -6,6 +6,7 @@ use App\Http\Controllers\SignInController;
 use App\Livewire\Admin;
 use App\Livewire\Contribute;
 use App\Services\Admin\DashboardStats;
+use App\Support\Legal;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,17 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function (DashboardStats $stats) {
     return view('welcome', ['catalogue' => Cache::remember('homepage.catalogue', 300, $stats->catalogue(...))]);
 })->middleware(['panel', 'not-staff'])->name('home');
+
+// Staff can open these too.
+Route::middleware('panel')->group(function () {
+    foreach (['privacy', 'terms'] as $page) {
+        Route::get($page, function () use ($page) {
+            abort_unless(Legal::ready(), 404);
+
+            return view("legal.{$page}");
+        })->name($page);
+    }
+});
 
 Route::middleware(['panel', 'not-staff', 'signed:relative', 'throttle:30,1'])->group(function () {
     Route::get('submissions/{submission}/confirm', [ConfirmSubmissionController::class, 'show'])->name('submissions.confirm');

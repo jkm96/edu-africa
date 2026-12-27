@@ -49,6 +49,7 @@
                         <x-ui.field type="url" wire:model="form.source_url" :label="__('Page that confirms this')" placeholder="https://" :hint="__('Submissions with a source are reviewed first.')" />
                         @guest
                             <x-ui.field type="email" wire:model="email" :label="__('Your email')" :hint="__('We send a link to confirm the submission. It is not published.')" autocomplete="email" required />
+                            <x-legal.email-note />
                         @endguest
                         <x-contribute.licence wire:model="accepted" />
                         <x-ui.bot-trap wire:model="nickname" />
