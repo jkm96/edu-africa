@@ -2,10 +2,12 @@
 
 namespace App\Services\Institution;
 
+use App\Exceptions\ApiException;
 use App\Models\Institution;
 use App\Support\BaseService;
 use App\Support\ServiceResponse;
 use App\Utils\Traits\RecordFilterTrait;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class InstitutionService extends BaseService implements InstitutionServiceInterface
@@ -15,7 +17,7 @@ class InstitutionService extends BaseService implements InstitutionServiceInterf
     public function index(array $filters): ServiceResponse
     {
         return $this->execute(function () use ($filters) {
-            $query = Institution::with(['location', ...$this->includes($filters)]);
+            $query = Institution::active()->with(['location', ...$this->includes($filters)]);
 
             $this->applyInstitutionFilters($query, $filters);
             $this->applySort($query, $filters);
@@ -45,7 +47,7 @@ class InstitutionService extends BaseService implements InstitutionServiceInterf
     public function show(string $idOrSlug): ServiceResponse
     {
         return $this->execute(
-            fn () => Institution::findByIdOrSlugOrFail($idOrSlug)->load('location', 'programs', 'contacts', 'tags'),
+            fn () => Institution::findActiveOrFail($idOrSlug)->load('location', 'programs', 'contacts', 'tags'),
             'Unable to retrieve the institution',
             'Institution retrieved successfully'
         );
@@ -81,10 +83,37 @@ class InstitutionService extends BaseService implements InstitutionServiceInterf
         }, 'Unable to restore the institution', 'Institution restored successfully');
     }
 
+    public function deactivate(int $id, string $reason): ServiceResponse
+    {
+        return $this->execute(function () use ($id, $reason) {
+            $institution = Institution::findOrFail($id);
+
+            if (! $institution->isActive()) {
+                throw ApiException::conflict(__('This institution is already deactivated.'));
+            }
+
+            $institution->forceFill(['deactivated_at' => now(), 'deactivation_reason' => $reason])->save();
+            Cache::forget('homepage.catalogue');
+
+            return $institution;
+        }, __('Unable to deactivate the institution'), __('Institution deactivated'));
+    }
+
+    public function activate(int $id): ServiceResponse
+    {
+        return $this->execute(function () use ($id) {
+            $institution = Institution::findOrFail($id);
+            $institution->forceFill(['deactivated_at' => null, 'deactivation_reason' => null])->save();
+            Cache::forget('homepage.catalogue');
+
+            return $institution;
+        }, __('Unable to activate the institution'), __('Institution activated'));
+    }
+
     public function programs(string $idOrSlug): ServiceResponse
     {
         return $this->execute(
-            fn () => Institution::findByIdOrSlugOrFail($idOrSlug)->programs,
+            fn () => Institution::findActiveOrFail($idOrSlug)->programs,
             'Unable to retrieve programs',
             'Programs retrieved successfully'
         );

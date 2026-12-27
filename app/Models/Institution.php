@@ -6,6 +6,7 @@ use App\Utils\Enums\AccreditationStatus;
 use App\Utils\Enums\InstitutionType;
 use App\Utils\Enums\OwnershipType;
 use App\Utils\Traits\RecordsRevisions;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -51,7 +52,21 @@ class Institution extends Model
         'type' => InstitutionType::class,
         'accreditation_status' => AccreditationStatus::class,
         'ownership_type' => OwnershipType::class,
+        'deactivated_at' => 'datetime',
     ];
+
+    /**
+     * What the public may see. Every public read needs this; staff also work with deactivated institutions.
+     */
+    public function scopeActive(Builder $query): void
+    {
+        $query->whereNull($query->qualifyColumn('deactivated_at'));
+    }
+
+    public function isActive(): bool
+    {
+        return $this->deactivated_at === null;
+    }
 
     /**
      * @return BelongsTo<Location, $this>
@@ -109,5 +124,15 @@ class Institution extends Model
     {
         return static::findByIdOrSlug($key)
             ?? throw (new ModelNotFoundException)->setModel(static::class, [$key]);
+    }
+
+    /**
+     * For public reads.
+     */
+    public static function findActiveOrFail(int|string $key): self
+    {
+        $institution = static::findByIdOrSlugOrFail($key);
+
+        return $institution->isActive() ? $institution : throw (new ModelNotFoundException)->setModel(static::class, [$key]);
     }
 }

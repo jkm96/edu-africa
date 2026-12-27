@@ -24,7 +24,7 @@
                 @elseif (in_array($submission->status->value, ['rejected', 'withdrawn'], true))
                     @if ($submission->kind->value === 'create')
                         <x-ui.button variant="link" :href="route('contribute.create', ['copy' => $submission->reference])">{{ __('Correct and send again') }}</x-ui.button>
-                    @elseif ($submission->institution && ! $submission->institution->trashed())
+                    @elseif ($submission->institution && ! $submission->institution->trashed() && $submission->institution->isActive())
                         <x-ui.button variant="link" :href="route('contribute.correct', [$submission->institution->slug, 'copy' => $submission->reference])">{{ __('Correct and send again') }}</x-ui.button>
                     @endif
                 @endif

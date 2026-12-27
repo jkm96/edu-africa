@@ -49,6 +49,7 @@ class Submit extends Component
     public function mount(?Institution $institution = null): void
     {
         $this->institution = $institution?->exists ? $institution : null;
+        abort_if($this->institution?->isActive() === false, 404);
         $this->institution ? $this->form->fillFrom($this->institution) : $this->form->start();
 
         $previous = $this->previous((string) request()->string('copy'));

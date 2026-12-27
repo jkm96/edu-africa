@@ -47,6 +47,7 @@
                             {{ $match->name }} <x-ui.badge>{{ __('Deleted') }}</x-ui.badge>
                         @else
                             <a class="text-primary underline" href="{{ route('admin.institution', $match) }}">{{ $match->name }}</a>
+                            @unless ($match->isActive())<x-ui.badge tone="warning">{{ __('Deactivated') }}</x-ui.badge>@endunless
                         @endif
                         {{ collect([$match->location->city, Countries::name($match->location->country)])->filter()->join(', ') }}
                     </li>

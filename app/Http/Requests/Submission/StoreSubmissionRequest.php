@@ -56,7 +56,12 @@ class StoreSubmissionRequest extends FormRequest
     {
         $key = $this->input('kind') === SubmissionKind::UPDATE->value ? $this->input('institution') : null;
 
-        return $this->target ??= is_string($key) ? Institution::findByIdOrSlug($key) : null;
+        if ($this->target === null && is_string($key)) {
+            $institution = Institution::findByIdOrSlug($key);
+            $this->target = $institution?->isActive() ? $institution : null;
+        }
+
+        return $this->target;
     }
 
     public function bodyParameters(): array

@@ -52,6 +52,7 @@ return [
         'founded_year' => 'Founded in', 'website_url' => 'Website', 'email' => 'Email', 'phone' => 'Phone',
         'logo_url' => 'Logo address', 'source_url' => 'Source', 'last_verified_on' => 'Last verified on',
         'location_id' => 'Location number', 'slug' => 'Slug',
+        'deactivated_at' => 'Deactivated on', 'deactivation_reason' => 'Reason',
         'location' => [
             'country' => 'Country', 'region' => 'Region', 'city' => 'City', 'postal_code' => 'Postal code',
             'latitude' => 'Latitude', 'longitude' => 'Longitude', 'timezone' => 'Time zone',

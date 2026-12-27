@@ -2,6 +2,13 @@
 @use('App\Utils\Enums\ContactType')
 
 <div class="space-y-6">
+    @unless ($institution->isActive())
+        <x-ui.notice tone="warning">
+            <p class="font-medium">{{ __('Deactivated :time. The public cannot see this institution or its programs.', ['time' => $institution->deactivated_at->diffForHumans()]) }}</p>
+            <p>{{ __('Reason:') }} {{ $institution->deactivation_reason }}</p>
+        </x-ui.notice>
+    @endunless
+
     <x-ui.card :title="__('Details')">
         <form wire:submit="save" class="space-y-6">
             <x-institution.details />
@@ -85,7 +92,22 @@
     </x-ui.card>
 
     @can('delete')
-        <x-ui.button variant="danger" wire:click="ask('delete')">{{ __('Delete institution') }}</x-ui.button>
+        <div class="flex flex-wrap gap-3">
+            @if ($institution->isActive())
+                <x-ui.button variant="secondary" wire:click="$set('deactivating', true)">{{ __('Deactivate institution') }}</x-ui.button>
+            @else
+                <x-ui.button variant="secondary" wire:click="ask('activate')">{{ __('Activate institution') }}</x-ui.button>
+            @endif
+            <x-ui.button variant="danger" wire:click="ask('delete')">{{ __('Delete institution') }}</x-ui.button>
+        </div>
+
+        <x-ui.modal wire:model="deactivating" :title="__('Deactivate institution')">
+            <form wire:submit="deactivate" class="space-y-4">
+                <p class="text-sm">{{ __('This hides the institution and its programs from the public. You can still edit it, and activate it again. The public downloads change at the next rebuild, which you can start on the Institutions page.') }}</p>
+                <x-ui.field type="textarea" wire:model="reason" maxlength="500" :label="__('Reason')" :hint="__('Only staff can see this.')" required />
+                <x-ui.button type="submit" variant="danger">{{ __('Deactivate') }}</x-ui.button>
+            </form>
+        </x-ui.modal>
     @endcan
 
     <x-ui.modal wire:model="editingProgram" :title="$programId ? __('Edit program') : __('Add a program')">

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
- * The numbers on the overview, the review tabs and the homepage. Deleted institutions never count.
+ * The numbers on the overview, the review tabs and the homepage. Deleted and deactivated institutions never count.
  */
 class DashboardStats
 {
@@ -68,8 +68,8 @@ class DashboardStats
     public function catalogue(): array
     {
         return [
-            'institutions' => Institution::count(),
-            'programs' => Program::whereHas('institution')->count(),
+            'institutions' => Institution::active()->count(),
+            'programs' => Program::visible()->count(),
             'countries' => $this->located()->distinct()->count('locations.country'),
         ];
     }
@@ -80,10 +80,10 @@ class DashboardStats
     public function quality(): array
     {
         return [
-            'accreditation' => Institution::where(fn ($query) => $query->whereNull('accreditation_status')->orWhere('accreditation_status', 'unknown'))->count(),
-            'source' => Institution::where(fn ($query) => $query->whereNull('source_url')->orWhere('source_url', ''))->count(),
-            'verified' => Institution::where(fn ($query) => $query->whereNull('last_verified_on')->orWhere('last_verified_on', '<', today()->subYear()->toDateString()))->count(),
-            'expired' => Institution::where('accreditation_expires_on', '<', today()->toDateString())->count(),
+            'accreditation' => Institution::active()->where(fn ($query) => $query->whereNull('accreditation_status')->orWhere('accreditation_status', 'unknown'))->count(),
+            'source' => Institution::active()->where(fn ($query) => $query->whereNull('source_url')->orWhere('source_url', ''))->count(),
+            'verified' => Institution::active()->where(fn ($query) => $query->whereNull('last_verified_on')->orWhere('last_verified_on', '<', today()->subYear()->toDateString()))->count(),
+            'expired' => Institution::active()->where('accreditation_expires_on', '<', today()->toDateString())->count(),
         ];
     }
 
@@ -92,7 +92,7 @@ class DashboardStats
      */
     public function byType(): array
     {
-        return Institution::toBase()->selectRaw('type, count(*) as total')->groupBy('type')
+        return Institution::active()->toBase()->selectRaw('type, count(*) as total')->groupBy('type')
             ->orderByDesc('total')->orderBy('type')->pluck('total', 'type')->map(fn (mixed $total) => (int) $total)->all();
     }
 
@@ -142,6 +142,6 @@ class DashboardStats
      */
     private function located(): Builder
     {
-        return Institution::join('locations', 'locations.id', '=', 'institutions.location_id');
+        return Institution::active()->join('locations', 'locations.id', '=', 'institutions.location_id');
     }
 }
