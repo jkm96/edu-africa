@@ -1,0 +1,26 @@
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300 800;
+    src: url(open-sans-latin-wght-normal.woff2) format('woff2');
+}
+
+/* Corrections to Scribe's theme, loaded after it. The first two are for contrast. */
+.content pre .hljs-attr {
+    color: #ff7aa8;
+    text-shadow: none;
+}
+
+.content .badge.badge-red {
+    background-color: #c40000;
+}
+
+/* Its width of 95% plus its margins is wider than a phone. */
+@media (max-width: 930px) {
+    .content .fancy-heading-panel {
+        box-sizing: border-box;
+        max-width: 100%;
+        margin-inline: 0;
+    }
+}

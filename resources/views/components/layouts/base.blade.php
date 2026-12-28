@@ -1,5 +1,5 @@
 {{-- `width` limits the content inside the shared container; the content always starts where the logo does. --}}
-@props(['title' => null, 'description' => null, 'actions' => null, 'aside' => null, 'nav' => null, 'width' => null])
+@props(['title' => null, 'description' => null, 'metaTitle' => null, 'metaDescription' => null, 'actions' => null, 'aside' => null, 'nav' => null, 'width' => null])
 
 @php($staff = auth('admin')->check())
 
@@ -9,7 +9,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="referrer" content="no-referrer">
-        <title>{{ $title ? "$title · " : '' }}EduAfrika</title>
+        <x-layouts.meta :title="$metaTitle ?? ($title ? $title.' · EduAfrika' : 'EduAfrika')" :description="$metaDescription ?? $description" />
         @vite(['resources/css/app.css'])
         @livewireStyles
     </head>

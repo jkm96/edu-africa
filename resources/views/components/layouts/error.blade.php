@@ -9,6 +9,7 @@
         <meta name="referrer" content="no-referrer">
         <meta name="robots" content="noindex">
         <title>{{ $title }} · EduAfrika</title>
+        <x-layouts.icons />
         @vite(['resources/css/app.css'])
     </head>
     <body class="panel flex min-h-screen flex-col bg-background-base font-sans text-text-primary antialiased">

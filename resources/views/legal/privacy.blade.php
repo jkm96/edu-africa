@@ -45,7 +45,6 @@
     <x-legal.section title="Who else receives data">
         <ul>
             <li>Our hosting provider, {{ config('legal.host') }}, stores the site's data and sends its emails for us. It may keep technical logs that include IP addresses. If its servers are outside Kenya, your data is transferred there.</li>
-            <li>The <a class="{{ $link }}" href="/docs">documentation page</a> loads fonts and scripts from Google Fonts, jsDelivr, unpkg and cdnjs. When you open it, these services see your IP address. No other page does this.</li>
             <li>Authorities, if the law requires it.</li>
         </ul>
         <p>We do not sell personal data.</p>

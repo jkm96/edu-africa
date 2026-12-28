@@ -1,0 +1,2176 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost"
+        }
+    ],
+    "info": {
+        "name": "EduAfrika API Documentation",
+        "_postman_id": "27afc1d8-20e4-438c-966e-9c5034b88443",
+        "description": "Open data on educational institutions across Africa. The data is licensed under CC BY 4.0.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Contacts",
+            "description": "\nContact channels of an institution",
+            "item": [
+                {
+                    "name": "List an institution's contacts.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution_id\/contacts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution_id\/contacts",
+                            "variable": [
+                                {
+                                    "id": "institution_id",
+                                    "key": "institution_id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Contacts retrieved successfully\",\"data\":[],\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show a contact.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "variable": [
+                                {
+                                    "id": "institution_id",
+                                    "key": "institution_id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the contact."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Contact not found\",\"data\":null,\"errors\":[],\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Add a contact.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution_id\/contacts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution_id\/contacts",
+                            "variable": [
+                                {
+                                    "id": "institution_id",
+                                    "key": "institution_id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"type\":\"telegram\",\"label\":\"b\",\"value\":\"n\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a contact.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "variable": [
+                                {
+                                    "id": "institution_id",
+                                    "key": "institution_id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the contact."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"type\":\"email\",\"label\":\"b\",\"value\":\"n\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete a contact.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution_id\/contacts\/:id",
+                            "variable": [
+                                {
+                                    "id": "institution_id",
+                                    "key": "institution_id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the contact."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Institutions",
+            "description": "\nAPIs for managing institutions",
+            "item": [
+                {
+                    "name": "List institutions.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions",
+                            "query": [
+                                {
+                                    "key": "page_size",
+                                    "value": "10",
+                                    "description": "Items per page, at most 100. Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page_number",
+                                    "value": "1",
+                                    "description": "Page to return. Must be at least 1.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-updated_at",
+                                    "description": "Field to sort by. Put a minus in front for descending order.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "updated_since",
+                                    "value": "2025-01-01T00:00:00Z",
+                                    "description": "Only records changed at or after this time. Deleted records are not reported. Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "include",
+                                    "value": "",
+                                    "description": "Related data to add, separated by commas. Must match the regex \/^(programs|contacts|tags)(,(programs|contacts|tags))*$\/.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search_term",
+                                    "value": "",
+                                    "description": "Text to search for. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "location",
+                                    "value": "",
+                                    "description": "Text to find in the country, region or city. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "country",
+                                    "value": "KE",
+                                    "description": "ISO 3166-1 alpha-2 code. See \/api\/v1\/countries.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "region",
+                                    "value": "",
+                                    "description": "Exact region. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "city",
+                                    "value": "",
+                                    "description": "Exact city. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "",
+                                    "description": "See \/api\/v1\/reference.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "ownership_type",
+                                    "value": "",
+                                    "description": "See \/api\/v1\/reference.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "accreditation_status",
+                                    "value": "",
+                                    "description": "See \/api\/v1\/reference.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "tag",
+                                    "value": "",
+                                    "description": "Slug of a tag. Must not be greater than 100 characters.",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions?page_size=10&page_number=1&sort=-updated_at&updated_since=2025-01-01T00%3A00%3A00Z&include=&search_term=&location=&country=KE&region=&city=&type=&ownership_type=&accreditation_status=&tag="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Institutions retrieved successfully\",\"data\":[{\"id\":1,\"name\":\"Sample University of Nairobi (fictional)\",\"slug\":\"sample-university-of-nairobi-fictional-6b30bba68bd54\",\"type\":\"university\",\"accreditation_status\":\"unknown\",\"accreditation_body\":null,\"accreditation_expires_on\":null,\"ownership_type\":\"public\",\"founded_year\":null,\"website_url\":null,\"email\":null,\"phone\":null,\"logo_url\":null,\"location_id\":1,\"source_url\":null,\"last_verified_on\":null,\"updated_at\":\"2026-12-27T07:17:58.000000Z\",\"location\":{\"id\":1,\"country\":\"KE\",\"country_name\":\"Kenya\",\"region\":null,\"city\":\"Nairobi\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null}}],\"errors\":null,\"meta\":{\"pagination\":{\"current_page\":1,\"last_page\":1,\"page_size\":10,\"total_count\":1,\"from\":1,\"to\":1}}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show an institution.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Institution retrieved successfully\",\"data\":{\"id\":1,\"name\":\"Sample University of Nairobi (fictional)\",\"slug\":\"sample-university-of-nairobi-fictional-6b30bba68bd54\",\"type\":\"university\",\"accreditation_status\":\"unknown\",\"accreditation_body\":null,\"accreditation_expires_on\":null,\"ownership_type\":\"public\",\"founded_year\":null,\"website_url\":null,\"email\":null,\"phone\":null,\"logo_url\":null,\"location_id\":1,\"source_url\":null,\"last_verified_on\":null,\"updated_at\":\"2026-12-27T07:17:58.000000Z\",\"location\":{\"id\":1,\"country\":\"KE\",\"country_name\":\"Kenya\",\"region\":null,\"city\":\"Nairobi\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null},\"programs\":[{\"id\":1,\"name\":\"BSc Computer Science\",\"slug\":\"bsc-computer-science-6b30bba68f791\",\"level\":\"degree\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":1,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"}],\"contacts\":[],\"tags\":[{\"id\":1,\"name\":\"Stem\",\"slug\":\"stem\"}]},\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List an institution's programs.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution\/programs",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution\/programs",
+                            "variable": [
+                                {
+                                    "id": "institution",
+                                    "key": "institution",
+                                    "value": 1,
+                                    "description": "The institution."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Programs retrieved successfully\",\"data\":[{\"id\":1,\"name\":\"BSc Computer Science\",\"slug\":\"bsc-computer-science-6b30bba68f791\",\"level\":\"degree\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":1,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"}],\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create an institution.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"vocational\",\"accreditation_status\":\"accredited\",\"ownership_type\":\"public\",\"accreditation_body\":\"n\",\"accreditation_expires_on\":\"2026-12-27\",\"founded_year\":7,\"website_url\":\"http:\\\/\\\/www.okuneva.com\\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",\"email\":\"mya96@example.com\",\"phone\":\"kcmyuwpwlvqwrsit\",\"logo_url\":\"http:\\\/\\\/www.okeefe.net\\\/et-consequatur-aut-dolores-enim\",\"location_id\":16,\"source_url\":\"http:\\\/\\\/bailey.com\\\/\",\"last_verified_on\":\"2023-01-20\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update an institution.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"college\",\"accreditation_status\":\"unknown\",\"ownership_type\":\"ngo\",\"accreditation_body\":\"n\",\"accreditation_expires_on\":\"2026-12-27\",\"founded_year\":7,\"website_url\":\"http:\\\/\\\/www.okuneva.com\\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",\"email\":\"mya96@example.com\",\"phone\":\"kcmyuwpwlvqwrsit\",\"logo_url\":\"http:\\\/\\\/www.okeefe.net\\\/et-consequatur-aut-dolores-enim\",\"location_id\":16,\"source_url\":\"http:\\\/\\\/bailey.com\\\/\",\"last_verified_on\":\"2023-01-20\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete an institution.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Restore a deleted institution and its programs.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/institutions\/:id\/restore",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/institutions\/:id\/restore",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the institution."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Locations",
+            "description": "\nAPIs for managing locations",
+            "item": [
+                {
+                    "name": "List locations.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/locations",
+                            "query": [
+                                {
+                                    "key": "page_size",
+                                    "value": "10",
+                                    "description": "Items per page, at most 100. Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page_number",
+                                    "value": "1",
+                                    "description": "Page to return. Must be at least 1.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-updated_at",
+                                    "description": "Field to sort by. Put a minus in front for descending order.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "updated_since",
+                                    "value": "2025-01-01T00:00:00Z",
+                                    "description": "Only records changed at or after this time. Deleted records are not reported. Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "include",
+                                    "value": "",
+                                    "description": "Related data to add, separated by commas.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search_term",
+                                    "value": "",
+                                    "description": "Text to search for. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/locations?page_size=10&page_number=1&sort=-updated_at&updated_since=2025-01-01T00%3A00%3A00Z&include=&search_term="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Locations retrieved successfully\",\"data\":[{\"id\":3,\"country\":\"RW\",\"country_name\":\"Rwanda\",\"region\":null,\"city\":\"Kigali\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null},{\"id\":2,\"country\":\"GH\",\"country_name\":\"Ghana\",\"region\":null,\"city\":\"Accra\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null},{\"id\":1,\"country\":\"KE\",\"country_name\":\"Kenya\",\"region\":null,\"city\":\"Nairobi\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null}],\"errors\":null,\"meta\":{\"pagination\":{\"current_page\":1,\"last_page\":1,\"page_size\":10,\"total_count\":3,\"from\":1,\"to\":3}}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show a location.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/locations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/locations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the location."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Location retrieved successfully\",\"data\":{\"id\":1,\"country\":\"KE\",\"country_name\":\"Kenya\",\"region\":null,\"city\":\"Nairobi\",\"postal_code\":null,\"latitude\":null,\"longitude\":null,\"timezone\":null},\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create a location.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/locations",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/locations"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"country\":\"ZM\",\"region\":\"b\",\"city\":\"n\",\"postal_code\":\"g\",\"latitude\":-89,\"longitude\":-180,\"timezone\":\"America\\\/Moncton\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a location.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/locations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/locations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the location."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"country\":\"NE\",\"region\":\"b\",\"city\":\"n\",\"postal_code\":\"g\",\"latitude\":-89,\"longitude\":-180,\"timezone\":\"America\\\/Moncton\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove a location that no institution uses.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/locations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/locations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the location."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Programs",
+            "description": "\nAPIs for managing an institution programs",
+            "item": [
+                {
+                    "name": "List programs.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/programs",
+                            "query": [
+                                {
+                                    "key": "page_size",
+                                    "value": "10",
+                                    "description": "Items per page, at most 100. Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page_number",
+                                    "value": "1",
+                                    "description": "Page to return. Must be at least 1.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-updated_at",
+                                    "description": "Field to sort by. Put a minus in front for descending order.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "updated_since",
+                                    "value": "2025-01-01T00:00:00Z",
+                                    "description": "Only records changed at or after this time. Deleted records are not reported. Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "include",
+                                    "value": "",
+                                    "description": "Related data to add, separated by commas. Must match the regex \/^(institution)(,(institution))*$\/.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search_term",
+                                    "value": "",
+                                    "description": "Text to search for. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "institution",
+                                    "value": "",
+                                    "description": "ID, or text to find in the name or slug. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "level",
+                                    "value": "",
+                                    "description": "See \/api\/v1\/reference.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "mode",
+                                    "value": "",
+                                    "description": "See \/api\/v1\/reference.",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/programs?page_size=10&page_number=1&sort=-updated_at&updated_since=2025-01-01T00%3A00%3A00Z&include=&search_term=&institution=&level=&mode="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Programs retrieved successfully\",\"data\":[{\"id\":3,\"name\":\"Certificate in Carpentry\",\"slug\":\"certificate-in-carpentry-6b30bba695582\",\"level\":\"certificate\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":3,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"},{\"id\":2,\"name\":\"Diploma in Accounting\",\"slug\":\"diploma-in-accounting-6b30bba6927c6\",\"level\":\"diploma\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":2,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"},{\"id\":1,\"name\":\"BSc Computer Science\",\"slug\":\"bsc-computer-science-6b30bba68f791\",\"level\":\"degree\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":1,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"}],\"errors\":null,\"meta\":{\"pagination\":{\"current_page\":1,\"last_page\":1,\"page_size\":10,\"total_count\":3,\"from\":1,\"to\":3}}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show a program.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/programs\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/programs\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the program."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Program retrieved successfully\",\"data\":{\"id\":1,\"name\":\"BSc Computer Science\",\"slug\":\"bsc-computer-science-6b30bba68f791\",\"level\":\"degree\",\"mode\":null,\"duration\":null,\"faculty_or_school\":null,\"entry_requirements\":null,\"tuition_fee\":null,\"currency\":null,\"language_of_instruction\":null,\"institution_id\":1,\"updated_at\":\"2026-12-27T07:17:58.000000Z\",\"institution\":{\"id\":1,\"name\":\"Sample University of Nairobi (fictional)\",\"slug\":\"sample-university-of-nairobi-fictional-6b30bba68bd54\",\"type\":\"university\",\"accreditation_status\":\"unknown\",\"accreditation_body\":null,\"accreditation_expires_on\":null,\"ownership_type\":\"public\",\"founded_year\":null,\"website_url\":null,\"email\":null,\"phone\":null,\"logo_url\":null,\"location_id\":1,\"source_url\":null,\"last_verified_on\":null,\"updated_at\":\"2026-12-27T07:17:58.000000Z\"}},\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create a program.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/programs",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/programs"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"institution_id\":\"architecto\",\"name\":\"n\",\"level\":\"diploma\",\"mode\":\"online\",\"duration\":\"g\",\"faculty_or_school\":\"z\",\"entry_requirements\":\"m\",\"tuition_fee\":15,\"currency\":\"yvdljn\",\"language_of_instruction\":\"i\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a program.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/programs\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/programs\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the program."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"institution_id\":\"architecto\",\"name\":\"n\",\"level\":\"masters\",\"mode\":\"full_time\",\"duration\":\"g\",\"faculty_or_school\":\"z\",\"entry_requirements\":\"m\",\"tuition_fee\":15,\"currency\":\"yvdljn\",\"language_of_instruction\":\"i\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete a program.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/programs\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/programs\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the program."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Reference data",
+            "description": "",
+            "item": [
+                {
+                    "name": "List countries and their codes.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/countries",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/countries"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Countries retrieved successfully\",\"data\":[{\"code\":\"DZ\",\"name\":\"Algeria\"},{\"code\":\"AO\",\"name\":\"Angola\"},{\"code\":\"BJ\",\"name\":\"Benin\"},{\"code\":\"BW\",\"name\":\"Botswana\"},{\"code\":\"BF\",\"name\":\"Burkina Faso\"},{\"code\":\"BI\",\"name\":\"Burundi\"},{\"code\":\"CV\",\"name\":\"Cabo Verde\"},{\"code\":\"CM\",\"name\":\"Cameroon\"},{\"code\":\"CF\",\"name\":\"Central African Republic\"},{\"code\":\"TD\",\"name\":\"Chad\"},{\"code\":\"KM\",\"name\":\"Comoros\"},{\"code\":\"CG\",\"name\":\"Congo\"},{\"code\":\"CD\",\"name\":\"Democratic Republic of the Congo\"},{\"code\":\"CI\",\"name\":\"C\\u00f4te d'Ivoire\"},{\"code\":\"DJ\",\"name\":\"Djibouti\"},{\"code\":\"EG\",\"name\":\"Egypt\"},{\"code\":\"GQ\",\"name\":\"Equatorial Guinea\"},{\"code\":\"ER\",\"name\":\"Eritrea\"},{\"code\":\"SZ\",\"name\":\"Eswatini\"},{\"code\":\"ET\",\"name\":\"Ethiopia\"},{\"code\":\"GA\",\"name\":\"Gabon\"},{\"code\":\"GM\",\"name\":\"Gambia\"},{\"code\":\"GH\",\"name\":\"Ghana\"},{\"code\":\"GN\",\"name\":\"Guinea\"},{\"code\":\"GW\",\"name\":\"Guinea-Bissau\"},{\"code\":\"KE\",\"name\":\"Kenya\"},{\"code\":\"LS\",\"name\":\"Lesotho\"},{\"code\":\"LR\",\"name\":\"Liberia\"},{\"code\":\"LY\",\"name\":\"Libya\"},{\"code\":\"MG\",\"name\":\"Madagascar\"},{\"code\":\"MW\",\"name\":\"Malawi\"},{\"code\":\"ML\",\"name\":\"Mali\"},{\"code\":\"MR\",\"name\":\"Mauritania\"},{\"code\":\"MU\",\"name\":\"Mauritius\"},{\"code\":\"MA\",\"name\":\"Morocco\"},{\"code\":\"MZ\",\"name\":\"Mozambique\"},{\"code\":\"NA\",\"name\":\"Namibia\"},{\"code\":\"NE\",\"name\":\"Niger\"},{\"code\":\"NG\",\"name\":\"Nigeria\"},{\"code\":\"RW\",\"name\":\"Rwanda\"},{\"code\":\"ST\",\"name\":\"Sao Tome and Principe\"},{\"code\":\"SN\",\"name\":\"Senegal\"},{\"code\":\"SC\",\"name\":\"Seychelles\"},{\"code\":\"SL\",\"name\":\"Sierra Leone\"},{\"code\":\"SO\",\"name\":\"Somalia\"},{\"code\":\"ZA\",\"name\":\"South Africa\"},{\"code\":\"SS\",\"name\":\"South Sudan\"},{\"code\":\"SD\",\"name\":\"Sudan\"},{\"code\":\"TZ\",\"name\":\"Tanzania\"},{\"code\":\"TG\",\"name\":\"Togo\"},{\"code\":\"TN\",\"name\":\"Tunisia\"},{\"code\":\"UG\",\"name\":\"Uganda\"},{\"code\":\"EH\",\"name\":\"Western Sahara\"},{\"code\":\"ZM\",\"name\":\"Zambia\"},{\"code\":\"ZW\",\"name\":\"Zimbabwe\"}],\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List the values that fields with fixed choices accept.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/reference",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/reference"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Reference values retrieved successfully\",\"data\":{\"institution_type\":[\"university\",\"college\",\"high_school\",\"vocational\"],\"ownership_type\":[\"public\",\"private\",\"religious\",\"ngo\"],\"accreditation_status\":[\"accredited\",\"unaccredited\",\"unknown\"],\"program_level\":[\"certificate\",\"diploma\",\"degree\",\"masters\",\"phd\"],\"program_mode\":[\"full_time\",\"part_time\",\"online\"],\"contact_type\":[\"email\",\"phone\",\"whatsapp\",\"telegram\"]},\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Download the whole dataset.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/exports\/:file",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/exports\/:file",
+                            "variable": [
+                                {
+                                    "id": "file",
+                                    "key": "file",
+                                    "value": "institutions.csv",
+                                    "description": "One of institutions.csv, institutions.json, programs.csv, programs.json."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Rebuilt every night. Use this instead of reading every page.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{}",
+                            "name": "File download"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Submission review",
+            "description": "\nFor moderators.",
+            "item": [
+                {
+                    "name": "List submissions.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions",
+                            "query": [
+                                {
+                                    "key": "page_size",
+                                    "value": "10",
+                                    "description": "Items per page, at most 100. Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page_number",
+                                    "value": "1",
+                                    "description": "Page to return. Must be at least 1.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-updated_at",
+                                    "description": "Field to sort by. Put a minus in front for descending order.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "updated_since",
+                                    "value": "2025-01-01T00:00:00Z",
+                                    "description": "Only records changed at or after this time. Deleted records are not reported. Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "include",
+                                    "value": "",
+                                    "description": "Related data to add, separated by commas.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search_term",
+                                    "value": "",
+                                    "description": "Text to search for. Must not be greater than 255 characters.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "withdrawn",
+                                    "description": "",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "batch_id",
+                                    "value": "",
+                                    "description": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "flagged",
+                                    "value": "",
+                                    "description": "",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions?page_size=10&page_number=1&sort=-updated_at&updated_since=2025-01-01T00%3A00%3A00Z&include=&search_term=&status=withdrawn&batch_id=&flagged="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "www-authenticate",
+                                    "value": "Bearer"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"A valid API token is required.\",\"data\":null,\"errors\":[],\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Approve or reject many submissions.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/bulk-review",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/bulk-review"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"action\":\"reject\",\"references\":[\"architecto\"],\"reason\":\"n\",\"include_flagged\":true,\"dry_run\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Show the progress of a batch.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/batches\/:batch",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/batches\/:batch",
+                            "variable": [
+                                {
+                                    "id": "batch",
+                                    "key": "batch",
+                                    "value": "58C6f7nnFCJ9M6rjyc6rTKMzn6",
+                                    "description": "The batch."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "www-authenticate",
+                                    "value": "Bearer"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"A valid API token is required.\",\"data\":null,\"errors\":[],\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Undo every approval in a batch.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/batches\/:batch\/revert",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/batches\/:batch\/revert",
+                            "variable": [
+                                {
+                                    "id": "batch",
+                                    "key": "batch",
+                                    "value": "58C6f7nnFCJ9M6rjyc6rTKMzn6",
+                                    "description": "The batch."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Show a submission in full.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/:submission_reference",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/:submission_reference",
+                            "variable": [
+                                {
+                                    "id": "submission_reference",
+                                    "key": "submission_reference",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "www-authenticate",
+                                    "value": "Bearer"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"A valid API token is required.\",\"data\":null,\"errors\":[],\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Approve a submission and publish it.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/:submission_reference\/approve",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/:submission_reference\/approve",
+                            "variable": [
+                                {
+                                    "id": "submission_reference",
+                                    "key": "submission_reference",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reject a submission.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/:submission_reference\/reject",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/:submission_reference\/reject",
+                            "variable": [
+                                {
+                                    "id": "submission_reference",
+                                    "key": "submission_reference",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"b\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Undo an approval.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/submissions\/:submission_reference\/revert",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/submissions\/:submission_reference\/revert",
+                            "variable": [
+                                {
+                                    "id": "submission_reference",
+                                    "key": "submission_reference",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Refused if the institution was changed again afterwards."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Submissions",
+            "description": "\nSuggest new institutions and corrections. Nothing is published before review.",
+            "item": [
+                {
+                    "name": "Send a submission.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/submissions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/submissions"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"kind\":\"create\",\"institution\":\"b\",\"source_url\":\"http:\\\/\\\/bailey.com\\\/\",\"email\":\"rempel.chadrick@example.org\",\"accept_licence\":true,\"data\":{\"name\":\"b\",\"type\":\"college\",\"accreditation_status\":\"unknown\",\"ownership_type\":\"religious\",\"accreditation_body\":\"n\",\"accreditation_expires_on\":\"2026-12-27\",\"founded_year\":7,\"website_url\":\"http:\\\/\\\/www.okuneva.com\\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",\"email\":\"mya96@example.com\",\"phone\":\"kcmyuwpwlvqwrsit\",\"logo_url\":\"http:\\\/\\\/www.okeefe.net\\\/et-consequatur-aut-dolores-enim\",\"location\":{\"country\":\"BW\",\"region\":\"b\",\"city\":\"n\",\"postal_code\":\"g\",\"latitude\":-89,\"longitude\":-180,\"timezone\":\"America\\\/Moncton\"},\"programs\":[{\"name\":\"y\",\"level\":\"diploma\",\"mode\":\"full_time\",\"duration\":\"v\",\"faculty_or_school\":\"d\",\"entry_requirements\":\"l\",\"tuition_fee\":19,\"currency\":\"nikhwa\",\"language_of_instruction\":\"y\"}]}}"
+                        },
+                        "description": "Works without a token, but the email address must then be confirmed.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Check the status of a submission.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/submissions\/:submission_reference",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/submissions\/:submission_reference",
+                            "variable": [
+                                {
+                                    "id": "submission_reference",
+                                    "key": "submission_reference",
+                                    "value": "architecto",
+                                    "description": ""
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Submission not found\",\"data\":null,\"errors\":[],\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Import new institutions from a CSV file.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/submissions\/import",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/submissions\/import"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "accept_licence",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "Must be true: you agree to publish the data under CC BY 4.0 and have the right to do so. Must be accepted."
+                                },
+                                {
+                                    "key": "file",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "For partners. The first row names the columns, such as name, type, ownership_type,\nlocation.country, location.city and source_url. At most 1000 rows."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Tags",
+            "description": "\nThemes used to group institutions",
+            "item": [
+                {
+                    "name": "List all tags.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tags"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Tags retrieved successfully\",\"data\":[{\"id\":2,\"name\":\"Business\",\"slug\":\"business\"},{\"id\":1,\"name\":\"Stem\",\"slug\":\"stem\"},{\"id\":3,\"name\":\"Trades\",\"slug\":\"trades\"}],\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show a tag.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tags\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tags\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the tag."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "max-age=60, public"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Tag retrieved successfully\",\"data\":{\"id\":1,\"name\":\"Stem\",\"slug\":\"stem\"},\"errors\":null,\"meta\":[]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create a tag.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tags"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"slug\":\"n\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a tag.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tags\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tags\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the tag."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"slug\":\"n\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Set the tags of an institution.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/institutions\/:institution\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/institutions\/:institution\/tags",
+                            "variable": [
+                                {
+                                    "id": "institution",
+                                    "key": "institution",
+                                    "value": 1,
+                                    "description": "The institution."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"tags\":[\"architecto\"]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete a tag.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/tags\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/tags\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the tag."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "key",
+                "type": "string"
+            }
+        ]
+    }
+}

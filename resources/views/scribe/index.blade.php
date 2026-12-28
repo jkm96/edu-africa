@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>EduAfrika API Documentation</title>
 
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-layouts.meta title="API documentation · EduAfrika" description="How to use the EduAfrika API: endpoints, filters, limits and examples for open data on universities, colleges and schools in Africa." />
+
+
 
     <link rel="stylesheet" href="{{ asset("/vendor/scribe/css/theme-default.style.css") }}" media="screen">
     <link rel="stylesheet" href="{{ asset("/vendor/scribe/css/theme-default.print.css") }}" media="print">
 
-    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.10/lodash.min.js"></script>
 
-    <link rel="stylesheet"
-          href="https://unpkg.com/@highlightjs/cdn-assets@11.6.0/styles/obsidian.min.css">
-    <script src="https://unpkg.com/@highlightjs/cdn-assets@11.6.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('vendor/docs/obsidian.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/docs/docs.css') }}">
+    <script defer src="{{ asset('vendor/docs/lodash.min.js') }}"></script>
+    <script defer src="{{ asset('vendor/docs/highlight.min.js') }}"></script>
+    <script defer src="{{ asset('vendor/docs/jets.min.js') }}"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jets/0.14.1/jets.min.js"></script>
 
     <style id="language-style">
         /* starts out as display none and is replaced with js later  */
@@ -26,13 +28,13 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost";
+        var tryItOutBaseUrl = "{{ rtrim(config('app.url'), '/') }}";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
-    <script src="{{ asset("/vendor/scribe/js/tryitout-5.11.0.js") }}"></script>
+    <script defer src="{{ asset("/vendor/scribe/js/tryitout-5.11.0.js") }}"></script>
 
-    <script src="{{ asset("/vendor/scribe/js/theme-default-5.11.0.js") }}"></script>
+    <script defer src="{{ asset("/vendor/scribe/js/theme-default-5.11.0.js") }}"></script>
 
 </head>
 
@@ -41,7 +43,7 @@
 <a href="#" id="nav-button">
     <span>
         MENU
-        <img src="{{ asset("/vendor/scribe/images/navbar.png") }}" alt="navbar-image"/>
+        <img src="{{ asset("/vendor/scribe/images/navbar.png") }}" alt=""/>
     </span>
 </a>
 <div class="tocify-wrapper">
@@ -52,7 +54,7 @@
                     </div>
     
     <div class="search">
-        <input type="text" class="search" id="input-search" placeholder="Search">
+        <input type="text" class="search" id="input-search" placeholder="Search" aria-label="Search">
     </div>
 
     <div id="toc">
@@ -257,17 +259,17 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: December 25, 2026</li>
+        <li>Last updated: December 27, 2026</li>
     </ul>
 </div>
 
 <div class="page-wrapper">
     <div class="dark-box"></div>
-    <div class="content">
+    <main class="content">
         <h1 id="introduction">Introduction</h1>
 <p>Open data on educational institutions across Africa. The data is licensed under CC BY 4.0.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost</code>
+    <strong>Base URL</strong>: <code>{{ rtrim(config('app.url'), '/') }}</code>
 </aside>
 <p>This documentation aims to provide all the information you need to work with our API.</p>
 <p>To add or correct an institution without writing code, use the <a href="/contribute">submission page</a>.</p>
@@ -296,14 +298,14 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/institutions/1/contacts" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/contacts"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts"
 );
 
 const headers = {
@@ -330,7 +332,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -442,14 +444,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/institutions/1/contacts/16" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/contacts/16"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16"
 );
 
 const headers = {
@@ -476,7 +478,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -601,12 +603,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/institutions/1/contacts" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"whatsapp\",
+    \"type\": \"telegram\",
     \"label\": \"b\",
     \"value\": \"n\"
 }"
@@ -615,7 +617,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/contacts"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts"
 );
 
 const headers = {
@@ -625,7 +627,7 @@ const headers = {
 };
 
 let body = {
-    "type": "whatsapp",
+    "type": "telegram",
     "label": "b",
     "value": "n"
 };
@@ -744,10 +746,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-institutions--institution_id--contacts"
-               value="whatsapp"
+               value="telegram"
                data-component="body">
     <br>
-<p>Example: <code>whatsapp</code></p>
+<p>Example: <code>telegram</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>email</code></li> <li><code>phone</code></li> <li><code>whatsapp</code></li> <li><code>telegram</code></li></ul>
         </div>
@@ -791,12 +793,12 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/institutions/1/contacts/16" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"telegram\",
+    \"type\": \"email\",
     \"label\": \"b\",
     \"value\": \"n\"
 }"
@@ -805,7 +807,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/contacts/16"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16"
 );
 
 const headers = {
@@ -815,7 +817,7 @@ const headers = {
 };
 
 let body = {
-    "type": "telegram",
+    "type": "email",
     "label": "b",
     "value": "n"
 };
@@ -950,10 +952,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-v1-institutions--institution_id--contacts--id-"
-               value="telegram"
+               value="email"
                data-component="body">
     <br>
-<p>Example: <code>telegram</code></p>
+<p>Example: <code>email</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>email</code></li> <li><code>phone</code></li> <li><code>whatsapp</code></li> <li><code>telegram</code></li></ul>
         </div>
@@ -997,7 +999,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/v1/institutions/1/contacts/16" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1005,7 +1007,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/contacts/16"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/contacts/16"
 );
 
 const headers = {
@@ -1151,14 +1153,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/institutions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;country=KE" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;country=KE" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions"
 );
 
 const params = {
@@ -1195,7 +1197,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1206,7 +1208,7 @@ access-control-allow-origin: *
         {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df8d01d0b8&quot;,
+            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b30bba68bd54&quot;,
             &quot;type&quot;: &quot;university&quot;,
             &quot;accreditation_status&quot;: &quot;unknown&quot;,
             &quot;accreditation_body&quot;: null,
@@ -1220,7 +1222,7 @@ access-control-allow-origin: *
             &quot;location_id&quot;: 1,
             &quot;source_url&quot;: null,
             &quot;last_verified_on&quot;: null,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;,
             &quot;location&quot;: {
                 &quot;id&quot;: 1,
                 &quot;country&quot;: &quot;KE&quot;,
@@ -1513,14 +1515,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/institutions/1" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1"
 );
 
 const headers = {
@@ -1547,7 +1549,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1557,7 +1559,7 @@ access-control-allow-origin: *
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-        &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df8d01d0b8&quot;,
+        &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b30bba68bd54&quot;,
         &quot;type&quot;: &quot;university&quot;,
         &quot;accreditation_status&quot;: &quot;unknown&quot;,
         &quot;accreditation_body&quot;: null,
@@ -1571,7 +1573,7 @@ access-control-allow-origin: *
         &quot;location_id&quot;: 1,
         &quot;source_url&quot;: null,
         &quot;last_verified_on&quot;: null,
-        &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;,
         &quot;location&quot;: {
             &quot;id&quot;: 1,
             &quot;country&quot;: &quot;KE&quot;,
@@ -1587,7 +1589,7 @@ access-control-allow-origin: *
             {
                 &quot;id&quot;: 1,
                 &quot;name&quot;: &quot;BSc Computer Science&quot;,
-                &quot;slug&quot;: &quot;bsc-computer-science-6b2df8d0208c7&quot;,
+                &quot;slug&quot;: &quot;bsc-computer-science-6b30bba68f791&quot;,
                 &quot;level&quot;: &quot;degree&quot;,
                 &quot;mode&quot;: null,
                 &quot;duration&quot;: null,
@@ -1597,7 +1599,7 @@ access-control-allow-origin: *
                 &quot;currency&quot;: null,
                 &quot;language_of_instruction&quot;: null,
                 &quot;institution_id&quot;: 1,
-                &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+                &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
             }
         ],
         &quot;contacts&quot;: [],
@@ -1713,14 +1715,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/institutions/1/programs" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/programs" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/programs"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/programs"
 );
 
 const headers = {
@@ -1747,7 +1749,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -1758,7 +1760,7 @@ access-control-allow-origin: *
         {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;BSc Computer Science&quot;,
-            &quot;slug&quot;: &quot;bsc-computer-science-6b2df8d0208c7&quot;,
+            &quot;slug&quot;: &quot;bsc-computer-science-6b30bba68f791&quot;,
             &quot;level&quot;: &quot;degree&quot;,
             &quot;mode&quot;: null,
             &quot;duration&quot;: null,
@@ -1768,7 +1770,7 @@ access-control-allow-origin: *
             &quot;currency&quot;: null,
             &quot;language_of_instruction&quot;: null,
             &quot;institution_id&quot;: 1,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
         }
     ],
     &quot;errors&quot;: null,
@@ -1876,17 +1878,17 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/institutions" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"type\": \"college\",
+    \"type\": \"vocational\",
     \"accreditation_status\": \"accredited\",
     \"ownership_type\": \"public\",
     \"accreditation_body\": \"n\",
-    \"accreditation_expires_on\": \"2026-12-25\",
+    \"accreditation_expires_on\": \"2026-12-27\",
     \"founded_year\": 7,
     \"website_url\": \"http:\\/\\/www.okuneva.com\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",
     \"email\": \"mya96@example.com\",
@@ -1894,14 +1896,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"logo_url\": \"http:\\/\\/www.okeefe.net\\/et-consequatur-aut-dolores-enim\",
     \"location_id\": 16,
     \"source_url\": \"http:\\/\\/bailey.com\\/\",
-    \"last_verified_on\": \"2023-01-18\"
+    \"last_verified_on\": \"2023-01-20\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions"
 );
 
 const headers = {
@@ -1912,11 +1914,11 @@ const headers = {
 
 let body = {
     "name": "b",
-    "type": "college",
+    "type": "vocational",
     "accreditation_status": "accredited",
     "ownership_type": "public",
     "accreditation_body": "n",
-    "accreditation_expires_on": "2026-12-25",
+    "accreditation_expires_on": "2026-12-27",
     "founded_year": 7,
     "website_url": "http:\/\/www.okuneva.com\/fugiat-sunt-nihil-accusantium-harum-mollitia.html",
     "email": "mya96@example.com",
@@ -1924,7 +1926,7 @@ let body = {
     "logo_url": "http:\/\/www.okeefe.net\/et-consequatur-aut-dolores-enim",
     "location_id": 16,
     "source_url": "http:\/\/bailey.com\/",
-    "last_verified_on": "2023-01-18"
+    "last_verified_on": "2023-01-20"
 };
 
 fetch(url, {
@@ -2040,10 +2042,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-institutions"
-               value="college"
+               value="vocational"
                data-component="body">
     <br>
-<p>Example: <code>college</code></p>
+<p>Example: <code>vocational</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
         </div>
@@ -2094,10 +2096,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="accreditation_expires_on"                data-endpoint="POSTapi-v1-institutions"
-               value="2026-12-25"
+               value="2026-12-27"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-25</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-27</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>founded_year</code></b>&nbsp;&nbsp;
@@ -2190,10 +2192,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="last_verified_on"                data-endpoint="POSTapi-v1-institutions"
-               value="2023-01-18"
+               value="2023-01-20"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>. Example: <code>2023-01-18</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>. Example: <code>2023-01-20</code></p>
         </div>
         </form>
 
@@ -2211,17 +2213,17 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/institutions/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"type\": \"university\",
-    \"accreditation_status\": \"unaccredited\",
+    \"type\": \"college\",
+    \"accreditation_status\": \"unknown\",
     \"ownership_type\": \"ngo\",
     \"accreditation_body\": \"n\",
-    \"accreditation_expires_on\": \"2026-12-25\",
+    \"accreditation_expires_on\": \"2026-12-27\",
     \"founded_year\": 7,
     \"website_url\": \"http:\\/\\/www.okuneva.com\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",
     \"email\": \"mya96@example.com\",
@@ -2229,14 +2231,14 @@ Must be one of:
     \"logo_url\": \"http:\\/\\/www.okeefe.net\\/et-consequatur-aut-dolores-enim\",
     \"location_id\": 16,
     \"source_url\": \"http:\\/\\/bailey.com\\/\",
-    \"last_verified_on\": \"2023-01-18\"
+    \"last_verified_on\": \"2023-01-20\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1"
 );
 
 const headers = {
@@ -2247,11 +2249,11 @@ const headers = {
 
 let body = {
     "name": "b",
-    "type": "university",
-    "accreditation_status": "unaccredited",
+    "type": "college",
+    "accreditation_status": "unknown",
     "ownership_type": "ngo",
     "accreditation_body": "n",
-    "accreditation_expires_on": "2026-12-25",
+    "accreditation_expires_on": "2026-12-27",
     "founded_year": 7,
     "website_url": "http:\/\/www.okuneva.com\/fugiat-sunt-nihil-accusantium-harum-mollitia.html",
     "email": "mya96@example.com",
@@ -2259,7 +2261,7 @@ let body = {
     "logo_url": "http:\/\/www.okeefe.net\/et-consequatur-aut-dolores-enim",
     "location_id": 16,
     "source_url": "http:\/\/bailey.com\/",
-    "last_verified_on": "2023-01-18"
+    "last_verified_on": "2023-01-20"
 };
 
 fetch(url, {
@@ -2392,10 +2394,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="university"
+               value="college"
                data-component="body">
     <br>
-<p>Example: <code>university</code></p>
+<p>Example: <code>college</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
         </div>
@@ -2406,10 +2408,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="accreditation_status"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="unaccredited"
+               value="unknown"
                data-component="body">
     <br>
-<p>Example: <code>unaccredited</code></p>
+<p>Example: <code>unknown</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>accredited</code></li> <li><code>unaccredited</code></li> <li><code>unknown</code></li></ul>
         </div>
@@ -2446,10 +2448,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="accreditation_expires_on"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="2026-12-25"
+               value="2026-12-27"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-25</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-27</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>founded_year</code></b>&nbsp;&nbsp;
@@ -2542,10 +2544,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="last_verified_on"                data-endpoint="PUTapi-v1-institutions--id-"
-               value="2023-01-18"
+               value="2023-01-20"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>. Example: <code>2023-01-18</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Must be a date before or equal to <code>today</code>. Example: <code>2023-01-20</code></p>
         </div>
         </form>
 
@@ -2563,7 +2565,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/v1/institutions/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2571,7 +2573,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1"
 );
 
 const headers = {
@@ -2702,7 +2704,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/institutions/1/restore" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/institutions/1/restore" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2710,7 +2712,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/institutions/1/restore"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/institutions/1/restore"
 );
 
 const headers = {
@@ -2844,14 +2846,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/locations?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/locations?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/locations"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations"
 );
 
 const params = {
@@ -2887,7 +2889,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -3104,14 +3106,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/locations/1" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/locations/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1"
 );
 
 const headers = {
@@ -3138,7 +3140,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -3261,12 +3263,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/locations" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"country\": \"TZ\",
+    \"country\": \"ZM\",
     \"region\": \"b\",
     \"city\": \"n\",
     \"postal_code\": \"g\",
@@ -3279,7 +3281,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/locations"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations"
 );
 
 const headers = {
@@ -3289,7 +3291,7 @@ const headers = {
 };
 
 let body = {
-    "country": "TZ",
+    "country": "ZM",
     "region": "b",
     "city": "n",
     "postal_code": "g",
@@ -3399,10 +3401,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="country"                data-endpoint="POSTapi-v1-locations"
-               value="TZ"
+               value="ZM"
                data-component="body">
     <br>
-<p>Example: <code>TZ</code></p>
+<p>Example: <code>ZM</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
         </div>
@@ -3494,12 +3496,12 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/locations/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"country\": \"TN\",
+    \"country\": \"NE\",
     \"region\": \"b\",
     \"city\": \"n\",
     \"postal_code\": \"g\",
@@ -3512,7 +3514,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/locations/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1"
 );
 
 const headers = {
@@ -3522,7 +3524,7 @@ const headers = {
 };
 
 let body = {
-    "country": "TN",
+    "country": "NE",
     "region": "b",
     "city": "n",
     "postal_code": "g",
@@ -3649,10 +3651,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="country"                data-endpoint="PUTapi-v1-locations--id-"
-               value="TN"
+               value="NE"
                data-component="body">
     <br>
-<p>Example: <code>TN</code></p>
+<p>Example: <code>NE</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
         </div>
@@ -3744,7 +3746,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/v1/locations/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3752,7 +3754,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/locations/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/locations/1"
 );
 
 const headers = {
@@ -3886,14 +3888,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/programs?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/programs?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/programs"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs"
 );
 
 const params = {
@@ -3929,7 +3931,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -3940,7 +3942,7 @@ access-control-allow-origin: *
         {
             &quot;id&quot;: 3,
             &quot;name&quot;: &quot;Certificate in Carpentry&quot;,
-            &quot;slug&quot;: &quot;certificate-in-carpentry-6b2df8d025d91&quot;,
+            &quot;slug&quot;: &quot;certificate-in-carpentry-6b30bba695582&quot;,
             &quot;level&quot;: &quot;certificate&quot;,
             &quot;mode&quot;: null,
             &quot;duration&quot;: null,
@@ -3950,12 +3952,12 @@ access-control-allow-origin: *
             &quot;currency&quot;: null,
             &quot;language_of_instruction&quot;: null,
             &quot;institution_id&quot;: 3,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
         },
         {
             &quot;id&quot;: 2,
             &quot;name&quot;: &quot;Diploma in Accounting&quot;,
-            &quot;slug&quot;: &quot;diploma-in-accounting-6b2df8d022ab9&quot;,
+            &quot;slug&quot;: &quot;diploma-in-accounting-6b30bba6927c6&quot;,
             &quot;level&quot;: &quot;diploma&quot;,
             &quot;mode&quot;: null,
             &quot;duration&quot;: null,
@@ -3965,12 +3967,12 @@ access-control-allow-origin: *
             &quot;currency&quot;: null,
             &quot;language_of_instruction&quot;: null,
             &quot;institution_id&quot;: 2,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
         },
         {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;BSc Computer Science&quot;,
-            &quot;slug&quot;: &quot;bsc-computer-science-6b2df8d0208c7&quot;,
+            &quot;slug&quot;: &quot;bsc-computer-science-6b30bba68f791&quot;,
             &quot;level&quot;: &quot;degree&quot;,
             &quot;mode&quot;: null,
             &quot;duration&quot;: null,
@@ -3980,7 +3982,7 @@ access-control-allow-origin: *
             &quot;currency&quot;: null,
             &quot;language_of_instruction&quot;: null,
             &quot;institution_id&quot;: 1,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
         }
     ],
     &quot;errors&quot;: null,
@@ -4198,14 +4200,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/programs/1" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/programs/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1"
 );
 
 const headers = {
@@ -4232,7 +4234,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -4242,7 +4244,7 @@ access-control-allow-origin: *
     &quot;data&quot;: {
         &quot;id&quot;: 1,
         &quot;name&quot;: &quot;BSc Computer Science&quot;,
-        &quot;slug&quot;: &quot;bsc-computer-science-6b2df8d0208c7&quot;,
+        &quot;slug&quot;: &quot;bsc-computer-science-6b30bba68f791&quot;,
         &quot;level&quot;: &quot;degree&quot;,
         &quot;mode&quot;: null,
         &quot;duration&quot;: null,
@@ -4252,11 +4254,11 @@ access-control-allow-origin: *
         &quot;currency&quot;: null,
         &quot;language_of_instruction&quot;: null,
         &quot;institution_id&quot;: 1,
-        &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;,
         &quot;institution&quot;: {
             &quot;id&quot;: 1,
             &quot;name&quot;: &quot;Sample University of Nairobi (fictional)&quot;,
-            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b2df8d01d0b8&quot;,
+            &quot;slug&quot;: &quot;sample-university-of-nairobi-fictional-6b30bba68bd54&quot;,
             &quot;type&quot;: &quot;university&quot;,
             &quot;accreditation_status&quot;: &quot;unknown&quot;,
             &quot;accreditation_body&quot;: null,
@@ -4270,7 +4272,7 @@ access-control-allow-origin: *
             &quot;location_id&quot;: 1,
             &quot;source_url&quot;: null,
             &quot;last_verified_on&quot;: null,
-            &quot;updated_at&quot;: &quot;2026-12-25T05:02:08.000000Z&quot;
+            &quot;updated_at&quot;: &quot;2026-12-27T07:17:58.000000Z&quot;
         }
     },
     &quot;errors&quot;: null,
@@ -4378,7 +4380,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/programs" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4399,7 +4401,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/programs"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs"
 );
 
 const headers = {
@@ -4655,14 +4657,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/programs/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"institution_id\": \"architecto\",
     \"name\": \"n\",
-    \"level\": \"certificate\",
+    \"level\": \"masters\",
     \"mode\": \"full_time\",
     \"duration\": \"g\",
     \"faculty_or_school\": \"z\",
@@ -4676,7 +4678,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/programs/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1"
 );
 
 const headers = {
@@ -4688,7 +4690,7 @@ const headers = {
 let body = {
     "institution_id": "architecto",
     "name": "n",
-    "level": "certificate",
+    "level": "masters",
     "mode": "full_time",
     "duration": "g",
     "faculty_or_school": "z",
@@ -4840,10 +4842,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="level"                data-endpoint="PUTapi-v1-programs--id-"
-               value="certificate"
+               value="masters"
                data-component="body">
     <br>
-<p>Example: <code>certificate</code></p>
+<p>Example: <code>masters</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>certificate</code></li> <li><code>diploma</code></li> <li><code>degree</code></li> <li><code>masters</code></li> <li><code>phd</code></li></ul>
         </div>
@@ -4949,7 +4951,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/v1/programs/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4957,7 +4959,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/programs/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/programs/1"
 );
 
 const headers = {
@@ -5091,14 +5093,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/countries" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/countries" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/countries"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/countries"
 );
 
 const headers = {
@@ -5125,7 +5127,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -5445,14 +5447,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/reference" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/reference" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/reference"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/reference"
 );
 
 const headers = {
@@ -5479,7 +5481,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -5614,14 +5616,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/exports/institutions.csv" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/exports/institutions.csv" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/exports/institutions.csv"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/exports/institutions.csv"
 );
 
 const headers = {
@@ -5750,7 +5752,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/admin/submissions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;status=rejected&amp;flagged=1" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions?page_size=10&amp;page_number=1&amp;sort=-updated_at&amp;updated_since=2025-01-01T00%3A00%3A00Z&amp;status=withdrawn&amp;flagged=" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5758,7 +5760,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions"
 );
 
 const params = {
@@ -5766,8 +5768,8 @@ const params = {
     "page_number": "1",
     "sort": "-updated_at",
     "updated_since": "2025-01-01T00:00:00Z",
-    "status": "rejected",
-    "flagged": "1",
+    "status": "withdrawn",
+    "flagged": "0",
 };
 Object.keys(params)
     .forEach(key =&gt; url.searchParams.append(key, params[key]));
@@ -5974,10 +5976,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="GETapi-v1-admin-submissions"
-               value="rejected"
+               value="withdrawn"
                data-component="query">
     <br>
-<p>Example: <code>rejected</code></p>
+<p>Example: <code>withdrawn</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>unverified</code></li> <li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>reverted</code></li> <li><code>withdrawn</code></li></ul>
             </div>
@@ -6013,7 +6015,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
             </div>
                 </form>
 
@@ -6031,25 +6033,25 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/bulk-review" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/bulk-review" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"action\": \"approve\",
+    \"action\": \"reject\",
     \"references\": [
         \"architecto\"
     ],
     \"reason\": \"n\",
     \"include_flagged\": true,
-    \"dry_run\": true
+    \"dry_run\": false
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/bulk-review"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/bulk-review"
 );
 
 const headers = {
@@ -6059,13 +6061,13 @@ const headers = {
 };
 
 let body = {
-    "action": "approve",
+    "action": "reject",
     "references": [
         "architecto"
     ],
     "reason": "n",
     "include_flagged": true,
-    "dry_run": true
+    "dry_run": false
 };
 
 fetch(url, {
@@ -6169,10 +6171,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="action"                data-endpoint="POSTapi-v1-admin-submissions-bulk-review"
-               value="approve"
+               value="reject"
                data-component="body">
     <br>
-<p>Example: <code>approve</code></p>
+<p>Example: <code>reject</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>approve</code></li> <li><code>reject</code></li></ul>
         </div>
@@ -6256,7 +6258,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Show what would happen without changing anything. Example: <code>true</code></p>
+<p>Show what would happen without changing anything. Example: <code>false</code></p>
         </div>
         </form>
 
@@ -6274,7 +6276,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6282,7 +6284,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6"
 );
 
 const headers = {
@@ -6434,7 +6436,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6/revert" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6/revert" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6442,7 +6444,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6/revert"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/batches/58C6f7nnFCJ9M6rjyc6rTKMzn6/revert"
 );
 
 const headers = {
@@ -6573,7 +6575,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/admin/submissions/architecto" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6581,7 +6583,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto"
 );
 
 const headers = {
@@ -6733,7 +6735,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/approve" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/approve" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6741,7 +6743,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/approve"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/approve"
 );
 
 const headers = {
@@ -6872,7 +6874,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/reject" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/reject" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -6884,7 +6886,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/reject"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/reject"
 );
 
 const headers = {
@@ -7032,7 +7034,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/admin/submissions/architecto/revert" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/revert" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7040,7 +7042,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/admin/submissions/architecto/revert"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/admin/submissions/architecto/revert"
 );
 
 const headers = {
@@ -7174,7 +7176,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/submissions" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -7185,18 +7187,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"accept_licence\": true,
     \"data\": {
         \"name\": \"b\",
-        \"type\": \"vocational\",
-        \"accreditation_status\": \"accredited\",
-        \"ownership_type\": \"ngo\",
+        \"type\": \"college\",
+        \"accreditation_status\": \"unknown\",
+        \"ownership_type\": \"religious\",
         \"accreditation_body\": \"n\",
-        \"accreditation_expires_on\": \"2026-12-25\",
+        \"accreditation_expires_on\": \"2026-12-27\",
         \"founded_year\": 7,
         \"website_url\": \"http:\\/\\/www.okuneva.com\\/fugiat-sunt-nihil-accusantium-harum-mollitia.html\",
         \"email\": \"mya96@example.com\",
         \"phone\": \"kcmyuwpwlvqwrsit\",
         \"logo_url\": \"http:\\/\\/www.okeefe.net\\/et-consequatur-aut-dolores-enim\",
         \"location\": {
-            \"country\": \"EH\",
+            \"country\": \"BW\",
             \"region\": \"b\",
             \"city\": \"n\",
             \"postal_code\": \"g\",
@@ -7208,7 +7210,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             {
                 \"name\": \"y\",
                 \"level\": \"diploma\",
-                \"mode\": \"online\",
+                \"mode\": \"full_time\",
                 \"duration\": \"v\",
                 \"faculty_or_school\": \"d\",
                 \"entry_requirements\": \"l\",
@@ -7224,7 +7226,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/submissions"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions"
 );
 
 const headers = {
@@ -7240,18 +7242,18 @@ let body = {
     "accept_licence": true,
     "data": {
         "name": "b",
-        "type": "vocational",
-        "accreditation_status": "accredited",
-        "ownership_type": "ngo",
+        "type": "college",
+        "accreditation_status": "unknown",
+        "ownership_type": "religious",
         "accreditation_body": "n",
-        "accreditation_expires_on": "2026-12-25",
+        "accreditation_expires_on": "2026-12-27",
         "founded_year": 7,
         "website_url": "http:\/\/www.okuneva.com\/fugiat-sunt-nihil-accusantium-harum-mollitia.html",
         "email": "mya96@example.com",
         "phone": "kcmyuwpwlvqwrsit",
         "logo_url": "http:\/\/www.okeefe.net\/et-consequatur-aut-dolores-enim",
         "location": {
-            "country": "EH",
+            "country": "BW",
             "region": "b",
             "city": "n",
             "postal_code": "g",
@@ -7263,7 +7265,7 @@ let body = {
             {
                 "name": "y",
                 "level": "diploma",
-                "mode": "online",
+                "mode": "full_time",
                 "duration": "v",
                 "faculty_or_school": "d",
                 "entry_requirements": "l",
@@ -7458,10 +7460,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.type"                data-endpoint="POSTapi-v1-submissions"
-               value="vocational"
+               value="college"
                data-component="body">
     <br>
-<p>Example: <code>vocational</code></p>
+<p>Example: <code>college</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>university</code></li> <li><code>college</code></li> <li><code>high_school</code></li> <li><code>vocational</code></li></ul>
                     </div>
@@ -7472,10 +7474,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.accreditation_status"                data-endpoint="POSTapi-v1-submissions"
-               value="accredited"
+               value="unknown"
                data-component="body">
     <br>
-<p>Example: <code>accredited</code></p>
+<p>Example: <code>unknown</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>accredited</code></li> <li><code>unaccredited</code></li> <li><code>unknown</code></li></ul>
                     </div>
@@ -7486,10 +7488,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.ownership_type"                data-endpoint="POSTapi-v1-submissions"
-               value="ngo"
+               value="religious"
                data-component="body">
     <br>
-<p>Example: <code>ngo</code></p>
+<p>Example: <code>religious</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>public</code></li> <li><code>private</code></li> <li><code>religious</code></li> <li><code>ngo</code></li></ul>
                     </div>
@@ -7512,10 +7514,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.accreditation_expires_on"                data-endpoint="POSTapi-v1-submissions"
-               value="2026-12-25"
+               value="2026-12-27"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-25</code></p>
+<p>Must be a valid date in the format <code>Y-m-d</code>. Example: <code>2026-12-27</code></p>
                     </div>
                                                                 <div style="margin-left: 14px; clear: unset;">
                         <b style="line-height: 2;"><code>founded_year</code></b>&nbsp;&nbsp;
@@ -7594,10 +7596,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.location.country"                data-endpoint="POSTapi-v1-submissions"
-               value="EH"
+               value="BW"
                data-component="body">
     <br>
-<p>Example: <code>EH</code></p>
+<p>Example: <code>BW</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>DZ</code></li> <li><code>AO</code></li> <li><code>BJ</code></li> <li><code>BW</code></li> <li><code>BF</code></li> <li><code>BI</code></li> <li><code>CV</code></li> <li><code>CM</code></li> <li><code>CF</code></li> <li><code>TD</code></li> <li><code>KM</code></li> <li><code>CG</code></li> <li><code>CD</code></li> <li><code>CI</code></li> <li><code>DJ</code></li> <li><code>EG</code></li> <li><code>GQ</code></li> <li><code>ER</code></li> <li><code>SZ</code></li> <li><code>ET</code></li> <li><code>GA</code></li> <li><code>GM</code></li> <li><code>GH</code></li> <li><code>GN</code></li> <li><code>GW</code></li> <li><code>KE</code></li> <li><code>LS</code></li> <li><code>LR</code></li> <li><code>LY</code></li> <li><code>MG</code></li> <li><code>MW</code></li> <li><code>ML</code></li> <li><code>MR</code></li> <li><code>MU</code></li> <li><code>MA</code></li> <li><code>MZ</code></li> <li><code>NA</code></li> <li><code>NE</code></li> <li><code>NG</code></li> <li><code>RW</code></li> <li><code>ST</code></li> <li><code>SN</code></li> <li><code>SC</code></li> <li><code>SL</code></li> <li><code>SO</code></li> <li><code>ZA</code></li> <li><code>SS</code></li> <li><code>SD</code></li> <li><code>TZ</code></li> <li><code>TG</code></li> <li><code>TN</code></li> <li><code>UG</code></li> <li><code>EH</code></li> <li><code>ZM</code></li> <li><code>ZW</code></li></ul>
                     </div>
@@ -7718,10 +7720,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="data.programs.0.mode"                data-endpoint="POSTapi-v1-submissions"
-               value="online"
+               value="full_time"
                data-component="body">
     <br>
-<p>Example: <code>online</code></p>
+<p>Example: <code>full_time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full_time</code></li> <li><code>part_time</code></li> <li><code>online</code></li></ul>
                     </div>
@@ -7816,14 +7818,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/submissions/architecto" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions/architecto" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/submissions/architecto"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions/architecto"
 );
 
 const headers = {
@@ -7850,7 +7852,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -7964,17 +7966,17 @@ location.country, location.city and source_url. At most 1000 rows.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/submissions/import" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions/import" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
     --form "accept_licence=1"\
-    --form "file=@/tmp/php4aeco4r6sk329hcx2Ea" </code></pre></div>
+    --form "file=@/tmp/phpngsg5junfnhredmXcf9" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/submissions/import"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/submissions/import"
 );
 
 const headers = {
@@ -8091,7 +8093,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Must not be greater than 2048 kilobytes. Example: <code>/tmp/php4aeco4r6sk329hcx2Ea</code></p>
+<p>Must be a file. Must not be greater than 2048 kilobytes. Example: <code>/tmp/phpngsg5junfnhredmXcf9</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>accept_licence</code></b>&nbsp;&nbsp;
@@ -8134,14 +8136,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/tags" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/tags" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/tags"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags"
 );
 
 const headers = {
@@ -8168,7 +8170,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -8283,14 +8285,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/tags/1" \
+    --get "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/tags/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1"
 );
 
 const headers = {
@@ -8317,7 +8319,7 @@ fetch(url, {
             <pre><code class="language-http">cache-control: max-age=60, public
 content-type: application/json
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 59
 access-control-allow-origin: *
  </code></pre></details>         <pre>
 
@@ -8434,7 +8436,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/v1/tags" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -8447,7 +8449,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/tags"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags"
 );
 
 const headers = {
@@ -8595,7 +8597,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/tags/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -8608,7 +8610,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/tags/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1"
 );
 
 const headers = {
@@ -8773,7 +8775,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/v1/institutions/1/tags" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/tags" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -8787,7 +8789,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/institutions/1/tags"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/institutions/1/tags"
 );
 
 const headers = {
@@ -8939,7 +8941,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost/api/v1/tags/1" \
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8947,7 +8949,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/v1/tags/1"
+    "{{ rtrim(config('app.url'), '/') }}/api/v1/tags/1"
 );
 
 const headers = {
@@ -9067,7 +9069,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             
 
         
-    </div>
+    </main>
     <div class="dark-box">
                     <div class="lang-selector">
                                                         <button type="button" class="lang-button" data-language-name="bash">bash</button>

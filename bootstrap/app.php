@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\ApiExceptionRenderer;
+use App\Http\Middleware\EnforceHttps;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\RedirectStaff;
@@ -20,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Last of the global ones: TrustProxies must first say whether the visitor used HTTPS.
+        $middleware->append(EnforceHttps::class);
         $middleware->throttleApi();
         $middleware->web(append: EnsureAccountIsActive::class);
         // Before the login check, so that an ended session leads to the sign-in page.
